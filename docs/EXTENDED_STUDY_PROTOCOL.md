@@ -1,0 +1,405 @@
+# Genişletilmiş Çalışma Protokolü (Ön Kayıt) — Açık Model Karşılaştırması: Derinlik, Attention ve Grup Tabanlı Çapraz Doğrulama
+
+**Durum:** TASLAK (sürüm 2). Bu protokol, aşağıdaki deneylerin hiçbiri çalıştırılmadan önce commit edildiği anda bağlayıcı olur. Commit'ten sonra kural, eşik, aday listesi veya karşılaştırma aileleri sonuçlara bakılarak değiştirilmez. Zorunlu değişiklikler Bölüm 13'teki sapma kaydına tarih ve gerekçeyle yazılır.
+
+**Tarih:** 27.10.2026 (sürüm 1: 24.10.2026, commit edilmedi)
+**Dayanak:** Danışman geri bildirimleri (attention yerleşimi, mimari türevleri ve derinlik, çapraz doğrulama) ile önerinin "Yaygın Etki" bölümündeki akademik bildiri/makale çıktısı. Teknik gerekçe: [`docs/research_notes/danisman_geri_bildirimi_teknik_analiz.md`](research_notes/danisman_geri_bildirimi_teknik_analiz.md).
+**Grup ve kat dosyası:** [`data/generated/scene_groups.csv`](../data/generated/scene_groups.csv), üreten betik `python -m src.data.scene_groups`.
+
+### Sürüm 2'deki değişiklik
+
+Sürüm 1, eski "VGG16 anlamlı düzeyde daha iyi" sonucunu açıklamaya ve sınamaya odaklanıyordu. Sürüm 2'nin amacı ise **açık bir yarışmadır**: Tüm aday omurgalar, başlıklar, attention mekanizmaları ve yerleşimler aynı protokolle eğitilir ve en iyi yapılandırma **önceden tanımlanmış, test kümesine bakmayan bir seçim kuralıyla** belirlenir. Sonucun VGG16 lehine çıkması beklenmez veya korunmaya çalışılmaz.
+
+---
+
+## 0. Kapsam ve sınırlar
+
+- [`MODEL_SELECTION_PROTOCOL.md`](MODEL_SELECTION_PROTOCOL.md) kararı ("VGG16 anlamlı düzeyde daha iyi", sabit 14 sahnelik bölme) **tarihsel bir sonuç olarak** olduğu gibi raporlanır. Bu protokolün sonuçları onu değiştirmez; ama yeni yarışmanın kazananı farklı olabilir ve bu da olduğu gibi raporlanır.
+- **TÜBİTAK proje sonucu** olarak kaydedilmiş model `results/checkpoints/vgg16_fvei_block5_best.pth` silinmez ve üzerine yazılmaz.
+- **Makale modeli** Bölüm 8'deki FVEI finalist aşamasında, yalnızca FVEI doğrulama MAE'si ile seçilir. Seçimden önce hiçbir yeni aday FVEI kilitli testinde değerlendirilmez. Seçim kaydı commit edildikten sonra tüm finalistler kilitli testte **bir kez** değerlendirilir.
+- Flask prototipindeki model, kullanıcının ayrı ve açık kararı olmadan değiştirilmez.
+- Yeni çıktılar yalnızca `results/cv/` ve `results/fvei/finalists/` altına yazılır. `data/generated/labels.csv` ve FVEI manifesti değiştirilmez.
+- **AGENTS.md uyumu:** Kural 1 (nihai model değişmez) bu protokolle "TÜBİTAK proje modeli değişmez; makale modeli Bölüm 8'e göre seçilir" biçiminde güncellenmelidir. Kural 8 (sentetik dondurma stratejisi) aynen korunur.
+
+### 0.1 Protokol yazılmadan önce bilinenler (şeffaflık)
+
+| Bilinen sonuç | Kaynak |
+|---|---|
+| Tek split: VGG16 66,72 m; ResNet50 124,62 m; VGG16 + CBAM 67,62 m; VGG16 + SE 72,44 m | `docs/reports/statistical_analysis.md` |
+| Çoklu seed (14 sahne): VGG16 53,87 ± 0,81 m; ResNet50 (V2) 81,41 ± 1,94 m | Aynı |
+| FVEI kilitli test: VGG16 sentetik→FVEI 25,13 m; ResNet50 sentetik→FVEI 27,48 m; VGG16 ImageNet→FVEI 24,33 m; FVEI doğrulama MAE'si (nihai model) 26,44 m | Aynı + `results/fvei/` |
+| Eski test sahnelerinin 4'ünün neredeyse-kopya eşi olduğu ve bu sahnelerdeki betimleyici MAE | Teknik analiz, Bölüm 2.3 |
+| Başlık parametreleri (VGG16 12,9 M; ResNet50 1,1 M) ve ağırlık sürümleri (V1/V2) | Kod ve torchvision metadata |
+| FVEI görüntülerinde ekrana gömülü tarih-saat damgası (OSD) ve önceki üç kümeli sahne kümelemesi | `results/fvei/scene_clustering/` |
+
+**Bilinmeyenler:** VGG11/13/19, VGG16-GAP, ResNet18/34/101, ResNet50-V1 ve Coordinate Attention için **hiçbir sonuç görülmemiştir**. Hiçbir yapılandırma grup tabanlı CV altında koşulmamıştır. Aday listesi ve yerleşimler hiçbir yeni sonuç görülmeden belirlenmiştir.
+
+---
+
+## 1. Araştırma soruları
+
+| Kod | Soru | Tür |
+|---|---|---|
+| **RQ-Ana** | Aday omurga × başlık × attention × yerleşim yapılandırmalarından hangisi, grup tabanlı CV'de en düşük görüş mesafesi MAE'sini verir ve bu seçim yönteminin yansız hatası nedir? | Birincil |
+| RQ0 | VGG–ResNet farkı başlık türü ve ön eğitim tarifinden ne ölçüde etkilenir? | İkincil |
+| RQ1 | Aynı aile ve ağırlık tarifi içinde derinlik MAE'yi nasıl etkiler? | İkincil |
+| RQ2 | Attention türü ve yerleşimi MAE'yi nasıl etkiler? | İkincil |
+| RQ3 | Attention katkısı omurgalar ve başlık türleri arasında tutarlı mı? | İkincil |
+| RQ4 | Sentetik yarışmanın finalistleri gerçek dünya (FVEI) verisinde nasıl sıralanır; sonuçlar yeni ortamlara ve sabit-MOR heterojen sise genellenir mi? | İkincil + betimleyici |
+
+**Yönlü hipotezler** (yarışmanın sonucunu belirlemez, ayrıca raporlanır):
+
+| Kod | Hipotez | Kaynak |
+|---|---|---|
+| H0a | VGG16 düzleştirme başlığı, VGG16-GAP'ten düşük MAE verir | Konum bilgisi |
+| H0b | ResNet50-V1, ResNet50-V2'den düşük MAE verir | Kornblith ve ark. (2019) |
+| H2a | Aynı yerleşimde CA, SE'den düşük MAE verir | Satır profili argümanı |
+| H3 | CA katkısı GAP başlıkta düzleştirme başlığından büyüktür | Konum bilgisi |
+
+---
+
+## 2. Veri ve etiket tanımı
+
+- **Sentetik veri:** 84 sahne × 8 düzey = 672 görüntü (`data/generated/labels.csv`).
+- **Etiket:** Koschmieder %2 eşiği. Tüm MAE, RMSE ve farklar ayrıca **MOR (%5) ölçeğinde** raporlanır: $V_{\text{MOR}} = 0{,}7658\, V_{2\%}$. Kararlar %2 ölçeğinde verilir; ölçek doğrusal olduğundan kararlar aynıdır.
+- **Ön işleme:** Mevcut `get_transforms` (224×224, ImageNet normalizasyonu). Augmentation yoktur.
+- **FVEI:** Mevcut kilitli manifest (eğitim 2 245 / doğrulama 480 / test 482; 500 m grubu ayrı). Değiştirilmez.
+
+---
+
+## 3. Gruplar ve katlar
+
+### 3.1 Grup kuralı
+
+İki sahne, açık görüntülerinin (64×48 gri tonlama, bilinear) Pearson korelasyonu **ve** log-derinlik haritalarının korelasyonu birlikte 0,95'i aşarsa bağlanır. Gruplar tek bağlantılı bileşenlerdir. Etiket veya model çıktısı kullanılmaz.
+
+**Sonuç:** 84 sahne → **70 grup**, 6 çok üyeli grup:
+
+| Grup | Sahneler | Ortam |
+|---|---|---|
+| G01 | frida2 1, 2, 3, 4, 7, 8, 10, 12, 13 | Otoyol |
+| G08 | frida2 16, 17, 19 | Kırsal |
+| G20 | frida2 30, 47 | Kentsel |
+| G39 | frida2 50, 51 | Kentsel |
+| G42 | frida2 54, 55 | Kentsel |
+| G48 | frida2 61, 62 | Kentsel |
+
+G01, birbirine çok benzeyen farklı otoyol görüşlerini zincirleme birleştirir; bu durum sızıntı açısından ihtiyatlıdır ve kabul edilmiştir.
+
+### 3.2 Ortamlar
+
+| Ortam | Sahneler | Sayı |
+|---|---|---:|
+| `frida_urban` | FRIDA 1–18 | 18 |
+| `frida2_highway` | FRIDA2 1–14 | 14 |
+| `frida2_rural` | FRIDA2 15–24 | 10 |
+| `frida2_urban` | FRIDA2 25–66 | 42 |
+
+### 3.3 Birincil CV: 6 katlı Group K-Fold
+
+- Kat ataması `scene_groups.csv` içindeki `cv_fold` sütunudur (seed 42; her katta 14 sahne / 112 görüntü).
+- **Dış kat $k$ için:** test = `cv_fold == k`; iç doğrulama = `cv_fold == (k + 1) mod 6`; eğitim = kalan 4 kat (56 sahne / 448 görüntü).
+- İç doğrulama hem erken durdurma hem de **iç içe seçim** (Bölüm 6.1) için kullanılır. Dış test katı hiçbir seçimde kullanılmaz.
+
+### 3.4 Duyarlılık CV'si: Ortam-dışarıda-bırakma (LOEO, 4 kat)
+
+- Test: bir ortamın tüm sahneleri. İç doğrulama: eğitim gruplarının %15'i (yukarı yuvarlanır), seed 42.
+- Kapsam: 10 omurga yapılandırması (Bölüm 5, Tur 1) ve sentetik kazanan $W$. Betimleyicidir; karar üretmez.
+
+---
+
+## 4. Sabit eğitim protokolü (sentetik)
+
+AGENTS kuralı 8 ile uyumludur; tüm adaylar için aynıdır.
+
+| Ayar | Değer |
+|---|---|
+| Omurga | ImageNet ön eğitimli, tamamen dondurulmuş; BatchNorm eval modunda |
+| Eğitilen | Regresyon başlığı; attention'lı adaylarda ayrıca attention modülü ve γ |
+| Optimizer | Adam, LR 1e-4, weight decay 1e-5 |
+| Kayıp | L1 |
+| Batch | 16 |
+| Durdurma | En fazla 200 epoch; iç doğrulama MAE'si 20 epoch iyileşmezse durur |
+| Seçim | İç doğrulama MAE'sinin en düşük olduğu epoch |
+| Eğitim seed'leri | 42, 7, 123 |
+| Önbellek | Attention noktasına kadar olan dondurulmuş aktivasyonlar önbelleğe alınabilir; önbellekli ve önbelleksiz çıktıların eşitliği bir birim testle doğrulanır |
+
+- 200 epoch'a erken durmadan ulaşan koşular `converged_within_budget = false` ile işaretlenir. **Bütçe artırılmaz.**
+- Hiperparametre ayarlaması yapılmaz.
+
+### 4.1 Zaman sınırı ve hesaplama bütçesi kuralı
+
+Proje süresi 30.11.2026'da biter. Makale gönderimi 30.11.2026'ya kadar hedeflenir.
+
+1. **Koşu sırası:** Tur 1 (omurgalar) → Tur 2 (geç attention) → Tur 3 (yerleşim) → FVEI finalistleri (Bölüm 8) → LOEO → Bölüm 9.1–9.2 → 9.3 → 9.4.
+2. **FVEI finalist seçimi tarihi:** 13.11.2026. O güne kadar tüm katları ve seed'leri tamamlanmış sentetik adaylar arasından yapılır. Eksik adaylar finalist olamaz.
+3. **Son koşu günü:** 22.11.2026. Bitmeyen bloklar bu sıraya göre "süre yetersizliği nedeniyle çalıştırılmadı" olarak raporlanır. Karşılaştırma ailelerinde eksik kalan karşılaştırmalar aileden çıkarılır; Holm düzeltmesi kalanlara uygulanır.
+4. **Seed azaltma:** İlk gerçek koşudan **önce** dry-run ile toplam süre tahmin edilir. Tahmin 80 GPU saatini aşarsa bütün adaylar için seed'ler 42 ve 7'ye indirilir; karar sapma kaydına yazılır.
+5. **Ek hesaplama:** Google Colab kullanılabilir. Her koşuda kullanılan cihaz `summary.json` dosyasına yazılır. Çıkarım süresi ölçümleri tek bir cihazda yapılır.
+
+---
+
+## 5. Aday listesi (sabit, uyarlamasız)
+
+Tüm adaylar her dış katta ve her seed'de eğitilir. Aday listesi sonuçlara göre genişletilmez veya daraltılmaz.
+
+### 5.1 Tanımlar
+
+**Başlıklar ve ağırlıklar:**
+
+| Kod | Tanım |
+|---|---|
+| `flatten` | AdaptiveAvgPool(7×7) → düzleştirme (25 088) → 512 → 128 → 1, ReLU, dropout 0,3 (mevcut VGG başlığı) |
+| `gap` | AdaptiveAvgPool(1) → $C$ → 512 → 128 → 1, ReLU, dropout 0,3 (mevcut ResNet başlığı) |
+| `V1` / `V2` | torchvision `IMAGENET1K_V1` / `IMAGENET1K_V2`; her adayda **açıkça** belirtilir, `DEFAULT` kullanılmaz |
+
+**Attention mekanizmaları:**
+
+| Mekanizma | Ayar |
+|---|---|
+| SE | Mevcut `SEBlock`, r = 16 |
+| CBAM | Mevcut `CBAM`, r = 16, uzamsal çekirdek 7 |
+| CA | Hou ve ark. (2021): satır ve sütun ortalama havuzlama, ara boyut max(8, C/32), 1×1 evrişim + BN + h-swish, iki 1×1 evrişim + sigmoid |
+
+**Kapı biçimi (tüm attention'lı adaylarda):** $Y = (1-\gamma)\,X + \gamma\,\mathcal{A}(X)$, $\gamma_0 = 0$. $\mathcal{A}$ mekanizmanın standart çıktısıdır. γ = 0'da aday kendi tabanıyla birebir aynıdır.
+
+**Yerleşimler:**
+
+| Kod | Konum | Harita (VGG16 / ResNet50) |
+|---|---|---|
+| L (geç) | VGG: son evrişim ReLU'su sonrası, son pool öncesi. ResNet: `layer4` çıkışı, avgpool öncesi | 512×14×14 / 2 048×7×7 |
+| V-M | VGG16 `features[22]` sonrası, `features[23]` (pool4) öncesi | 512×28×28 |
+| V-E | VGG16 `features[15]` sonrası, `features[16]` (pool3) öncesi | 256×56×56 |
+| R-M | ResNet50 `layer3` çıkışı (toplama ve ReLU sonrası) | 1 024×14×14 |
+
+VGG11/13/19'da "L" yerleşimi, son evrişim bloğunun son ReLU'su ile son pool arasıdır (her VGG'de 512×14×14). ResNet18/34'te `layer4` çıkışı 512×7×7'dir.
+
+### 5.2 Tur 1 — Omurgalar (10 aday)
+
+| Kimlik | Omurga | Ağırlık | Başlık |
+|---|---|---|---|
+| B-VGG11 | VGG11 | V1 | flatten |
+| B-VGG13 | VGG13 | V1 | flatten |
+| **B-VGG16** | VGG16 | V1 | flatten (resmî model) |
+| B-VGG19 | VGG19 | V1 | flatten |
+| B-VGG16G | VGG16 | V1 | gap |
+| B-R18 | ResNet18 | V1 | gap |
+| B-R34 | ResNet34 | V1 | gap |
+| B-R50v1 | ResNet50 | V1 | gap |
+| **B-R50v2** | ResNet50 | V2 | gap (resmî model) |
+| B-R101 | ResNet101 | V1 | gap |
+
+### 5.3 Tur 2 — Geç attention, tam faktöriyel (30 aday)
+
+Tur 1'deki **her** omurga × {SE, CBAM, CA} @ L. Kimlik biçimi: `<omurga>+<mekanizma>@L` (ör. `B-R34+CA@L`).
+
+Gerekçe: Geç yerleşimde dondurulmuş aktivasyonlar önbelleğe alınabildiği için 30 adayın maliyeti düşüktür; bu sayede hiçbir omurga attention yarışmasından önceden elenmez.
+
+### 5.4 Tur 3 — Yerleşim (7 aday)
+
+| Kimlik | Tanım |
+|---|---|
+| P1–P3 | B-VGG16 + {SE, CBAM, CA} @ V-M |
+| P4 | B-VGG16 + CA @ V-E |
+| P5–P7 | B-R50v1 + {SE, CBAM, CA} @ R-M |
+
+Gerekçe: Orta ve erken yerleşimler önbelleğin bir kısmını geçersiz kıldığı için pahalıdır. Bu nedenle yerleşim çalışması, önerinin iki resmî mimarisiyle sınırlıdır (ResNet50 için ağırlık tarifi karıştırıcısını dışlamak üzere V1). Bu sınırlama raporda açıkça yazılır.
+
+**Toplam:** 47 aday × 6 kat × 3 seed = **846 koşu**. Bunların 126'sı (Tur 3) pahalıdır; kalanlar önbellekli başlık/attention eğitimidir.
+
+---
+
+## 6. Seçim ve değerlendirme
+
+Gösterimler: $v(c,k)$ = aday $c$'nin dış kat $k$'daki iç doğrulama MAE'si (3 seed ortalaması); $t(c,k)$ = aynı modellerin dış test katı $k$'daki MAE'si (3 seed tahmin ortalamasıyla).
+
+### 6.1 Birincil sonuç: iç içe seçim hatası
+
+Kazananı aynı veriyle hem seçip hem değerlendirmek iyimser sonuç verir (seçim yanlılığı; Cawley ve Talbot, 2010). Bu nedenle birincil sonuç, **seçim yönteminin** hatasıdır:
+
+1. Her dış kat $k$ için $c^*_k = \arg\min_c v(c,k)$ seçilir. Bu seçim yalnızca iç doğrulama katını kullanır; dış test katı $k$ görülmez.
+2. $E_{\text{seçim}} = \frac{1}{6}\sum_k t(c^*_k, k)$ hesaplanır. Bu, "47 aday arasından iç doğrulamayla seçim yapmanın" yeni sahnelerdeki yansız hata tahminidir.
+3. Belirsizlik: $c^*_k$'lerin CV dışı tahminleri birleştirilir ve 70 grup üzerinde grup-bootstrap %95 GA hesaplanır.
+4. Her katta hangi adayın seçildiği (seçim kararlılığı) raporlanır.
+
+### 6.2 Sentetik kazanan
+
+- $W = \arg\min_c \frac{1}{6}\sum_k v(c,k)$ (ortalama iç doğrulama MAE'si). Eşitlikte daha az parametreli aday seçilir.
+- $W$'nin CV dışı test MAE'si raporlanır; ancak seçimle aynı katları paylaştığı için iyimser olabileceği belirtilir. Yansız tahmin 6.1'dir.
+- **"En iyiler kümesi":** $W$ ve 6.4'teki kurallara göre $W$'den "Anlamlı kötüleşme" etiketi almayan tüm adaylar. Bu, Model Güven Kümesi (Hansen, Lunde ve Nason, 2011) yaklaşımının basitleştirilmiş, Holm düzeltmeli bir karşılığıdır.
+
+### 6.3 Karşılaştırma aileleri
+
+Tüm karşılaştırmalar CV dışı tahminlerle, **grup düzeyinde** (70 grup) yapılır: grup MAE farklarına iki yönlü Wilcoxon işaretli sıralar testi, aile içi Holm düzeltmesi (α = 0,05), grup-bootstrap %95 GA (10 000 yeniden örnekleme, seed 42) ve kat tutarlılığı (6 katın kaçında).
+
+| Aile | Karşılaştırmalar (referans → karşılaştırılan) | Sayı |
+|---|---|---:|
+| **F-K** (onaylayıcı) | B-VGG16 → $W$; B-R50v2 → $W$; B-VGG16 → B-R50v2 (resmî ikilinin CV altında tekrarı) | 3 |
+| **F-Set** (en iyiler kümesi) | $W$ → diğer 46 aday | 46 |
+| F-A (RQ0) | B-VGG16 → B-VGG16G (başlık); B-R50v1 → B-R50v2 (ağırlık tarifi) | 2 |
+| F-B (RQ1, bitişik derinlik) | VGG11→13, 13→16, 16→19; R18→34, 34→50v1, 50v1→101 | 6 |
+| F-T (RQ1, eğilim) | VGG {11, 13, 16, 19} ve ResNet {18, 34, 50v1, 101} için Page sıralı alternatif testi (bloklar = gruplar), iki yönlü | 2 |
+| F-C (RQ2/3, geç attention) | Her omurga → aynı omurga + {SE, CBAM, CA} @ L | 30 |
+| F-P (RQ2, yerleşim) | B-VGG16 → P1–P4; B-R50v1 → P5–P7 | 7 |
+| F-H (hipotezler) | B-VGG16+SE@L → B-VGG16+CA@L (H2a); B-VGG16+CA@L → P3 (yerleşim); fark-içinde-fark $\Delta_g = (\text{MAE}_{\text{VGG16G}} - \text{MAE}_{\text{VGG16G+CA@L}}) - (\text{MAE}_{\text{VGG16}} - \text{MAE}_{\text{VGG16+CA@L}})$ (H3) | 3 |
+
+Ayrıca, Holm düzeltmesine girmeyen ve karar üretmeyen ikincil göstergeler: kat başına MAE ± SS, Nadeau–Bengio düzeltilmiş t-testi, RMSE, R², ortalama işaretli hata, düzey bazında MAE.
+
+### 6.4 Karşılaştırma etiketleri
+
+Fark = MAE(karşılaştırılan) − MAE(referans).
+
+| Koşul | Etiket |
+|---|---|
+| Holm p < 0,05 **ve** GA üst sınırı < 0 **ve** ≥ 5/6 katta karşılaştırılan daha iyi | **Anlamlı iyileşme** |
+| Holm p < 0,05 **ve** GA alt sınırı > 0 **ve** ≥ 5/6 katta referans daha iyi | **Anlamlı kötüleşme** |
+| GA tamamen [−5 m, +5 m] içinde (MOR'da ±3,83 m) | **Pratik eşdeğerlik** |
+| GA 0'ı dışlıyor veya Holm p < 0,05, ama ilk iki satır tam sağlanmıyor | **Kısmi kanıt** |
+| Diğer | **Belirsiz** |
+
+Sıralama: ilk iki satır, sonra eşdeğerlik, sonra kısmi kanıt.
+
+### 6.5 Hipotezlerin değerlendirilmesi
+
+| Hipotez | Desteklendi sayılması için |
+|---|---|
+| H0a | B-VGG16 → B-VGG16G: "Anlamlı kötüleşme" |
+| H0b | B-R50v1 → B-R50v2: "Anlamlı kötüleşme" |
+| H2a | B-VGG16+SE@L → B-VGG16+CA@L: "Anlamlı iyileşme" |
+| H3 | $\Delta_g$ medyanı > 0, Holm p < 0,05 ve GA alt sınırı > 0 |
+| "Attention, omurga X'e katkı sağladı" | F-C veya F-P'de ilgili karşılaştırma "Anlamlı iyileşme" |
+| "Yarışmanın kazananı resmî VGG16'dan anlamlı düzeyde iyi" | F-K'de B-VGG16 → $W$: "Anlamlı iyileşme" |
+
+RQ1 yönsüzdür: F-T'de anlamlı bir Page testi, yönüyle birlikte "monoton eğilim" olarak raporlanır.
+
+---
+
+## 7. Sonuçların yorumlanması
+
+- Yarışmanın kazananı VGG16 olabilir veya olmayabilir; **her iki sonuç da** aynı ayrıntıyla raporlanır.
+- $W$ ile en iyiler kümesindeki diğer adaylar arasında anlamlı fark yoksa, makalede tek bir "en iyi model" değil, **eşdeğer en iyiler kümesi** sunulur. Bu kümeden pratik öneri, parametre sayısı ve çıkarım süresine göre (Bölüm 9.4) yapılır.
+- Eski sabit-bölme protokolünün kararı ile CV yarışmasının sonucu farklıysa, ikisi de olduğu gibi raporlanır ve fark grup sızıntısı ile tek bölme varyansı bağlamında tartışılır.
+
+---
+
+## 8. Gerçek dünya aşaması: FVEI finalistleri ve makale modeli
+
+### 8.1 Finalistler (13.11.2026'da belirlenir)
+
+- Ortalama iç doğrulama MAE'sine göre ilk 3 sentetik aday,
+- ve her durumda iki resmî model: B-VGG16 ve B-R50v2.
+Çakışma varsa tekrar edilmez; toplam 3–5 finalist.
+
+### 8.2 FVEI eğitimi
+
+Tüm finalistler için aynıdır:
+
+| Ayar | Değer |
+|---|---|
+| Başlangıç | Adayın ImageNet ağırlıkları (V1/V2 adaydaki gibi); attention γ₀ = 0; başlık rastgele |
+| Eğitilen | Son evrişim aşaması (VGG Blok 5 / ResNet `layer4`), attention modülü (varsa), başlık |
+| LR | Son aşama 1e-5; başlık ve attention 1e-4 |
+| Diğer | Adam, weight decay 1e-5, L1, batch 16, 20 epoch, BatchNorm istatistikleri donuk |
+| Seçim | Her seed'de en düşük doğrulama MAE'sinin görüldüğü epoch |
+| Seed'ler | 42, 7, 123 |
+| Veri | Mevcut kilitli manifest: eğitim 2 245, doğrulama 480 |
+
+**Neden ImageNet başlangıcı:** Sentetik yarışmada her aday için 18 ayrı model (6 kat × 3 seed) vardır; tek bir sentetik checkpoint seçmek ek bir keyfi karar gerektirir. ImageNet başlangıcı tüm finalistler için eşit ve basittir. Şeffaflık notu: ImageNet→FVEI VGG16'nın kilitli test sonucu (24,33 m) bu karardan önce biliniyordu.
+
+### 8.3 Makale modelinin seçimi
+
+1. Makale modeli = 3 seed ortalama FVEI **doğrulama** MAE'si en düşük finalist. Eşitlikte daha az parametreli olan.
+2. Dağıtım için o finalistin en düşük doğrulama MAE'li seed'i kullanılır.
+3. Seçim, bir JSON dosyası olarak (`results/fvei/finalists/selection.json`) **kilitli test değerlendirmesinden önce commit edilir.**
+
+### 8.4 Kilitli test değerlendirmesi
+
+- Seçim commit'inden sonra tüm finalistler ve seed'ler kilitli testte **bir kez** değerlendirilir. Mevcut `evaluate_fvei.py --force` kullanılmaz; yeni çıktı dizinine yazan ayrı bir betik kullanılır.
+- Raporlanan: MAE, RMSE, R², bias, düzey bazında MAE, 500 m grubunda ≥ 500 tahmin oranı.
+- Karşılaştırma: her finalist → mevcut TÜBİTAK modeli (`vgg16_fvei_block5_best.pth`, 25,13 m). Görüntü düzeyinde, görüş düzeyine göre tabakalı eşleştirilmiş bootstrap ve Wilcoxon; Holm düzeltmesi.
+- Test sonucu makale modelini **değiştirmez**; seçim 8.3'te kesinleşmiştir.
+
+### 8.5 FVEI zaman damgası analizi (duyarlılık, karar üretmez)
+
+FVEI görüntülerinde ekrana gömülü tarih-saat damgası (OSD) bulunur.
+
+1. Damga OCR veya karakter şablonu eşleştirmesiyle okunur. Elle kontrol edilen 100 görüntülük rastgele bir örnekte doğruluk ≥ %95 değilse bu adım atlanır ve sınırlılık olarak raporlanır.
+2. Kamera kimliği, önceki üç kümeli sahne kümelemesi ve elle doğrulamayla atanır.
+3. **Betimleyici sızıntı ölçümü:** Kilitli testteki görüntülerin kaçının aynı (kamera, gün) grubundan eğitimde görüntüsü olduğu raporlanır.
+4. **Gruplu duyarlılık:** Makale modeli ve B-VGG16 için, eğitim + doğrulama verisi üzerinde (kamera, gün) gruplarıyla 5 katlı StratifiedGroupKFold ve kamera-dışarıda-bırakma koşuları yapılır. Kilitli test bu analizde kullanılmaz.
+5. Zaman sınırı: 18.11.2026'ya kadar OCR doğruluğu sağlanamazsa adım 3–4 yapılmaz.
+
+Damga, modelin öğrenebileceği bir kısayoldur (tarih/saat). Bu nedenle 4. adımda ayrıca, damganın bulunduğu bölge maskelenmiş girdilerle tahmin değişimi ölçülür.
+
+---
+
+## 9. Dış geçerlilik ve yorumlanabilirlik (betimleyici, karar üretmez)
+
+### 9.1 FRIDA sabit-MOR testi
+
+- Veri: FRIDA ve FRIDA2'nin `U080`, `K080`, `L080`, `M080` görüntüleri (MOR = 80 m, proje ölçeğinde 104,4 m).
+- Sızıntıyı önleme: Sahne $s$'nin görüntüsü yalnızca $s$'yi test katında tutan dış katın modelleriyle (3 seed ortalaması) tahmin edilir.
+- Kapsam: Tur 1 omurgaları, $W$ ve en iyiler kümesi.
+- Raporlanan: Sis türü başına medyan tahmin, 104,4 m'ye MAE ve homojen → heterojen kayma.
+
+### 9.2 CIDET ve gelen yeni veriler
+
+- CIDET: birincil CV modelleriyle (6 kat × 3 seed ortalaması) gerçek görüş mesafesiyle Spearman ρ. Ham MAE karşılaştırılmaz. CIDET üzerinde eğitim yapılmaz.
+- 22.11.2026'dan önce gelen yeni veriler (HKCHC-VD, FROSI) yalnızca dış test olarak, makale modeli ve B-VGG16 ile değerlendirilir. Eğitim veya seçimde kullanılmaz.
+
+### 9.3 Fiziksel attention değerlendirmesi
+
+- Kapsam: $W$ attention içeriyorsa $W$; ayrıca B-VGG16+CA@L ve P3.
+- CA satır ağırlıkları ve Grad-CAM haritaları, bilinen kontrast duyarlılığı haritası $d\,t\,|J-A|$ ile karşılaştırılır (görüntü başına Spearman ρ).
+- Testler: satır silme/ekleme (en önemli %20 satır ve rastgele %20 satır), model rastgeleleştirme sağlamlık testi, gökyüzü maskeleme.
+- Bu sonuçlar nedensel açıklama olarak sunulmaz.
+
+### 9.4 Karmaşıklık
+
+Tüm adaylar için: toplam ve eğitilebilir parametre sayısı, aynı GPU'da görüntü başına ortalama ve p95 çıkarım süresi (batch 1, 20 ısınma + 200 ölçüm), en iyi epoch medyanı. MAE–karmaşıklık Pareto cephesi çizilir.
+
+---
+
+## 10. Raporlama ve makale
+
+- Tüm adaylar raporlanır; olumsuz ve belirsiz sonuçlar dahildir.
+- Rapor `docs/reports/cv_analysis.md` olarak `src/evaluation/cv_analysis.py` tarafından otomatik üretilir. Her tablo hem %2 hem MOR ölçeğinde verilir; yakınsama uyarıları belirtilir.
+- **Makalenin birincil iddiası** Bölüm 6.1'deki iç içe seçim hatası ve Bölüm 8'deki FVEI sonuçlarıdır. $W$'nin iyimser CV dışı MAE'si tek başına başlık sonucu olarak sunulmaz.
+- Makale, 30.11.2026'ya kadar danışmanla birlikte belirlenen bir dergi veya konferansa gönderilir. Kabul bu tarihe kadar beklenmez.
+- README'de bu çalışma, eski protokolün sonucundan ayrı bir "genişletilmiş çalışma" başlığı altında sunulur.
+
+---
+
+## 11. Komutlar (henüz uygulanmadı)
+
+```bash
+python -m src.data.scene_groups                                   # mevcut
+python -m src.training.train_synthetic_cv --candidate B-VGG16 --dry-run
+python -m src.training.train_synthetic_cv --round 1               # 10 omurga
+python -m src.training.train_synthetic_cv --round 2               # 30 geç attention
+python -m src.training.train_synthetic_cv --round 3               # 7 yerleşim
+python -m src.evaluation.cv_analysis
+python -m src.training.train_fvei_finalists                       # Bölüm 8.2
+python -m src.evaluation.evaluate_fvei_finalists                  # Bölüm 8.4, seçim commit'inden sonra
+```
+
+Dry-run'da doğrulanacaklar: γ = 0'da kapılı adayın tabanla aynı çıktıyı verdiği; dondurulmuş parametrelerin gradyan almadığı; katlar arası grup kesişiminin boş olduğu; önbellek eşitliği.
+
+---
+
+## 12. Bu protokolde değişmeyecekler
+
+- Bölüm 3'teki gruplar ve katlar (`scene_groups.csv`, kural ve seed).
+- Bölüm 4'teki eğitim ayarları ve seed'ler (4.1'deki önceden tanımlı seed azaltma kuralı dışında).
+- Bölüm 5'teki 47 aday ve yerleşimler.
+- Bölüm 6'daki seçim kuralları, aileler, testler ve eşikler.
+- Bölüm 8'deki finalist, eğitim ve seçim kuralları; seçimin test değerlendirmesinden önce commit edilmesi.
+- TÜBİTAK proje modelinin silinmemesi ve FVEI kilitli testinin seçimde kullanılmaması.
+
+---
+
+## 13. Sapma kaydı
+
+| Tarih | Değişiklik | Gerekçe | Sonuçlar görülmüş müydü? |
+|---|---|---|---|
+| – | – | – | – |

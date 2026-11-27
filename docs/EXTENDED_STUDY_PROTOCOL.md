@@ -402,4 +402,4 @@ Dry-run'da doğrulanacaklar: γ = 0'da kapılı adayın tabanla aynı çıktıy�
 
 | Tarih | Değişiklik | Gerekçe | Sonuçlar görülmüş müydü? |
 |---|---|---|---|
-| – | – | – | – |
+| 27.11.2026 | Bölüm 4.1, 8.1, 9.2 ve 10'daki tüm tarihler bir ay ileri alındı: FVEI finalist seçimi 13.11.2026 → **13.12.2026**; son koşu günü 22.11.2026 → **22.12.2026**; Bölüm 9.2'deki yeni veri kesim tarihi 22.11.2026 → **22.12.2026**; proje sonu ve makale gönderim hedefi 30.11.2026 → **31.12.2026**. Koşu sırası, 4.1'deki seed azaltma kuralı (80 GPU saati), aday listesi, eğitim ayarları, seçim kuralları ve eşikler değişmedi. | Ön kayıt 27.10.2026'da yazıldı, ancak deney altyapısı (Bölüm 11) planlanan sürede tamamlanamadı ve ön kayıt commit'i 27.11.2026'ya kaldı. Eski tarihlerin hepsi geçtiği için harfiyen uygulanırsa hiçbir blok çalıştırılamazdı. Proje süresinin Aralık 2026'ya uzatılacağı varsayılarak takvim kaydırıldı. | Hayır. Bu protokoldeki hiçbir aday eğitilmedi veya değerlendirilmedi; `results/cv/` yok. |

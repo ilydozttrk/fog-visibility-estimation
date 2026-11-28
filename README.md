@@ -1,61 +1,61 @@
-# Fog Visibility Estimation using Transfer Learning
+# Transfer Öğrenme ile Sisli Görüntülerden Görüş Mesafesi Tahmini
 
 TÜBİTAK 2209-A kapsamında yürütülen bu araştırma projesi, sisli hava koşullarında görüntü tabanlı **sürekli görüş mesafesi tahmini** için transfer öğrenme tabanlı CNN mimarilerini incelemektedir.
 
-> **Project Status: Core research and software development completed.**
+> **Proje durumu: Temel araştırma ve yazılım geliştirme tamamlandı.**
 
 Çalışma kapsamında VGG16 ve ResNet50 mimarileri karşılaştırılmış, CBAM ve SE attention mekanizmaları değerlendirilmiş, seçilen VGG16 modeli gerçek dünya FVEI verisi üzerinde fine-tune edilmiş ve validation ile seçilen nihai model bağımsız held-out test setinde değerlendirilmiştir.
 
-Final model Flask tabanlı web prototipine entegre edilmiştir.
+Nihai model Flask tabanlı web prototipine entegre edilmiştir.
 
 ---
 
-# TÜBİTAK 2209-A Research Project
+# TÜBİTAK 2209-A Araştırma Projesi
 
-## Project Title
+## Proje Başlığı
 
 > **Transfer Öğrenme Temelli CNN Mimarilerinin Görüş Mesafesi Tahmininde Karşılaştırmalı Analizi**
 
-## Project Status
+## Proje Durumu
 
 **Teknik geliştirme tamamlandı.**
 
 Tamamlanan ana aşamalar:
 
 - FRIDA / FRIDA2 veri hazırlama
-- VGG16 baseline
-- ResNet50 baseline
-- Baseline comparison
+- VGG16 temel modeli
+- ResNet50 temel modeli
+- Temel modellerin karşılaştırılması
 - CBAM attention
 - SE attention
-- CIDET auxiliary real-world experiments
-- Benchmark-Visibility stress test
-- FVEI dataset audit
-- FVEI similarity screening
-- FVEI reproducible split
+- CIDET yardımcı gerçek dünya deneyleri
+- Benchmark-Visibility stres testi
+- FVEI veri seti denetimi
+- FVEI benzerlik taraması
+- Tekrarlanabilir FVEI bölmesi
 - FVEI fine-tuning
-- Validation-based checkpoint selection
-- Locked held-out FVEI test
-- Level-wise error analysis
+- Validation tabanlı checkpoint seçimi
+- Kilitli held-out FVEI testi
+- Seviye bazlı hata analizi
 - Flask API
-- Web interface
-- Checkpoint-independent automated API tests
-- Real-checkpoint end-to-end inference test
-- Final result tables
-- Final result figures
-- Research journal
-- Weekly progress documentation
-- Final results summary
-- TÜBİTAK final report drafts
-- Repository-wide quality control
+- Web arayüzü
+- Checkpoint'ten bağımsız otomatik API testleri
+- Gerçek checkpoint ile uçtan uca çıkarım testi
+- Nihai sonuç tabloları
+- Nihai sonuç grafikleri
+- Araştırma günlüğü
+- Haftalık ilerleme dokümantasyonu
+- Nihai sonuç özeti
+- TÜBİTAK sonuç raporu taslakları
+- Depo genelinde kalite kontrolü
 
-Proje şu anda **final raporlama, danışman kontrolü ve yayın hazırlığı** aşamasındadır.
+Proje şu anda **nihai raporlama, danışman kontrolü ve yayın hazırlığı** aşamasındadır.
 
 ---
 
-# Final Model
+# Nihai Model
 
-Final real-world inference model:
+Gerçek dünya çıkarımı için nihai model:
 
 > **VGG16 FVEI Block5 Fine-Tuned**
 
@@ -65,447 +65,447 @@ Checkpoint:
 vgg16_fvei_block5_best.pth
 ```
 
-Selected epoch:
+Seçilen epoch:
 
 **12**
 
-## Final FVEI Results
+## Nihai FVEI Sonuçları
 
-| Metric | Result |
+| Metrik | Sonuç |
 |---|---:|
 | Validation MAE | **26.4428 m** |
-| Held-Out Test MAE | **25.1347 m** |
-| Held-Out Test RMSE | **38.4440 m** |
-| Held-Out Test R² | **0.894442** |
-| Held-Out Test Bias | **+3.4534 m** |
-| Test Samples | **482** |
+| Held-out Test MAE | **25.1347 m** |
+| Held-out Test RMSE | **38.4440 m** |
+| Held-out Test R² | **0.894442** |
+| Held-out Test Bias | **+3.4534 m** |
+| Test örnek sayısı | **482** |
 
-The held-out test split was not used during checkpoint selection or hyperparameter tuning.
+Held-out test bölmesi checkpoint seçiminde veya hiperparametre ayarında kullanılmamıştır.
 
-No additional model tuning was performed after observing the final test results.
-
----
-
-# Research Objectives
-
-The main objectives of the project were:
-
-1. Estimate continuous visibility distance from foggy images.
-2. Adapt VGG16 and ResNet50 using transfer learning.
-3. Compare the architectures using MAE.
-4. Evaluate attention mechanisms on the selected baseline.
-5. Examine synthetic-to-real domain shift.
-6. Fine-tune the selected model using real-world data.
-7. Evaluate the final model on an independent held-out test set.
-8. Integrate the final model into a functional Flask prototype.
-
-Primary model-selection metric:
-
-> **Mean Absolute Error — MAE**
+Nihai test sonuçları görüldükten sonra modelde ek bir ayar yapılmamıştır.
 
 ---
 
-# Research Workflow
+# Araştırma Hedefleri
+
+Projenin ana hedefleri şunlardı:
+
+1. Sisli görüntülerden sürekli görüş mesafesini tahmin etmek.
+2. VGG16 ve ResNet50 mimarilerini transfer öğrenme ile uyarlamak.
+3. Mimarileri MAE ile karşılaştırmak.
+4. Seçilen temel model üzerinde attention mekanizmalarını değerlendirmek.
+5. Sentetikten gerçeğe alan kaymasını incelemek.
+6. Seçilen modeli gerçek dünya verisiyle fine-tune etmek.
+7. Nihai modeli bağımsız bir held-out test setinde değerlendirmek.
+8. Nihai modeli çalışan bir Flask prototipine entegre etmek.
+
+Birincil model seçim metriği:
+
+> **Ortalama Mutlak Hata — MAE**
+
+---
+
+# Araştırma Akışı
 
 ```text
 FRIDA / FRIDA2
         ↓
-Synthetic Dataset Preparation
+Sentetik veri seti hazırlama
         ↓
-Scene-Based Split
+Sahne bazlı bölme
         ↓
-VGG16 Baseline
+VGG16 temel modeli
         ↓
-ResNet50 Baseline
+ResNet50 temel modeli
         ↓
-Baseline Comparison
+Temel modellerin karşılaştırılması
         ↓
-Selected Synthetic Baseline: VGG16
+Seçilen sentetik temel model: VGG16
         ↓
-CBAM Attention
+CBAM attention
         ↓
-SE Attention
+SE attention
         ↓
-VGG16 Baseline Retained
+VGG16 temel modeli korundu
         ↓
-CIDET / Benchmark Auxiliary Experiments
+CIDET / Benchmark yardımcı deneyleri
         ↓
-FVEI Dataset Audit
+FVEI veri seti denetimi
         ↓
-FVEI Similarity Screening
+FVEI benzerlik taraması
         ↓
-FVEI Train / Validation / Locked Test Split
+FVEI eğitim / doğrulama / kilitli test bölmesi
         ↓
-VGG16 Block5 + Regression Head Fine-Tuning
+VGG16 Block5 + regresyon başlığı fine-tuning
         ↓
-Validation-Based Checkpoint Selection
+Validation tabanlı checkpoint seçimi
         ↓
-Locked FVEI Final Test
+Kilitli FVEI nihai testi
         ↓
-Final FVEI Model
+Nihai FVEI modeli
         ↓
-Flask Inference Prototype
+Flask çıkarım prototipi
 ```
 
 ---
 
-# 1. Synthetic Dataset — FRIDA / FRIDA2
+# 1. Sentetik Veri Seti — FRIDA / FRIDA2
 
-The controlled architecture comparison was performed using synthetic fog images derived from FRIDA and FRIDA2.
+Kontrollü mimari karşılaştırması, FRIDA ve FRIDA2'den türetilen sentetik sisli görüntülerle yapılmıştır.
 
-| Property | Value |
+| Özellik | Değer |
 |---|---:|
-| FRIDA Base Scenes | 18 |
-| FRIDA2 Base Scenes | 66 |
-| Total Scenes | 84 |
-| Visibility Levels | 8 |
-| Total Images | 672 |
+| FRIDA temel sahne sayısı | 18 |
+| FRIDA2 temel sahne sayısı | 66 |
+| Toplam sahne | 84 |
+| Görüş mesafesi seviyesi | 8 |
+| Toplam görüntü | 672 |
 
-Visibility levels:
+Görüş mesafesi seviyeleri:
 
-**50, 80, 100, 150, 200, 300, 500 and 800 metres**
+**50, 80, 100, 150, 200, 300, 500 ve 800 metre**
 
-A **scene-based split** was used to reduce the risk of different fog variants of the same scene appearing in different dataset partitions.
+Aynı sahnenin farklı sis varyantlarının farklı veri bölmelerine düşme riskini azaltmak için **sahne bazlı bölme** kullanılmıştır.
 
-## Synthetic Split
+## Sentetik Bölme
 
-| Split | Images |
+| Bölme | Görüntü |
 |---|---:|
-| Train | 464 |
-| Validation | 96 |
+| Eğitim | 464 |
+| Doğrulama | 96 |
 | Test | 112 |
 
-Random seed:
+Rastgele seed:
 
 **42**
 
 ---
 
-# 2. VGG16 vs ResNet50
+# 2. VGG16 ve ResNet50
 
-ImageNet-pretrained VGG16 and ResNet50 architectures were adapted to continuous visibility regression.
+ImageNet ile ön eğitilmiş VGG16 ve ResNet50 mimarileri sürekli görüş mesafesi regresyonuna uyarlanmıştır.
 
-## Baseline Results
+## Temel Model Sonuçları
 
-| Model | Best Validation MAE | Test MAE |
+| Model | En iyi Validation MAE | Test MAE |
 |---|---:|---:|
 | **VGG16** | **69.9705 m** | **66.7227 m** |
 | ResNet50 | 121.8414 m | 124.6181 m |
 
-Under the current FRIDA/FRIDA2 experimental configuration, VGG16 produced the lower held-out test MAE.
+Mevcut FRIDA/FRIDA2 deney yapılandırmasında held-out test MAE'si daha düşük olan model VGG16'dır.
 
-Selected synthetic baseline:
+Seçilen sentetik temel model:
 
 > **VGG16**
 
-The initial research hypothesis expected ResNet50 to produce the lower error because of its residual architecture. The experimental results did **not** support this hypothesis under the current dataset and training configuration.
+Başlangıçtaki araştırma hipotezi, residual mimarisi nedeniyle ResNet50'nin daha düşük hata vereceğini öngörüyordu. Mevcut veri seti ve eğitim yapılandırmasında deney sonuçları bu hipotezi **desteklememiştir**.
 
-This result should not be interpreted as a general claim that VGG16 is superior to ResNet50.
+Bu sonuç, VGG16'nın ResNet50'den genel olarak üstün olduğu şeklinde yorumlanmamalıdır.
 
 ---
 
-# 3. Attention Experiments
+# 3. Attention Deneyleri
 
-Two attention approaches were evaluated on the selected VGG16 baseline:
+Seçilen VGG16 temel modeli üzerinde iki attention yaklaşımı değerlendirilmiştir:
 
 - **CBAM — Convolutional Block Attention Module**
 - **SE — Squeeze-and-Excitation**
 
-## Synthetic Test Results
+## Sentetik Test Sonuçları
 
 | Model | Validation MAE | Test MAE |
 |---|---:|---:|
-| **VGG16 Baseline** | 69.9705 m | **66.7227 m** |
+| **VGG16 temel model** | 69.9705 m | **66.7227 m** |
 | VGG16 + CBAM | **69.3274 m** | 67.6214 m |
 | VGG16 + SE | 70.6083 m | 72.4412 m |
-| ResNet50 Baseline | 121.8414 m | 124.6181 m |
+| ResNet50 temel model | 121.8414 m | 124.6181 m |
 
-CBAM slightly reduced validation MAE but did not improve the held-out synthetic test MAE.
+CBAM validation MAE'sini az miktarda düşürmüş, ancak held-out sentetik test MAE'sini iyileştirmemiştir.
 
-SE also did not improve the baseline result.
+SE de temel model sonucunu iyileştirmemiştir.
 
-Therefore, the original VGG16 baseline checkpoint was retained as the starting point for real-world adaptation.
-
----
-
-# 4. Synthetic Model Comparison Figure
-
-![Synthetic model comparison](figures/synthetic_model_test_mae_comparison.png)
+Bu nedenle gerçek dünya uyarlamasının başlangıç noktası olarak orijinal VGG16 temel model checkpoint'i korunmuştur.
 
 ---
 
-# 5. Auxiliary Real-World Experiments
+# 4. Sentetik Model Karşılaştırma Grafiği
 
-Before the final FVEI workflow was available, CIDET and Benchmark-Visibility were used as auxiliary real-world experiments.
+![Sentetik model karşılaştırması](figures/synthetic_model_test_mae_comparison.png)
 
-These experiments were retained because they provide useful evidence about synthetic-to-real domain shift and cross-dataset target-range sensitivity.
+---
 
-They were **not** used to select the final FVEI checkpoint.
+# 5. Yardımcı Gerçek Dünya Deneyleri
 
-## CIDET Zero-Shot Evaluation
+Nihai FVEI iş akışı kullanılabilir hale gelmeden önce CIDET ve Benchmark-Visibility yardımcı gerçek dünya deneyleri olarak kullanılmıştır.
 
-Synthetic VGG16 zero-shot MAE:
+Bu deneyler, sentetikten gerçeğe alan kayması ve veri setleri arası hedef aralığı duyarlılığı hakkında yararlı kanıt sağladıkları için korunmuştur.
+
+Nihai FVEI checkpoint'inin seçiminde **kullanılmamışlardır**.
+
+## CIDET Zero-Shot Değerlendirmesi
+
+Sentetik VGG16 zero-shot MAE:
 
 > **2258.8934 m**
 
-This result showed a substantial domain and target-range shift between the synthetic training setup and CIDET.
+Bu sonuç, sentetik eğitim düzeni ile CIDET arasında belirgin bir alan ve hedef aralığı kayması olduğunu göstermiştir.
 
 ## CIDET Fine-Tuning
 
-| Strategy | Validation MAE |
+| Strateji | Validation MAE |
 |---|---:|
-| Head-only + L1 | 446.5714 m |
+| Yalnızca başlık + L1 | 446.5714 m |
 | Block5 + L1 | 326.6640 m |
-| Block5 + Balanced Sampling + L1 | 334.9808 m |
+| Block5 + dengeli örnekleme + L1 | 334.9808 m |
 | Block5 + Huber | **324.1948 m** |
 
 ---
 
-# 6. Benchmark-Visibility Stress Test
+# 6. Benchmark-Visibility Stres Testi
 
-The CIDET development model was additionally evaluated on Benchmark-Visibility without further adaptation.
+CIDET geliştirme modeli, ek uyarlama yapılmadan Benchmark-Visibility üzerinde de değerlendirilmiştir.
 
-| Metric | Result |
+| Metrik | Sonuç |
 |---|---:|
 | MAE | 11314.7801 m |
 | RMSE | 13148.0802 m |
-| Mean Signed Error | -11310.9893 m |
-| Pearson Correlation | 0.585183 |
-| Prediction Range | 97.43–1308.30 m |
-| Target Range | 112–20000 m |
+| Ortalama işaretli hata | -11310.9893 m |
+| Pearson korelasyonu | 0.585183 |
+| Tahmin aralığı | 97.43–1308.30 m |
+| Hedef aralığı | 112–20000 m |
 
-The experiment showed substantial prediction-range compression and systematic underestimation under a much broader target range.
+Deney, çok daha geniş bir hedef aralığında tahmin aralığının belirgin biçimde sıkıştığını ve sistematik olarak düşük tahmin yapıldığını göstermiştir.
 
-This negative result was retained as a cross-dataset generalization finding and was not used for final FVEI model tuning.
+Bu olumsuz sonuç, veri setleri arası genelleme bulgusu olarak korunmuş ve nihai FVEI modelinin ayarında kullanılmamıştır.
 
 ---
 
-# 7. FVEI Dataset Audit
+# 7. FVEI Veri Seti Denetimi
 
-After access to FVEI was obtained, a dedicated audit and preparation pipeline was developed for the original ZIP archive.
+FVEI'ye erişim sağlandıktan sonra orijinal ZIP arşivi için özel bir denetim ve hazırlık hattı geliştirilmiştir.
 
-Source ZIP SHA256:
+Kaynak ZIP SHA256:
 
 ```text
 07a04256b5e7df5319549e9546cf91da47817d978f52a36b6b53f6e43f36154d
 ```
 
-## Audit Summary
+## Denetim Özeti
 
-| Category | Samples |
+| Kategori | Örnek |
 |---|---:|
-| Retained | 4109 |
-| Exact-label | 3209 |
-| Level-4 / 500 m analysis group | 900 |
-| Conflicting duplicates rejected | 229 |
-| Outside-level-range rejected | 32 |
-| Redundant identical images removed | 130 |
+| Korunan | 4109 |
+| Kesin etiketli | 3209 |
+| Seviye 4 / 500 m analiz grubu | 900 |
+| Reddedilen çelişkili kopyalar | 229 |
+| Seviye aralığı dışında olduğu için reddedilen | 32 |
+| Çıkarılan özdeş görüntüler | 130 |
 
-## Exact-Label Distribution
+## Kesin Etiket Dağılımı
 
-| Level | Samples | Observed Range |
+| Seviye | Örnek | Gözlenen aralık |
 |---|---:|---:|
-| Level 0 | 785 | 12–49 m |
-| Level 1 | 846 | 51–99 m |
-| Level 2 | 793 | 101–199 m |
-| Level 3 | 785 | 201–499 m |
+| Seviye 0 | 785 | 12–49 m |
+| Seviye 1 | 846 | 51–99 m |
+| Seviye 2 | 793 | 101–199 m |
+| Seviye 3 | 785 | 201–499 m |
 
-The 900 images carrying the 500 m label were kept separate from exact-label regression metrics.
+500 m etiketi taşıyan 900 görüntü, kesin etiketli regresyon metriklerinden ayrı tutulmuştur.
 
-> **Methodological note:** the precise ceiling/censored semantics of the 500 m group should be independently verified from the official dataset documentation before publication.
+> **Yöntemsel not:** 500 m grubunun tam olarak üst sınır/sansürlü değer mi olduğu, yayından önce resmî veri seti dokümantasyonundan bağımsız olarak doğrulanmalıdır.
 
 ---
 
-# 8. FVEI Split Strategy
+# 8. FVEI Bölme Stratejisi
 
-Exact-label samples were split using visibility-level stratification.
+Kesin etiketli örnekler görüş seviyesine göre tabakalı olarak bölünmüştür.
 
-Initial target proportions:
+Başlangıç hedef oranları:
 
 ```text
-Train       70%
-Validation  15%
-Test        15%
+Eğitim      %70
+Doğrulama   %15
+Test        %15
 ```
 
-Random seed:
+Rastgele seed:
 
 **42**
 
-Strict pre-training cross-split similarity screening identified two suspicious validation-side samples:
+Eğitim öncesi yapılan sıkı bölmeler arası benzerlik taraması, doğrulama tarafında iki şüpheli örnek belirlemiştir:
 
 ```text
 fog open data/0/0-381-47.jpg
 fog open data/1/1-00073-62.jpg
 ```
 
-These two validation samples were excluded.
+Bu iki doğrulama örneği çıkarılmıştır.
 
-The test split was not changed.
+Test bölmesi değiştirilmemiştir.
 
-## Final FVEI Split
+## Nihai FVEI Bölmesi
 
-| Split | Samples |
+| Bölme | Örnek |
 |---|---:|
-| Train | 2245 |
-| Validation | 480 |
-| Locked Test | 482 |
-| Similarity Exclusions | 2 |
-| Level-4 / 500 m Analysis | 900 |
+| Eğitim | 2245 |
+| Doğrulama | 480 |
+| Kilitli test | 482 |
+| Benzerlik nedeniyle çıkarılan | 2 |
+| Seviye 4 / 500 m analizi | 900 |
 
-## Exact-Label Level Distribution
+## Kesin Etiketli Seviye Dağılımı
 
-| Split | Level 0 | Level 1 | Level 2 | Level 3 |
+| Bölme | Seviye 0 | Seviye 1 | Seviye 2 | Seviye 3 |
 |---|---:|---:|---:|---:|
-| Train | 549 | 592 | 555 | 549 |
-| Validation | 117 | 126 | 119 | 118 |
+| Eğitim | 549 | 592 | 555 | 549 |
+| Doğrulama | 117 | 126 | 119 | 118 |
 | Test | 118 | 127 | 119 | 118 |
 
-Reliable scene/camera identifiers were not available in the current FVEI pipeline.
+Mevcut FVEI hattında güvenilir sahne/kamera kimlikleri bulunmamaktadır.
 
-Therefore, residual sample dependence cannot be completely excluded even after similarity screening.
+Bu nedenle benzerlik taramasından sonra bile örnekler arasında kalan bağımlılık tamamen dışlanamaz.
 
 ---
 
 # 9. FVEI Fine-Tuning
 
-Starting checkpoint:
+Başlangıç checkpoint'i:
 
 ```text
 vgg16_baseline_best.pth
 ```
 
-Fine-tuning strategy:
+Fine-tuning stratejisi:
 
 ```text
-VGG16 Blocks 1–4 → Frozen
-VGG16 Block 5     → Trainable
-Regression Head   → Trainable
+VGG16 Blok 1–4     → Dondurulmuş
+VGG16 Blok 5       → Eğitilebilir
+Regresyon başlığı  → Eğitilebilir
 ```
 
-## Training Configuration
+## Eğitim Yapılandırması
 
-| Parameter | Value |
+| Parametre | Değer |
 |---|---:|
-| Epochs | 20 |
-| Batch Size | 16 |
-| Block 5 Learning Rate | 1e-5 |
-| Regression Head Learning Rate | 1e-4 |
-| Weight Decay | 1e-5 |
-| Loss | L1Loss / MAE |
-| Random Seed | 42 |
+| Epoch | 20 |
+| Batch size | 16 |
+| Blok 5 öğrenme oranı | 1e-5 |
+| Regresyon başlığı öğrenme oranı | 1e-4 |
+| Weight decay | 1e-5 |
+| Kayıp | L1Loss / MAE |
+| Rastgele seed | 42 |
 
-Trainable parameters:
+Eğitilebilir parametreler:
 
-| Parameter Group | Count |
+| Parametre grubu | Sayı |
 |---|---:|
-| Block 5 | 7,079,424 |
-| Regression Head | 12,911,361 |
+| Blok 5 | 7,079,424 |
+| Regresyon başlığı | 12,911,361 |
 
-Only the train and validation splits were used during development.
+Geliştirme sırasında yalnızca eğitim ve doğrulama bölmeleri kullanılmıştır.
 
-The locked test split remained unavailable to the training pipeline.
+Kilitli test bölmesi eğitim hattının erişimine kapalı tutulmuştur.
 
 ---
 
-# 10. FVEI Model Selection
+# 10. FVEI Model Seçimi
 
-The checkpoint was selected using validation MAE.
+Checkpoint, validation MAE'si kullanılarak seçilmiştir.
 
-| Metric | Result |
+| Metrik | Sonuç |
 |---|---:|
-| Best Epoch | **12** |
-| Best Validation MAE | **26.4428 m** |
+| En iyi epoch | **12** |
+| En iyi validation MAE | **26.4428 m** |
 
-Final checkpoint:
+Nihai checkpoint:
 
 ```text
 vgg16_fvei_block5_best.pth
 ```
 
-Training MAE continued to decrease after epoch 12, while validation MAE did not show a sustained improvement.
+Eğitim MAE'si 12. epoch'tan sonra düşmeye devam ederken validation MAE'sinde kalıcı bir iyileşme görülmemiştir.
 
-This behaviour is consistent with mild overfitting after the validation-selected checkpoint.
+Bu davranış, validation ile seçilen checkpoint'ten sonra hafif bir aşırı öğrenme ile tutarlıdır.
 
-## Fine-Tuning Curve
+## Fine-Tuning Eğrisi
 
-![FVEI fine-tuning curve](figures/fvei_finetuning_mae_curve.png)
+![FVEI fine-tuning eğrisi](figures/fvei_finetuning_mae_curve.png)
 
 ---
 
-# 11. Locked FVEI Test Evaluation
+# 11. Kilitli FVEI Test Değerlendirmesi
 
-After checkpoint selection was completed, the validation-selected epoch 12 checkpoint was evaluated on the previously unused 482-image exact-label test split.
+Checkpoint seçimi tamamlandıktan sonra, validation ile seçilen 12. epoch checkpoint'i daha önce hiç kullanılmamış 482 görüntülük kesin etiketli test bölmesinde değerlendirilmiştir.
 
-## Final Test Results
+## Nihai Test Sonuçları
 
-| Metric | Result |
+| Metrik | Sonuç |
 |---|---:|
-| Test Samples | 482 |
+| Test örnek sayısı | 482 |
 | **MAE** | **25.1347 m** |
 | **RMSE** | **38.4440 m** |
 | **R²** | **0.894442** |
-| Bias / Mean Signed Error | **+3.4534 m** |
+| Bias / ortalama işaretli hata | **+3.4534 m** |
 
 Validation MAE:
 
 > **26.4428 m**
 
-Held-out Test MAE:
+Held-out test MAE:
 
 > **25.1347 m**
 
-No checkpoint selection, hyperparameter tuning or training-strategy modification was performed after observing the locked test results.
+Kilitli test sonuçları görüldükten sonra checkpoint seçimi, hiperparametre ayarı veya eğitim stratejisi değişikliği yapılmamıştır.
 
 ---
 
-# 12. Level-Wise FVEI Test Results
+# 12. Seviye Bazlı FVEI Test Sonuçları
 
-| Level | N | MAE | RMSE | Bias |
+| Seviye | N | MAE | RMSE | Bias |
 |---|---:|---:|---:|---:|
-| Level 0 | 118 | 11.1879 m | 14.2664 m | +7.5328 m |
-| Level 1 | 127 | 12.5699 m | 15.7690 m | -3.7466 m |
-| Level 2 | 119 | 21.8013 m | 29.4082 m | +8.4794 m |
-| Level 3 | 118 | 55.9664 m | 68.5106 m | +2.0548 m |
+| Seviye 0 | 118 | 11.1879 m | 14.2664 m | +7.5328 m |
+| Seviye 1 | 127 | 12.5699 m | 15.7690 m | -3.7466 m |
+| Seviye 2 | 119 | 21.8013 m | 29.4082 m | +8.4794 m |
+| Seviye 3 | 118 | 55.9664 m | 68.5106 m | +2.0548 m |
 
-Level 3 produced the highest MAE and RMSE in the current held-out FVEI test.
+Mevcut held-out FVEI testinde en yüksek MAE ve RMSE Seviye 3'te görülmüştür.
 
-The relatively small Level 3 bias compared with MAE and RMSE suggests that the larger error is not explained only by a one-direction systematic offset.
+Seviye 3'teki bias'ın MAE ve RMSE'ye göre görece küçük olması, büyük hatanın yalnızca tek yönlü sistematik bir kaymayla açıklanamayacağını düşündürmektedir.
 
-## Level-Wise Error Figure
+## Seviye Bazlı Hata Grafiği
 
-![FVEI level-wise error comparison](figures/fvei_levelwise_error_comparison.png)
+![FVEI seviye bazlı hata karşılaştırması](figures/fvei_levelwise_error_comparison.png)
 
 ---
 
-# 13. Level-4 / 500 m Separate Analysis
+# 13. Seviye 4 / 500 m Ayrı Analizi
 
-The 900 samples in this group were evaluated separately from exact-label MAE, RMSE and R².
+Bu gruptaki 900 örnek, kesin etiketli MAE, RMSE ve R² hesaplarından ayrı olarak değerlendirilmiştir.
 
-| Metric | Result |
+| Metrik | Sonuç |
 |---|---:|
-| Samples | 900 |
-| Mean Prediction | 563.4542 m |
-| Median Prediction | 559.8888 m |
-| Predictions ≥ 500 m | 840 / 900 |
-| Fraction ≥ 500 m | 93.33% |
-| Mean Shortfall Below 500 m | 1.6444 m |
+| Örnek | 900 |
+| Ortalama tahmin | 563.4542 m |
+| Medyan tahmin | 559.8888 m |
+| 500 m ve üzeri tahminler | 840 / 900 |
+| 500 m ve üzeri oranı | %93.33 |
+| 500 m altındaki ortalama açık | 1.6444 m |
 
-These values are reported separately and are not interpreted as standard exact-label regression metrics.
+Bu değerler ayrı raporlanmıştır ve standart kesin etiketli regresyon metrikleri olarak yorumlanmamalıdır.
 
 ---
 
-# 14. Flask Web Prototype
+# 14. Flask Web Prototipi
 
-The final FVEI checkpoint is integrated into a Flask-based research prototype.
+Nihai FVEI checkpoint'i Flask tabanlı bir araştırma prototipine entegre edilmiştir.
 
-## Final Inference Model
+## Nihai Çıkarım Modeli
 
 ```text
 VGG16 FVEI Block5 Fine-Tuned
 ```
 
-## API Endpoints
+## API Uç Noktaları
 
 ```text
 GET  /
@@ -513,16 +513,16 @@ GET  /health
 POST /predict
 ```
 
-The web application supports:
+Web uygulaması şunları destekler:
 
-- JPG / JPEG / PNG upload
-- Image preview
-- Model inference
-- Visibility prediction in metres
-- REST-style prediction endpoint
-- Health endpoint
+- JPG / JPEG / PNG yükleme
+- Görüntü önizleme
+- Model çıkarımı
+- Metre cinsinden görüş mesafesi tahmini
+- REST tarzı tahmin uç noktası
+- Sağlık kontrolü uç noktası
 
-Example `/predict` response:
+Örnek `/predict` yanıtı:
 
 ```json
 {
@@ -533,59 +533,57 @@ Example `/predict` response:
 }
 ```
 
-Automated API tests:
+Otomatik API testleri:
 
-> **6 / 6 passed**
+> **6 / 6 geçti**
 
-The automated API test suite is checkpoint-independent.
+Otomatik API test paketi checkpoint'ten bağımsızdır.
 
-A separate local smoke test using the real final checkpoint also verified the full:
+Gerçek nihai checkpoint ile yapılan ayrı bir yerel duman testi de aşağıdaki akışın tamamını başarıyla doğrulamıştır:
 
 ```text
-upload
+yükleme
   ↓
-image decoding
+görüntü çözme
   ↓
-preprocessing
+ön işleme
   ↓
-VGG16 FVEI inference
+VGG16 FVEI çıkarımı
   ↓
-JSON response
+JSON yanıtı
 ```
-
-workflow successfully.
 
 ---
 
-# 15. Running the Flask Prototype
+# 15. Flask Prototipini Çalıştırma
 
-Create and activate a Python environment, then install the project dependencies:
+Bir Python ortamı oluşturup etkinleştirin, ardından proje bağımlılıklarını kurun:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The trained checkpoint is intentionally not tracked by Git.
+Eğitilmiş checkpoint bilerek Git ile izlenmemektedir.
 
-Place the final checkpoint at:
+Nihai checkpoint'i şu konuma yerleştirin:
 
 ```text
 results/checkpoints/vgg16_fvei_block5_best.pth
 ```
 
-Run the application from the repository root:
+Uygulamayı depo kökünden çalıştırın:
 
 ```bash
 python -m src.api.app
 ```
 
-Default local address:
+Varsayılan yerel adres:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-Health endpoint:
+Sağlık kontrolü uç noktası:
 
 ```text
 http://127.0.0.1:5000/health
@@ -593,25 +591,25 @@ http://127.0.0.1:5000/health
 
 ---
 
-# 16. Preprocessing
+# 16. Ön İşleme
 
-Common inference pipeline:
+Ortak çıkarım hattı:
 
 ```text
-RGB Conversion
+RGB dönüşümü
       ↓
-Resize 224 × 224
+224 × 224 yeniden boyutlandırma
       ↓
 ToTensor
       ↓
-ImageNet Normalization
+ImageNet normalizasyonu
       ↓
 VGG16
       ↓
-Visibility Regression
+Görüş mesafesi regresyonu
 ```
 
-ImageNet normalization:
+ImageNet normalizasyonu:
 
 ```text
 Mean = [0.485, 0.456, 0.406]
@@ -620,24 +618,24 @@ Std  = [0.229, 0.224, 0.225]
 
 ---
 
-# 17. Reproducibility
+# 17. Tekrarlanabilirlik
 
-The primary experimental configuration uses:
+Birincil deney yapılandırması şunu kullanır:
 
-> **Random Seed: 42**
+> **Rastgele seed: 42**
 
-Reproducibility measures include:
+Tekrarlanabilirlik önlemleri:
 
-- fixed dataset splits
-- common preprocessing
-- validation-based checkpoint selection
-- separate training and evaluation scripts
-- explicit experiment reports
-- deterministic settings where supported
+- sabit veri bölmeleri
+- ortak ön işleme
+- validation tabanlı checkpoint seçimi
+- ayrı eğitim ve değerlendirme betikleri
+- açık deney raporları
+- desteklendiği yerlerde deterministik ayarlar
 
-During GPU training, strict deterministic execution was not available for every CUDA operation used by VGG16.
+GPU eğitimi sırasında VGG16'nın kullandığı her CUDA işlemi için katı deterministik çalışma mümkün değildi.
 
-The training utilities therefore use:
+Bu nedenle eğitim yardımcıları şunu kullanır:
 
 ```python
 torch.use_deterministic_algorithms(
@@ -646,11 +644,11 @@ torch.use_deterministic_algorithms(
 )
 ```
 
-Bit-for-bit identical GPU reproduction is therefore not guaranteed.
+Dolayısıyla GPU'da bit düzeyinde birebir aynı sonuç garanti edilmez.
 
 ---
 
-# 18. Technology Stack
+# 18. Teknoloji Yığını
 
 - Python
 - PyTorch
@@ -669,7 +667,7 @@ Bit-for-bit identical GPU reproduction is therefore not guaranteed.
 
 ---
 
-# 19. Repository Structure
+# 19. Depo Yapısı
 
 ```text
 .
@@ -705,22 +703,22 @@ Bit-for-bit identical GPU reproduction is therefore not guaranteed.
 └── requirements.txt
 ```
 
-Datasets and model checkpoints are intentionally excluded from Git tracking. The FVEI split manifest and six image-level FVEI prediction CSVs are also kept local until redistribution permission is confirmed. Aggregate FVEI metrics, statistical summaries, training histories and plots are published, together with the synthetic experiment results. See [`docs/DATASETS.md`](docs/DATASETS.md) for data access and the exact reproduction limits.
+Veri setleri ve model checkpoint'leri bilerek Git takibinin dışında tutulmuştur. FVEI bölme manifesti ve görüntü bazlı altı FVEI tahmin CSV'si de yeniden dağıtım izni doğrulanana kadar yerelde tutulmaktadır. Toplu FVEI metrikleri, istatistik özetleri, eğitim geçmişleri ve grafikler, sentetik deney sonuçlarıyla birlikte yayımlanmıştır. Veri erişimi ve tekrar üretilebilirliğin kesin sınırları için bkz. [`docs/DATASETS.md`](docs/DATASETS.md).
 
-A public checkout can recompute synthetic and multi-seed statistics with `python -m src.evaluation.statistical_analysis --no-figure --output-dir results/ci_statistics`. Missing FVEI prediction files are skipped; this command writes to a separate directory and preserves the published full report. Recomputing FVEI bootstrap intervals requires the original private prediction CSVs. Reproducing the same FVEI split also requires the existing private locked manifest; it must not be regenerated.
+Açık bir checkout'ta sentetik ve çoklu seed istatistikleri `python -m src.evaluation.statistical_analysis --no-figure --output-dir results/ci_statistics` komutuyla yeniden hesaplanabilir. Eksik FVEI tahmin dosyaları atlanır; bu komut ayrı bir dizine yazar ve yayımlanan tam raporu değiştirmez. FVEI bootstrap aralıklarını yeniden hesaplamak için orijinal özel tahmin CSV'leri gerekir. Aynı FVEI bölmesini elde etmek için de mevcut özel kilitli manifest gerekir; bu manifest yeniden üretilmemelidir.
 
 ---
 
-# 20. Important Research Documents
+# 20. Önemli Araştırma Dokümanları
 
-## Final Project Documents
+## Nihai Proje Dokümanları
 
 - [`final_results_summary.md`](docs/reports/final_results_summary.md)
 - [`tubitak_final_report_draft.md`](docs/reports/tubitak_final_report_draft.md)
 - [`tubitak_final_report_official_format.md`](docs/reports/tubitak_final_report_official_format.md)
 - [`weekly_progress_log.md`](docs/reports/weekly_progress_log.md)
 
-## Experiment Reports
+## Deney Raporları
 
 - [`baseline_comparison.md`](docs/reports/baseline_comparison.md)
 - [`attention_comparison.md`](docs/reports/attention_comparison.md)
@@ -729,222 +727,222 @@ A public checkout can recompute synthetic and multi-seed statistics with `python
 - [`cidet_real_world_evaluation.md`](docs/reports/cidet_real_world_evaluation.md)
 - [`benchmark_visibility_external_evaluation.md`](docs/reports/benchmark_visibility_external_evaluation.md)
 
-## Statistics, Data and Reproducibility
+## İstatistik, Veri ve Tekrarlanabilirlik
 
 - [`statistical_analysis.md`](docs/reports/statistical_analysis.md)
 - [`DATASETS.md`](docs/DATASETS.md)
 - [`REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)
 
-## Research Journal
+## Araştırma Günlüğü
 
 [`docs/research_notes/arastirma_gunlugu.md`](docs/research_notes/arastirma_gunlugu.md)
 
-The final results summary and TÜBİTAK report drafts retain their original content. The later validation experiments and statistical findings are documented separately in [`docs/reports/statistical_analysis.md`](docs/reports/statistical_analysis.md) and the sections below; those drafts still need corresponding editorial updates before submission.
+Nihai sonuç özeti ve TÜBİTAK rapor taslakları orijinal içeriklerini korumaktadır. Sonraki doğrulama deneyleri ve istatistiksel bulgular ayrı olarak [`docs/reports/statistical_analysis.md`](docs/reports/statistical_analysis.md) dosyasında ve aşağıdaki bölümlerde belgelenmiştir; bu taslakların gönderimden önce buna uygun editoryal güncellemeleri yapılmalıdır.
 
 ---
 
-# Statistical Analysis and Validation Experiments
+# İstatistiksel Analiz ve Doğrulama Deneyleri
 
-The research proposal formulated the hypothesis in terms of a *statistically significant* MAE difference. This is now tested directly from the saved predictions with [`src/evaluation/statistical_analysis.py`](src/evaluation/statistical_analysis.py) (no retraining). Full report: [`docs/reports/statistical_analysis.md`](docs/reports/statistical_analysis.md).
+Araştırma önerisi, hipotezi *istatistiksel olarak anlamlı* bir MAE farkı üzerinden kurmuştu. Bu artık kaydedilmiş tahminlerden, yeniden eğitim yapılmadan, [`src/evaluation/statistical_analysis.py`](src/evaluation/statistical_analysis.py) ile doğrudan sınanmaktadır. Tam rapor: [`docs/reports/statistical_analysis.md`](docs/reports/statistical_analysis.md).
 
-The 8 fog variants of a scene are not independent, so the **scene** is the unit of analysis on the synthetic test set (112 images, 14 scenes): scene-level Wilcoxon signed-rank test, scene-level cluster bootstrap 95% CI, Holm correction.
+Bir sahnenin 8 sis varyantı birbirinden bağımsız değildir. Bu nedenle sentetik test kümesinde (112 görüntü, 14 sahne) analiz birimi **sahnedir**: sahne düzeyinde Wilcoxon işaretli sıra testi, sahne düzeyinde küme bootstrap ile %95 güven aralığı ve Holm düzeltmesi.
 
-| Comparison vs VGG16 Baseline | MAE difference [95% CI] | Scenes where VGG16 is better | Holm-adjusted p |
+| VGG16 temel modele karşı | MAE farkı [%95 GA] | VGG16'nın daha iyi olduğu sahne | Holm düzeltmeli p |
 |---|---:|---:|---:|
-| ResNet50 Baseline | +57.90 m [48.84, 67.29] | 14 / 14 | 3.7 × 10⁻⁴ |
+| ResNet50 temel model | +57.90 m [48.84, 67.29] | 14 / 14 | 3.7 × 10⁻⁴ |
 | VGG16 + CBAM | +0.90 m [−3.24, 5.39] | 8 / 14 | 0.76 |
 | VGG16 + SE | +5.72 m [3.29, 7.95] | 13 / 14 | 0.0024 |
 
-- The difference between VGG16 and ResNet50 is statistically significant **in the opposite direction** to the hypothesis.
-- CBAM is statistically indistinguishable from the baseline.
-- SE is significantly worse than the baseline.
-- FVEI locked test MAE: **25.13 m [23.12, 27.20]** (image-level, level-stratified bootstrap; scene/camera IDs are unavailable, so this interval may be slightly optimistic).
+- VGG16 ile ResNet50 arasındaki fark istatistiksel olarak anlamlıdır, ancak hipotezin **tersi yönündedir**.
+- CBAM istatistiksel olarak temel modelden ayırt edilemez.
+- SE temel modelden anlamlı düzeyde kötüdür.
+- FVEI kilitli test MAE: **25.13 m [23.12, 27.20]** (görüntü düzeyinde, seviyeye göre tabakalı bootstrap; sahne/kamera kimlikleri bulunmadığı için bu aralık biraz iyimser olabilir).
 
-The table above describes the original seed-42 experiments. The extended experiments use the frozen [`model selection protocol`](docs/MODEL_SELECTION_PROTOCOL.md); commands and registration chronology are in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+Yukarıdaki tablo orijinal seed 42 deneylerini açıklar. Genişletilmiş deneyler dondurulmuş [`model seçim protokolünü`](docs/MODEL_SELECTION_PROTOCOL.md) kullanır; komutlar ve kayıt kronolojisi [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) dosyasındadır.
 
-| Validation comparison | Test MAE (m) | Difference vs reference [95% CI] | Holm p / outcome |
+| Doğrulama karşılaştırması | Test MAE (m) | Referansa göre fark [%95 GA] | Holm p / sonuç |
 |---|---|---|---|
-| **Primary: VGG16 vs ResNet50, maximum 200 epochs, patience 20, 5 seeds** | VGG16 **53.87 ± 0.81**; ResNet50 **81.41 ± 1.94** | ResNet50 − VGG16: **+27.53 [7.94, 48.91] m** | **0.0419**; VGG16 better in 5/5 seeds; convergence warning below |
-| Sensitivity: both architectures, 20 epochs, 5 seeds | VGG16 63.99 ± 1.31; ResNet50 127.64 ± 3.71 | +63.65 [54.43, 72.84] m | 0.000366; ResNet50 did not converge in any seed |
-| Sensitivity: VGG16 20 vs ResNet50 50 epochs, 5 seeds | VGG16 63.99 ± 1.31; ResNet50 86.29 ± 2.00 | +22.30 [11.75, 32.42] m | 0.00464; ResNet50 did not converge in any seed |
-| Conditional ResNet50 + CBAM / SE | Full experiments not run | Trigger condition was not met | Existing VGG16 attention results remain applicable |
-| FVEI: ResNet50 synthetic → real vs final VGG16, seed 42 | ResNet50 27.48; VGG16 25.13 | +2.34 [0.62, 4.09] m | 0.0636; no significant difference after Holm correction |
-| FVEI ablation: VGG16 ImageNet → real vs staged final VGG16, seed 42 | ImageNet → real 24.33; staged 25.13 | −0.80 [−1.96, 0.38] m | 0.0700; a benefit from the synthetic stage was not established |
+| **Birincil: VGG16 ve ResNet50, en fazla 200 epoch, patience 20, 5 seed** | VGG16 **53.87 ± 0.81**; ResNet50 **81.41 ± 1.94** | ResNet50 − VGG16: **+27.53 [7.94, 48.91] m** | **0.0419**; VGG16 5/5 seed'de daha iyi; yakınsama uyarısı aşağıda |
+| Duyarlılık: iki mimari de 20 epoch, 5 seed | VGG16 63.99 ± 1.31; ResNet50 127.64 ± 3.71 | +63.65 [54.43, 72.84] m | 0.000366; ResNet50 hiçbir seed'de yakınsamadı |
+| Duyarlılık: VGG16 20 epoch, ResNet50 50 epoch, 5 seed | VGG16 63.99 ± 1.31; ResNet50 86.29 ± 2.00 | +22.30 [11.75, 32.42] m | 0.00464; ResNet50 hiçbir seed'de yakınsamadı |
+| Koşullu ResNet50 + CBAM / SE | Tam deneyler çalıştırılmadı | Tetikleme koşulu sağlanmadı | Mevcut VGG16 attention sonuçları geçerliliğini korur |
+| FVEI: sentetikten gerçeğe ResNet50 ve nihai VGG16, seed 42 | ResNet50 27.48; VGG16 25.13 | +2.34 [0.62, 4.09] m | 0.0636; Holm düzeltmesinden sonra anlamlı fark yok |
+| FVEI ablasyonu: ImageNet'ten gerçeğe VGG16 ve aşamalı nihai VGG16, seed 42 | ImageNet → gerçek 24.33; aşamalı 25.13 | −0.80 [−1.96, 0.38] m | 0.0700; sentetik aşamanın faydası gösterilemedi |
 
-The exact primary protocol decision is **“VGG16 anlamlı düzeyde daha iyi (uyarı: tüm seed'ler bütçe içinde yakınsamadı)”**. VGG16 early-stopped in 5/5 seeds (58–96 epochs), ResNet50 in 3/5 (132–179 epochs); ResNet50 seeds 7 and 123 reached the 200-epoch cap. The budget was not increased. The statistical conditions favor VGG16 within this registered budget, but this is not a comparison in which every ResNet50 seed demonstrably converged. The ResNet50 superiority hypothesis is rejected in the opposite direction within this experiment, with that limitation.
+Birincil protokol kararının tam ifadesi **“VGG16 anlamlı düzeyde daha iyi (uyarı: tüm seed'ler bütçe içinde yakınsamadı)”** şeklindedir. VGG16 5/5 seed'de (58–96 epoch), ResNet50 ise 3/5 seed'de (132–179 epoch) erken durdu; ResNet50'nin 7 ve 123 seed'leri 200 epoch sınırına ulaştı. Bütçe artırılmadı. İstatistiksel koşullar kayıtlı bütçe içinde VGG16 lehinedir, ancak bu karşılaştırmada her ResNet50 seed'inin yakınsadığı gösterilmiş değildir. ResNet50'nin üstünlüğü hipotezi, bu sınırlamayla birlikte, bu deneyde ters yönde reddedilmiştir.
 
-Synthetic values are means ± sample standard deviations over five training seeds on one fixed scene split. Confidence intervals and tests use 14 scenes after averaging errors over paired seeds; they do not establish performance across new scene splits. Earlier fixed-budget results were already known before registration, so the new runs are not an independent test-set replication. CBAM/SE full training was skipped because the required exact ResNet50-winning decision was not obtained. The secondary complexity comparison was not triggered because the primary decision was neither partial evidence nor no significant difference.
-
----
-
-# 21. Main Research Findings
-
-1. VGG16 produced a lower held-out synthetic test MAE than ResNet50 under the current FRIDA/FRIDA2 experimental configuration.
-
-2. The initial hypothesis expecting ResNet50 to outperform VGG16 was not supported.
-
-3. VGG16 synthetic Test MAE was **66.7227 m**.
-
-4. CBAM slightly improved validation MAE but did not improve held-out test MAE.
-
-5. SE did not improve the VGG16 baseline.
-
-6. CIDET experiments demonstrated substantial synthetic-to-real domain shift.
-
-7. Benchmark-Visibility demonstrated major target-range sensitivity and prediction-range compression.
-
-8. FVEI fine-tuning selected epoch 12 using validation MAE.
-
-9. FVEI Validation MAE was **26.4428 m**.
-
-10. Locked FVEI Test MAE was **25.1347 m**.
-
-11. Locked FVEI Test RMSE was **38.4440 m**.
-
-12. Locked FVEI Test R² was **0.894442**.
-
-13. Level 3 was the most difficult exact-label FVEI group.
-
-14. The final Flask prototype uses the validation-selected FVEI checkpoint.
-
-15. The project target of **MAE < 100 m** was achieved in both the selected synthetic baseline and final FVEI evaluation.
-
-16. Under the registered 200-epoch / patience-20 protocol, VGG16 achieved **53.87 ± 0.81 m**, versus **81.41 ± 1.94 m** for ResNet50, and was better in all five paired seeds. The scene-level difference was **27.53 m [7.94, 48.91]**, Holm p = **0.0419**. The ResNet50 superiority hypothesis was rejected in the opposite direction within this budget, with a convergence warning: two ResNet50 seeds reached the cap.
-
-17. The architecture gap depends on the training budget. All ResNet50 seeds selected the last epoch under both old fixed budgets (20 and 50); the registered early-stopping experiment converged in 3/5 ResNet50 seeds and 5/5 VGG16 seeds. The primary comparison uses both early-stopping groups; fixed-budget comparisons are sensitivity analyses.
-
-18. ResNet50 + CBAM/SE full experiments were not run because the registered trigger condition was not met. The existing VGG16 attention comparisons remain the available attention evidence.
-
-19. On FVEI, ResNet50 had a modestly higher MAE than final VGG16 (+2.34 m); the difference was not significant after Holm correction (p = 0.0636). These single-seed results are secondary evidence.
-
-20. The ImageNet → FVEI ablation did not establish a measurable benefit from the synthetic training stage: its difference from staged VGG16 was −0.80 m [−1.96, 0.38], Holm p = 0.0700. This does not establish equivalence.
-
-21. The final deployment model remains `vgg16_fvei_block5_best.pth`; it was not changed in response to any locked-test result.
+Sentetik değerler, sabit bir sahne bölmesinde beş eğitim seed'i üzerinden ortalama ± örneklem standart sapmasıdır. Güven aralıkları ve testler, eşleştirilmiş seed'ler üzerinden hatalar ortalandıktan sonra 14 sahneyi kullanır; yeni sahne bölmelerindeki performans hakkında bir sonuç vermez. Önceki sabit bütçeli sonuçlar kayıttan önce biliniyordu; bu nedenle yeni koşular bağımsız bir test kümesi tekrarı değildir. Gereken ResNet50 lehine kesin karar elde edilmediği için CBAM/SE tam eğitimleri atlanmıştır. Birincil karar ne "kısmi kanıt" ne de "anlamlı fark yok" olduğu için ikincil karmaşıklık karşılaştırması tetiklenmemiştir.
 
 ---
 
-# 22. Completed Work
+# 21. Temel Araştırma Bulguları
 
-- [x] Literature review
-- [x] FRIDA / FRIDA2 analysis
-- [x] Synthetic dataset preparation
-- [x] Scene-based splitting
-- [x] VGG16 baseline
-- [x] ResNet50 baseline
-- [x] Baseline comparison
-- [x] Synthetic model selection
-- [x] CBAM implementation and evaluation
-- [x] SE implementation and evaluation
-- [x] Attention comparison
-- [x] CIDET auxiliary experiments
-- [x] Benchmark-Visibility stress test
-- [x] FVEI dataset audit
-- [x] Duplicate and similarity screening
-- [x] Reproducible FVEI split
+1. Mevcut FRIDA/FRIDA2 deney yapılandırmasında VGG16, ResNet50'den daha düşük held-out sentetik test MAE'si üretmiştir.
+
+2. ResNet50'nin VGG16'dan daha iyi olacağını öngören başlangıç hipotezi desteklenmemiştir.
+
+3. VGG16 sentetik test MAE'si **66.7227 m** olmuştur.
+
+4. CBAM validation MAE'sini az miktarda iyileştirmiş, ancak held-out test MAE'sini iyileştirmemiştir.
+
+5. SE, VGG16 temel modelini iyileştirmemiştir.
+
+6. CIDET deneyleri belirgin bir sentetikten gerçeğe alan kayması olduğunu göstermiştir.
+
+7. Benchmark-Visibility, hedef aralığına karşı yüksek duyarlılık ve tahmin aralığında sıkışma olduğunu göstermiştir.
+
+8. FVEI fine-tuning'de validation MAE'si ile 12. epoch seçilmiştir.
+
+9. FVEI validation MAE'si **26.4428 m** olmuştur.
+
+10. Kilitli FVEI test MAE'si **25.1347 m** olmuştur.
+
+11. Kilitli FVEI test RMSE'si **38.4440 m** olmuştur.
+
+12. Kilitli FVEI test R²'si **0.894442** olmuştur.
+
+13. Kesin etiketli FVEI grupları arasında en zor grup Seviye 3 olmuştur.
+
+14. Nihai Flask prototipi validation ile seçilen FVEI checkpoint'ini kullanmaktadır.
+
+15. Projenin **MAE < 100 m** hedefine hem seçilen sentetik temel modelde hem de nihai FVEI değerlendirmesinde ulaşılmıştır.
+
+16. Kayıtlı 200 epoch / patience 20 protokolünde VGG16 **53.87 ± 0.81 m**, ResNet50 ise **81.41 ± 1.94 m** elde etmiş ve VGG16 beş eşleştirilmiş seed'in hepsinde daha iyi olmuştur. Sahne düzeyindeki fark **27.53 m [7.94, 48.91]**, Holm p = **0.0419**'dur. ResNet50'nin üstünlüğü hipotezi bu bütçe içinde ters yönde reddedilmiştir; ancak iki ResNet50 seed'i sınıra ulaştığı için bir yakınsama uyarısı vardır.
+
+17. Mimariler arasındaki fark eğitim bütçesine bağlıdır. Eski iki sabit bütçede de (20 ve 50 epoch) tüm ResNet50 seed'leri son epoch'u seçmiştir; kayıtlı erken durdurma deneyinde ResNet50 seed'lerinin 3/5'i, VGG16 seed'lerinin 5/5'i yakınsamıştır. Birincil karşılaştırma iki erken durdurmalı grubu kullanır; sabit bütçeli karşılaştırmalar duyarlılık analizidir.
+
+18. Kayıtlı tetikleme koşulu sağlanmadığı için ResNet50 + CBAM/SE tam deneyleri çalıştırılmamıştır. Mevcut VGG16 attention karşılaştırmaları, eldeki attention kanıtı olmaya devam etmektedir.
+
+19. FVEI'de ResNet50'nin MAE'si nihai VGG16'dan biraz yüksektir (+2.34 m); fark Holm düzeltmesinden sonra anlamlı değildir (p = 0.0636). Bu tek seed'li sonuçlar ikincil kanıttır.
+
+20. ImageNet → FVEI ablasyonu, sentetik eğitim aşamasının ölçülebilir bir fayda sağladığını göstermemiştir: aşamalı VGG16'dan farkı −0.80 m [−1.96, 0.38], Holm p = 0.0700'dür. Bu sonuç iki yöntemin eşdeğer olduğunu da göstermez.
+
+21. Nihai kullanım modeli `vgg16_fvei_block5_best.pth` olarak kalmıştır; herhangi bir kilitli test sonucuna göre değiştirilmemiştir.
+
+---
+
+# 22. Tamamlanan İşler
+
+- [x] Literatür taraması
+- [x] FRIDA / FRIDA2 analizi
+- [x] Sentetik veri seti hazırlama
+- [x] Sahne bazlı bölme
+- [x] VGG16 temel modeli
+- [x] ResNet50 temel modeli
+- [x] Temel modellerin karşılaştırılması
+- [x] Sentetik model seçimi
+- [x] CBAM uygulaması ve değerlendirmesi
+- [x] SE uygulaması ve değerlendirmesi
+- [x] Attention karşılaştırması
+- [x] CIDET yardımcı deneyleri
+- [x] Benchmark-Visibility stres testi
+- [x] FVEI veri seti denetimi
+- [x] Kopya ve benzerlik taraması
+- [x] Tekrarlanabilir FVEI bölmesi
 - [x] FVEI DataLoader
-- [x] FVEI fine-tuning pipeline
-- [x] GPU fine-tuning
-- [x] Validation-based model selection
-- [x] Locked FVEI final test
-- [x] Level-wise error analysis
-- [x] Level-4 / 500 m separate analysis
-- [x] Final FVEI inference wrapper
+- [x] FVEI fine-tuning hattı
+- [x] GPU ile fine-tuning
+- [x] Validation tabanlı model seçimi
+- [x] Kilitli FVEI nihai testi
+- [x] Seviye bazlı hata analizi
+- [x] Seviye 4 / 500 m ayrı analizi
+- [x] Nihai FVEI çıkarım sarmalayıcısı
 - [x] Flask API
-- [x] Web interface
-- [x] Checkpoint-independent Flask tests
-- [x] Real-checkpoint inference smoke test
-- [x] Final result tables
-- [x] Final result figures
-- [x] Final results summary
-- [x] Research journal update
-- [x] Weekly progress log
-- [x] Repository quality control
-- [x] TÜBİTAK final report content draft
-- [x] TÜBİTAK official-format report draft
+- [x] Web arayüzü
+- [x] Checkpoint'ten bağımsız Flask testleri
+- [x] Gerçek checkpoint ile çıkarım duman testi
+- [x] Nihai sonuç tabloları
+- [x] Nihai sonuç grafikleri
+- [x] Nihai sonuç özeti
+- [x] Araştırma günlüğü güncellemesi
+- [x] Haftalık ilerleme kaydı
+- [x] Depo kalite kontrolü
+- [x] TÜBİTAK sonuç raporu içerik taslağı
+- [x] TÜBİTAK resmî formatta rapor taslağı
 
-> **Core research and software development are complete.**
+> **Temel araştırma ve yazılım geliştirme tamamlanmıştır.**
 
 ---
 
-# 23. Remaining Work
+# 23. Kalan İşler
 
-The remaining tasks are related to **submission and publication preparation**, not core software development.
+Kalan işler temel yazılım geliştirmeyle değil, **gönderim ve yayın hazırlığıyla** ilgilidir.
 
-- [ ] Complete the TÜBİTAK expenditure section using official BİDEB records
-- [ ] Complete final date and signature fields
-- [ ] Apply advisor revisions
-- [ ] Prepare final DOCX / PDF submission files
-- [ ] Prepare publication-oriented manuscript
+- [ ] TÜBİTAK harcama bölümünü resmî BİDEB kayıtlarıyla tamamlamak
+- [ ] Nihai tarih ve imza alanlarını doldurmak
+- [ ] Danışman düzeltmelerini uygulamak
+- [ ] Nihai DOCX / PDF gönderim dosyalarını hazırlamak
+- [ ] Yayına yönelik makale metnini hazırlamak
 
-Validation experiments completed on 2026-10-18 (see `docs/REPRODUCIBILITY.md`):
+18.10.2026'da tamamlanan doğrulama deneyleri (bkz. `docs/REPRODUCIBILITY.md`):
 
-- [x] Local runtime verification: 41 tests passed; synthetic VGG16 and ResNet50 + CBAM early-stopping dry runs passed on CUDA; the FVEI ResNet50 dry run also passed (2026-10-18)
-- [x] Model selection and conditional attention protocols registered in commits `a15671d` and `1594009`, both pushed before the definitive convergence runs
-- [x] CI workflow installed at `.github/workflows/tests.yml`
-- [x] Statistical significance analysis of the synthetic comparisons
-- [x] Multi-seed synthetic training (VGG16, ResNet50, ResNet50 50 epochs)
-- [x] Registered early-stopping experiments: 5 seeds per architecture, maximum 200 epochs, patience 20; VGG16 5/5 and ResNet50 3/5 early-stopped before the cap
-- [x] Conditional ResNet50 attention step checked: full training skipped because the trigger condition was not met
-- [x] ResNet50 fine-tuning and locked evaluation on FVEI
-- [x] VGG16 ImageNet → FVEI ablation (contribution of the synthetic stage)
+- [x] Yerel çalışma doğrulaması: 41 test geçti; sentetik VGG16 ve ResNet50 + CBAM erken durdurma dry-run'ları CUDA üzerinde geçti; FVEI ResNet50 dry-run'ı da geçti (18.10.2026)
+- [x] Model seçim ve koşullu attention protokolleri `a15671d` ve `1594009` commit'leriyle kaydedildi; ikisi de kesin yakınsama koşularından önce push edildi
+- [x] CI iş akışı `.github/workflows/tests.yml` olarak kuruldu
+- [x] Sentetik karşılaştırmaların istatistiksel anlamlılık analizi
+- [x] Çoklu seed sentetik eğitim (VGG16, ResNet50, ResNet50 50 epoch)
+- [x] Kayıtlı erken durdurma deneyleri: mimari başına 5 seed, en fazla 200 epoch, patience 20; VGG16 5/5, ResNet50 3/5 seed'de sınırdan önce erken durdu
+- [x] Koşullu ResNet50 attention adımı kontrol edildi: tetikleme koşulu sağlanmadığı için tam eğitim atlandı
+- [x] FVEI'de ResNet50 fine-tuning ve kilitli değerlendirme
+- [x] VGG16 ImageNet → FVEI ablasyonu (sentetik aşamanın katkısı)
 
-| Validation experiment | Test MAE (m) |
+| Doğrulama deneyi | Test MAE (m) |
 |---|---:|
-| Synthetic VGG16, 20 epochs, 5 seeds | 63.99 ± 1.31 |
-| Synthetic ResNet50, 20 epochs, 5 seeds | 127.64 ± 3.71 |
-| Synthetic ResNet50, 50 epochs, 5 seeds | 86.29 ± 2.00 |
-| **Primary synthetic VGG16, max 200 epochs / patience 20, 5 seeds** | **53.87 ± 0.81** |
-| **Primary synthetic ResNet50, max 200 epochs / patience 20, 5 seeds** | **81.41 ± 1.94** |
-| ResNet50 synthetic → FVEI, seed 42 | 27.48 |
-| VGG16 ImageNet → FVEI, seed 42 | 24.33 |
+| Sentetik VGG16, 20 epoch, 5 seed | 63.99 ± 1.31 |
+| Sentetik ResNet50, 20 epoch, 5 seed | 127.64 ± 3.71 |
+| Sentetik ResNet50, 50 epoch, 5 seed | 86.29 ± 2.00 |
+| **Birincil sentetik VGG16, en fazla 200 epoch / patience 20, 5 seed** | **53.87 ± 0.81** |
+| **Birincil sentetik ResNet50, en fazla 200 epoch / patience 20, 5 seed** | **81.41 ± 1.94** |
+| Sentetikten FVEI'ye ResNet50, seed 42 | 27.48 |
+| ImageNet'ten FVEI'ye VGG16, seed 42 | 24.33 |
 
-The synthetic values are means ± sample standard deviations across training seeds with the scene split fixed. VGG16 had lower test MAE in all five paired seeds in each comparison. ResNet50 improved substantially with longer training. The primary early-stopping comparison still favored VGG16 (difference +27.53 m, 95% CI 7.94–48.91; Holm p = 0.0419), with a warning because two ResNet50 seeds reached the 200-epoch cap. No budget extension was made.
+Sentetik değerler, sahne bölmesi sabitken eğitim seed'leri üzerinden ortalama ± örneklem standart sapmasıdır. Her karşılaştırmada VGG16 beş eşleştirilmiş seed'in hepsinde daha düşük test MAE'si vermiştir. ResNet50 daha uzun eğitimle belirgin biçimde iyileşmiştir. Birincil erken durdurma karşılaştırması yine VGG16 lehinedir (fark +27.53 m, %95 GA 7.94–48.91; Holm p = 0.0419); ancak iki ResNet50 seed'i 200 epoch sınırına ulaştığı için bir uyarı vardır. Bütçe uzatılmamıştır.
 
-On FVEI, the original VGG16 reference has MAE 25.13 m. Relative to that reference, the ResNet50 MAE difference was +2.34 m (95% bootstrap CI 0.62–4.09; Holm-adjusted Wilcoxon p = 0.0636), and the ImageNet-only VGG16 difference was −0.80 m (95% CI −1.96–0.38; adjusted p = 0.0700). Neither comparison reached significance under the adjusted Wilcoxon tests. This ablation did not establish a benefit from the synthetic stage. These FVEI experiments use one training seed; their image-level intervals cannot account for unknown scene/camera dependence. The original deployment checkpoint is retained under the locked-test protocol. Full results: [`statistical_analysis.md`](docs/reports/statistical_analysis.md).
+FVEI'de orijinal VGG16 referansının MAE'si 25.13 m'dir. Bu referansa göre ResNet50'nin MAE farkı +2.34 m (%95 bootstrap GA 0.62–4.09; Holm düzeltmeli Wilcoxon p = 0.0636), yalnızca ImageNet ile başlatılan VGG16'nın farkı ise −0.80 m'dir (%95 GA −1.96–0.38; düzeltilmiş p = 0.0700). Düzeltilmiş Wilcoxon testlerinde iki karşılaştırma da anlamlılığa ulaşmamıştır. Bu ablasyon sentetik aşamanın faydasını göstermemiştir. Bu FVEI deneyleri tek eğitim seed'i kullanır; görüntü düzeyindeki aralıkları bilinmeyen sahne/kamera bağımlılığını hesaba katamaz. Kilitli test protokolü gereği orijinal kullanım checkpoint'i korunmuştur. Tam sonuçlar: [`statistical_analysis.md`](docs/reports/statistical_analysis.md).
 
-Optional future work:
+İsteğe bağlı gelecek çalışma:
 
-- [ ] Perform an additional external real-world evaluation if FHVI access becomes available
+- [ ] FHVI erişimi sağlanırsa ek bir dış gerçek dünya değerlendirmesi yapmak
 
-The current locked FVEI test set should not be reused for future model tuning while still being described as an independent final test set.
-
----
-
-# 24. Methodological Notes
-
-Results should be interpreted with the following limitations in mind:
-
-- Synthetic and real-world MAE values belong to different data distributions and should not be treated as directly equivalent performance measurements.
-- The FVEI locked test split was not used during model selection.
-- No additional tuning was performed after observing the locked test result.
-- The FVEI split is stratified by visibility level.
-- Reliable FVEI scene/camera identity information was not available in the current pipeline.
-- Similarity screening reduces but cannot completely eliminate residual sample dependence.
-- Two suspicious validation samples were excluded; the test split was not modified.
-- The main experiments use one primary split and random seed 42.
-- Statistical tests (Section "Statistical Analysis and Validation Experiments") use one split and seed 42; seed variability is assessed separately with the multi-seed experiments.
-- Some CUDA operations are not strictly deterministic.
-- Level-4 / 500 m label semantics require independent source verification before publication.
-- CIDET and Benchmark results did not influence final FVEI checkpoint selection.
+Mevcut kilitli FVEI test kümesi, bağımsız nihai test kümesi olarak tanımlanmaya devam ettiği sürece ileride model ayarı için yeniden kullanılmamalıdır.
 
 ---
 
-# 25. Disclaimer
+# 24. Yöntemsel Notlar
 
-This repository contains an academic research project developed within the scope of the **TÜBİTAK 2209-A University Students Research Projects Support Program**.
+Sonuçlar aşağıdaki sınırlılıklar göz önünde bulundurularak yorumlanmalıdır:
 
-Model performance depends on dataset distribution, camera characteristics, environmental conditions and visibility range.
-
-The Flask application is a research prototype and does not replace a certified meteorological visibility sensor.
-
-Reported MAE, RMSE and R² values represent aggregate dataset-level performance and should not be interpreted as a guaranteed error bound for an individual uploaded image.
+- Sentetik ve gerçek dünya MAE değerleri farklı veri dağılımlarına aittir; doğrudan eşdeğer performans ölçümleri olarak ele alınmamalıdır.
+- FVEI kilitli test bölmesi model seçiminde kullanılmamıştır.
+- Kilitli test sonucu görüldükten sonra ek ayar yapılmamıştır.
+- FVEI bölmesi görüş seviyesine göre tabakalıdır.
+- Mevcut hatta güvenilir FVEI sahne/kamera kimlik bilgisi bulunmamaktadır.
+- Benzerlik taraması örnekler arasında kalan bağımlılığı azaltır, ancak tamamen ortadan kaldıramaz.
+- İki şüpheli doğrulama örneği çıkarılmıştır; test bölmesi değiştirilmemiştir.
+- Ana deneyler tek bir birincil bölme ve rastgele seed 42 kullanır.
+- İstatistiksel testler ("İstatistiksel Analiz ve Doğrulama Deneyleri" bölümü) tek bölme ve seed 42 kullanır; seed değişkenliği çoklu seed deneyleriyle ayrıca değerlendirilmiştir.
+- Bazı CUDA işlemleri katı biçimde deterministik değildir.
+- Seviye 4 / 500 m etiketinin anlamı yayından önce kaynaktan bağımsız olarak doğrulanmalıdır.
+- CIDET ve Benchmark sonuçları nihai FVEI checkpoint seçimini etkilememiştir.
 
 ---
 
-# License and Dataset Usage
+# 25. Sorumluluk Reddi
 
-Software and documentation originally developed for this repository are distributed under the **MIT License**.
+Bu depo, **TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı** kapsamında geliştirilmiş akademik bir araştırma projesini içermektedir.
 
-Third-party datasets, pretrained model components and external resources remain subject to their own licenses, terms of use and citation requirements.
+Model performansı veri seti dağılımına, kamera özelliklerine, çevre koşullarına ve görüş mesafesi aralığına bağlıdır.
 
-Dataset files and trained checkpoints are not redistributed through this repository.
+Flask uygulaması bir araştırma prototipidir ve sertifikalı bir meteorolojik görüş mesafesi sensörünün yerini tutmaz.
+
+Raporlanan MAE, RMSE ve R² değerleri veri seti düzeyindeki toplu performansı gösterir; tek bir yüklenen görüntü için garanti edilmiş bir hata sınırı olarak yorumlanmamalıdır.
+
+---
+
+# Lisans ve Veri Seti Kullanımı
+
+Bu depo için özgün olarak geliştirilen yazılım ve dokümantasyon **MIT Lisansı** ile dağıtılmaktadır.
+
+Üçüncü taraf veri setleri, ön eğitimli model bileşenleri ve dış kaynaklar kendi lisanslarına, kullanım koşullarına ve atıf gereksinimlerine tabidir.
+
+Veri seti dosyaları ve eğitilmiş checkpoint'ler bu depo üzerinden yeniden dağıtılmamaktadır.

@@ -64,6 +64,7 @@ wandb/
 # Model ağırlıkları ve veri setinden türetilmiş görüntüler izlenmez.
 results/checkpoints/
 results/multiseed/_dry_run/
+results/cv/dry_run/
 results/ci_statistics/
 results/fvei/*_predictions.csv
 results/fvei/runs/*/*_predictions.csv

@@ -8,6 +8,7 @@ The module contains:
 - SpatialAttention
 - CBAM
 - SEBlock
+- CoordinateAttention
 
 Author: Ilayda Ozturk
 Project: TUBITAK 2209-A
@@ -346,3 +347,89 @@ class SEBlock(nn.Module):
         )
 
         return feature_map * channel_weights
+
+
+
+# =============================================================================
+# Coordinate Attention (CA)
+# =============================================================================
+
+class CoordinateAttention(nn.Module):
+    """
+    Coordinate Attention (Hou, Zhou and Feng, CVPR 2021).
+
+    Unlike SE, the channel weights keep the position along the image
+    height and width: the feature map is pooled separately along each
+    row and each column, so the module can weight image rows (for
+    example distant road regions) differently.
+
+    Steps:
+        1. Average pool along width  -> [N, C, H, 1]
+           Average pool along height -> [N, C, 1, W]
+        2. Concatenate, 1x1 conv to an intermediate size
+           max(8, C // 32), BatchNorm, h-swish.
+        3. Split again, one 1x1 conv per direction, sigmoid.
+        4. Output = input * row weights * column weights.
+
+    Expected input shape:
+        [batch_size, channels, height, width]
+
+    Output shape:
+        Same as the input shape.
+    """
+
+    def __init__(
+        self,
+        channels: int,
+        reduction: int = 32,
+        min_channels: int = 8,
+    ) -> None:
+        super().__init__()
+
+        if channels <= 0:
+            raise ValueError("channels must be greater than zero.")
+
+        intermediate_channels = max(min_channels, channels // reduction)
+
+        self.reduce = nn.Sequential(
+            nn.Conv2d(channels, intermediate_channels, kernel_size=1, bias=False),
+            nn.BatchNorm2d(intermediate_channels),
+            nn.Hardswish(),
+        )
+
+        self.height_conv = nn.Conv2d(
+            intermediate_channels, channels, kernel_size=1
+        )
+        self.width_conv = nn.Conv2d(
+            intermediate_channels, channels, kernel_size=1
+        )
+
+    def forward(
+        self,
+        feature_map: torch.Tensor,
+    ) -> torch.Tensor:
+        """
+        Apply coordinate attention to the input feature map.
+        """
+
+        _, _, height, width = feature_map.shape
+
+        # [N, C, H, 1]: average over each row (along width)
+        pooled_height = feature_map.mean(dim=3, keepdim=True)
+
+        # [N, C, W, 1]: average over each column (along height)
+        pooled_width = feature_map.mean(dim=2, keepdim=True).permute(0, 1, 3, 2)
+
+        combined = torch.cat([pooled_height, pooled_width], dim=2)
+        combined = self.reduce(combined)
+
+        reduced_height, reduced_width = torch.split(
+            combined, [height, width], dim=2
+        )
+
+        height_weights = torch.sigmoid(self.height_conv(reduced_height))
+        width_weights = torch.sigmoid(
+            self.width_conv(reduced_width.permute(0, 1, 3, 2))
+        )
+
+        return feature_map * height_weights * width_weights

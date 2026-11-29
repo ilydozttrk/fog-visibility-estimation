@@ -68,5 +68,6 @@ results/cv/dry_run/
 results/ci_statistics/
 results/fvei/*_predictions.csv
 results/fvei/runs/*/*_predictions.csv
+results/fvei/finalists/**/*_predictions.csv
 results/**/*.jpg
 results/**/*.jpeg

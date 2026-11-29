@@ -1,0 +1,30 @@
+{
+  "candidate_id": "P7",
+  "backbone": "resnet50",
+  "weights": "V1",
+  "head": "gap",
+  "mechanism": "CA",
+  "placement": "R-M",
+  "seed": 42,
+  "epochs": 20,
+  "best_epoch": 19,
+  "best_validation_mae_m": 25.613489151000977,
+  "final_gamma": -0.006012693513184786,
+  "parameters": {
+    "total": 24723330,
+    "last_stage": 14964736,
+    "attention": 100417,
+    "head": 1114881,
+    "trainable": 16180034
+  },
+  "last_stage_learning_rate": 1e-05,
+  "head_learning_rate": 0.0001,
+  "weight_decay": 1e-05,
+  "batch_size": 16,
+  "loss_function": "L1Loss",
+  "n_train": 2245,
+  "n_val": 480,
+  "test_used_for_selection": false,
+  "device": "NVIDIA GeForce GTX 1650",
+  "train_seconds": 466.3263318000245
+}

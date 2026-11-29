@@ -1,0 +1,30 @@
+{
+  "candidate_id": "B-R50v1+CA@L",
+  "backbone": "resnet50",
+  "weights": "V1",
+  "head": "gap",
+  "mechanism": "CA",
+  "placement": "L",
+  "seed": 42,
+  "epochs": 20,
+  "best_epoch": 19,
+  "best_validation_mae_m": 26.011747360229492,
+  "final_gamma": -0.0041761924512684345,
+  "parameters": {
+    "total": 25020354,
+    "last_stage": 14964736,
+    "attention": 397441,
+    "head": 1114881,
+    "trainable": 16477058
+  },
+  "last_stage_learning_rate": 1e-05,
+  "head_learning_rate": 0.0001,
+  "weight_decay": 1e-05,
+  "batch_size": 16,
+  "loss_function": "L1Loss",
+  "n_train": 2245,
+  "n_val": 480,
+  "test_used_for_selection": false,
+  "device": "NVIDIA GeForce GTX 1650",
+  "train_seconds": 447.9723104000441
+}

@@ -1,0 +1,55 @@
+{
+  "rule": "Section 8.3: lowest 3-seed mean FVEI validation MAE (ties: fewer total parameters); deployment seed = lowest validation MAE of that finalist.",
+  "finalists": {
+    "P5": {
+      "mean_validation_mae_m": 25.83794339497884,
+      "validation_mae_by_seed": {
+        "42": 26.17679786682129,
+        "7": 25.91288185119629,
+        "123": 25.424150466918945
+      },
+      "total_parameters": 24753986
+    },
+    "P7": {
+      "mean_validation_mae_m": 25.67353630065918,
+      "validation_mae_by_seed": {
+        "42": 25.613489151000977,
+        "7": 25.970144271850586,
+        "123": 25.436975479125977
+      },
+      "total_parameters": 24723330
+    },
+    "B-R50v1+CA@L": {
+      "mean_validation_mae_m": 25.730236689249676,
+      "validation_mae_by_seed": {
+        "42": 26.011747360229492,
+        "7": 25.43903350830078,
+        "123": 25.73992919921875
+      },
+      "total_parameters": 25020354
+    },
+    "B-VGG16": {
+      "mean_validation_mae_m": 26.211183547973633,
+      "validation_mae_by_seed": {
+        "42": 26.15836524963379,
+        "7": 26.32480812072754,
+        "123": 26.15037727355957
+      },
+      "total_parameters": 27626049
+    },
+    "B-R50v2": {
+      "mean_validation_mae_m": 26.697234471638996,
+      "validation_mae_by_seed": {
+        "42": 26.93971824645996,
+        "7": 26.658842086791992,
+        "123": 26.49314308166504
+      },
+      "total_parameters": 24622913
+    }
+  },
+  "paper_model": "P7",
+  "deploy_seed": 123,
+  "deploy_checkpoint": "results/fvei/finalists/P7/seed_123/best.pth",
+  "test_used_for_selection": false,
+  "created": "2026-11-29"
+}

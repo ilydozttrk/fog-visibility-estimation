@@ -1,0 +1,30 @@
+{
+  "candidate_id": "B-VGG16",
+  "backbone": "vgg16",
+  "weights": "V1",
+  "head": "flatten",
+  "mechanism": null,
+  "placement": "L",
+  "seed": 123,
+  "epochs": 20,
+  "best_epoch": 14,
+  "best_validation_mae_m": 26.15037727355957,
+  "final_gamma": null,
+  "parameters": {
+    "total": 27626049,
+    "last_stage": 7079424,
+    "attention": 0,
+    "head": 12911361,
+    "trainable": 19990785
+  },
+  "last_stage_learning_rate": 1e-05,
+  "head_learning_rate": 0.0001,
+  "weight_decay": 1e-05,
+  "batch_size": 16,
+  "loss_function": "L1Loss",
+  "n_train": 2245,
+  "n_val": 480,
+  "test_used_for_selection": false,
+  "device": "NVIDIA GeForce GTX 1650",
+  "train_seconds": 618.8245929999975
+}

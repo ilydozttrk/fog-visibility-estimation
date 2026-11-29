@@ -19,31 +19,22 @@ TÜBİTAK 2209-A projesi: VGG16 / ResNet50 transfer öğrenme ile sisli görünt
 7. **Model seçim protokolü**: VGG16–ResNet50 kararı yalnızca `docs/MODEL_SELECTION_PROTOCOL.md` kuralına göre verilir. Protokolü, eşikleri veya `protocol_decision` fonksiyonunu sonuçları gördükten sonra değiştirme.
 8. Sentetik deneylerde öğrenme oranı, batch size, kayıp fonksiyonu ve dondurma stratejisi önceki protokolle aynı kalır; yalnızca epoch bütçesi ve erken durdurma değişir.
 
-## Tamamlanan işler (2026-10-18, commit 2086153)
+## Tamamlanan işler
 
-- Çoklu seed: `vgg16_e20`, `resnet50_e20`, `resnet50_e50` (5 seed). ResNet50'de tüm seed'lerde en iyi epoch = son epoch (yakınsamamış).
-- FVEI: `resnet50_fvei_synthetic_lastblock_s42` (test MAE 27.48 m), `vgg16_fvei_imagenet_lastblock_s42` (test MAE 24.33 m); nihai VGG16 25.13 m. Holm sonrası farklar anlamlı değil.
+**Ekim 2026 çalışması (model seçim protokolü, commit bdb9623):** Yakınsama deneyleri (`vgg16_e200_p20`, `resnet50_e200_p20`, 5 seed) yapıldı; protokol kararı "VGG16 anlamlı düzeyde daha iyi" (uyarı: ResNet50'nin tüm seed'leri bütçe içinde yakınsamadı). Koşullu dikkat deneyi koşul sağlanmadığı için çalıştırılmadı. FVEI: nihai VGG16 25.13 m, `resnet50_fvei_synthetic_lastblock_s42` 27.48 m, `vgg16_fvei_imagenet_lastblock_s42` 24.33 m; Holm sonrası farklar anlamlı değil.
+
+**Genişletilmiş çalışma (`docs/EXTENDED_STUDY_PROTOCOL.md`, Kasım 2026):**
+- Ön kayıt 2689959, takvim sapması cbfdbc8 (son koşu günü 22.12.2026, gönderim 31.12.2026), CV altyapısı 0ba7e8d.
+- Sentetik CV (Bölüm 6, 03760bd): 47 aday × 6 kat × 3 seed = 846 koşu. Sentetik kazanan W = P5; iç içe seçim hatası 60.47 m [49.69, 70.76]. Rapor: `docs/reports/cv_analysis.md`.
+- FVEI finalistleri (Bölüm 8): P5, P7, B-R50v1+CA@L, B-VGG16, B-R50v2 (d03a0b7). Makale modeli doğrulama MAE'siyle **P7, seed 123** seçildi ve kilitli testten önce commit edildi (`results/fvei/finalists/selection.json`, bfcb13b).
+- Kilitli test (Bölüm 8.4, 753a317): P7 3 seed 24.79 m, seed 123 24.37 m, TÜBİTAK modeli 25.13 m; hiçbir finalist TÜBİTAK modelinden Holm sonrası anlamlı farklı değil. Rapor: `docs/reports/fvei_locked_test.md`. Kilitli test yeniden değerlendirilmez; makale modeli P7 olarak kalır.
+- Bölüm 8.5 OCR sınırı 18.12.2026'ya alındı (01306b0).
 
 ## Bekleyen işler (sırayla)
 
-1. `pytest -q`. Yeni değişiklikler: `src/models/regression_models.py` (`resnet50_cbam`, `resnet50_se` varyantları), `src/evaluation/statistical_analysis.py` (dikkat karşılaştırma ailesi, gerçek mimari adına göre eşleştirme), `src/training/finetune_fvei.py` (yalnızca vgg16/resnet50), `tests/test_regression_models.py`, `tests/test_statistics.py`, `docs/MODEL_SELECTION_PROTOCOL.md` (Bölüm 7: koşullu dikkat deneyi), `docs/REPRODUCIBILITY.md`, `AGENTS.md`.
-2. **Deneylerden ÖNCE** bu değişiklikleri ikinci bir ön kayıt commit'i olarak kaydet (mesaj: "Pre-register conditional ResNet50 attention experiment"). Önceki `a15671d` commit'ini değiştirme (amend etme). Kullanıcı push'u onayladı: `main` dalını (her iki ön kayıt commit'iyle) deneylerden önce push et. Push öncesi `git show --stat` ile FVEI manifesti, FVEI görüntü bazlı tahmin CSV'leri, `*.pth` veya `.tmp` dosyası olmadığını doğrula. `codex/private-fvei-validation-backup` dalını push etme.
-3. Dry-run: `python -m src.training.train_synthetic_multiseed --arch vgg16 --dry-run --patience 20` ve `python -m src.training.train_synthetic_multiseed --arch resnet50_cbam --dry-run --patience 20`
-4. Yakınsama deneyleri (GPU, 5 seed):
-   - `python -m src.training.train_synthetic_multiseed --arch vgg16 --epochs 200 --patience 20`
-   - `python -m src.training.train_synthetic_multiseed --arch resnet50 --epochs 200 --patience 20`
-   Bir seed 200 epoch'a erken durmadan ulaşırsa (`converged_within_budget: false`) bütçeyi kendiliğinden artırma; durumu kullanıcıya bildir.
-5. `python -m src.evaluation.statistical_analysis` (çıktı dizini vermeden). `docs/reports/statistical_analysis.md` içindeki "Mimari" ailesinde `vgg16_e200_p20` / `resnet50_e200_p20` satırının "Protokol kararı" birincil sonuçtur.
-6. **Koşullu adım (protokol Bölüm 7):** Birincil karar tam olarak "ResNet50 anlamlı düzeyde daha iyi" ise:
-   - `python -m src.training.train_synthetic_multiseed --arch resnet50_cbam --epochs 200 --patience 20`
-   - `python -m src.training.train_synthetic_multiseed --arch resnet50_se --epochs 200 --patience 20`
-   - `python -m src.evaluation.statistical_analysis` ile raporu yeniden üret ("Dikkat" ailesi satırları).
-   Karar başka bir şeyse bu adımı atla ve README'de "koşul sağlanmadığı için çalıştırılmadı" diye belirt. Dikkat varyantlarını FVEI'de eğitme veya değerlendirme.
-7. Protokol kararı "Anlamlı fark yok" veya "Kısmi kanıt" ise protokol Bölüm 5'teki ikincil ölçütleri ölç (toplam parametre sayısı, aynı GPU'da görüntü başına ortalama çıkarım süresi, yakınsama epoch'u) ve küçük bir tablo olarak `docs/reports/statistical_analysis_secondary.md` dosyasına yaz.
-8. README güncellemesi:
-   - "Statistical Analysis and Validation Experiments" bölümündeki "Open point / Script" tablosunu sonuç tablosuyla değiştir: birincil karşılaştırma (erken durdurmalı gruplar, protokol kararı), sabit bütçeli duyarlılık sonuçları (`e20`, `e50`, yakınsama uyarısıyla), varsa ResNet50 + CBAM/SE sonuçları, FVEI ResNet50 vs VGG16 (MAE, fark, 95% GA, Holm p), ImageNet→FVEI ablasyonu. `docs/MODEL_SELECTION_PROTOCOL.md` dosyasına bağlantı ver.
-   - "Main Research Findings" bölümüne yeni maddeler ekle: (a) protokol kararı ve hipotezin durumu (protokol Bölüm 4 tablosuna göre), (b) sabit bütçede ResNet50'nin yakınsamadığı ve farkın bütçeye duyarlı olduğu, (c) koşullu dikkat deneyi çalıştırıldıysa sonucu (Bölüm 7 tablosuna göre), (d) FVEI'de iki mimari arasındaki farkın küçük ve Holm sonrası anlamlı olmadığı, (e) sentetik ön eğitimin FVEI'de ölçülebilir fayda sağlamadığı, (f) nihai modelin test sonucuna göre değiştirilmediği.
-   - Sonuç VGG16 lehine çıkmazsa bunu olduğu gibi raporla.
-   - "Validation experiments" listesindeki test sayısını gerçek `pytest` çıktısıyla düzelt.
-9. Depo kökündeki geçici `.tmp` dosyalarını (`.publication_snapshot.tmp` vb.) ve `results/ci_statistics/` klasörünü sil; gerekli değillerse kullanıcıya listeleyip onay al.
-10. `python scripts/sanitize_result_paths.py`, ardından commit. Bu son push için yine kullanıcıya sor.
+1. `src/training/train_synthetic_cv.py`: LOEO modu (Bölüm 3.4) ve başlık + attention checkpoint kaydı. Birincil CV koşuları checkpoint kaydetmedi; Bölüm 9.1–9.3 için 846 koşu aynı ayar ve seed'lerle, checkpoint kaydederek yeniden eğitilecek. §13 satırı koşulardan **önce** commit edilir. Bölüm 6 sonuçları ve seçimler orijinal koşulardan gelir, değişmez. Yeni çıktılar mevcut `results/cv/primary/` dosyalarının üzerine yazmaz.
+2. LOEO koşuları (11 yapılandırma × 4 ortam katı), ardından checkpoint'li yeniden eğitim; tekrarlanabilirlik kontrolü (yeni ve orijinal doğrulama MAE'si).
+3. Bölüm 8.5: OCR betiği ve 100 görüntülük elle kontrol (kullanıcı). Doğruluk ≥ %95 ve 18.12.2026'ya kadar sağlanırsa adım 3–4 (P7 ve B-VGG16 gruplu koşular); değilse sınırlılık olarak raporlanır.
+4. Bölüm 9.1 (FRIDA sabit-MOR), 9.2 (CIDET Spearman; FROSI yanıtı beklenmektedir), 9.3 (attention ve Grad-CAM), 9.4 (karmaşıklık).
+5. README'de ayrı "genişletilmiş çalışma" bölümü; makale (gönderim 31.12.2026).
+6. Her commit öncesi `python scripts/sanitize_result_paths.py`. Commit ve push'u kullanıcı kendisi yapar; komutları ver.

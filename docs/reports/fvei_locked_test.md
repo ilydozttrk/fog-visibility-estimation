@@ -46,3 +46,12 @@ Fark = MAE(model) − MAE(TÜBİTAK); negatif değer modelin daha iyi olduğunu 
 | P7 (dağıtım, seed 123) | 24.37 | 25.13 | -0.76 | [-2.21, +0.70] | 0.095 | 0.570 | Hayır |
 
 Sınırlılık: görüntüler kamera veya sahne paylaşabilir; görüntü düzeyindeki aralıklar gerçek belirsizlikten dar olabilir.
+
+## Yorum notu (sonuçlar görüldükten sonra elle eklendi, 29.11.2026)
+
+500 m grubundaki ≥ 500 m tahmin oranı TÜBİTAK modelinde %93,3, finalistlerde seed ortalaması olarak %3,2–26,4 ve seed'ler arasında çok değişken (ör. B-VGG16: %3,9–62,7). Bu bir hata değil, başlangıç noktası farkıdır:
+
+- TÜBİTAK modeli sentetik veriyle eğitilmiş VGG16'dan (`vgg16_baseline_best.pth`) başlatıldı; 500 m grubundaki tahminlerinin medyanı 560 m.
+- Finalistler Bölüm 8.2 gereği ImageNet ağırlıklarından başlatıldı. FVEI eğitim kümesindeki en yüksek hedef 499 m olduğundan 500 m'nin üzerine nadiren çıkarlar (P7 ve B-VGG16 seed medyanları 448–510 m).
+
+Dolayısıyla sentetik ön eğitim, kesin etiketli MAE'yi ölçülebilir biçimde iyileştirmese de modelin eğitim aralığının üst sınırını aşan görüş mesafelerini ayırt etmesine katkı sağlıyor olabilir. Bu karşılaştırma ön kayıtlı bir test değildir ve başlangıç noktası dışındaki farkları (seed, mimari) ayırmaz; betimleyici olarak raporlanır.

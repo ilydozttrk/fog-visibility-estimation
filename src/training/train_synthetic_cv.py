@@ -22,6 +22,24 @@ backbone and cached in memory (no augmentation, no dropout and
 BatchNorm in eval mode, so this is exact; see
 tests/test_cv_candidates.py).
 
+Sensitivity CV: leave-one-environment-out (LOEO, Section 3.4)
+---------------------------------------------------------------
+- test: all scenes of one environment (4 folds)
+- inner validation: ceil(15 %) of the remaining groups, drawn with
+  seed 42 (independently of the training seed)
+- scope: the 10 Round 1 backbones and the synthetic winner W
+  (results/cv/analysis/cv_analysis.json); descriptive only
+- same training protocol and seeds as the primary CV
+
+Checkpoints (Section 13, for Sections 9.1-9.3)
+----------------------------------------------
+The primary runs kept the best head/attention weights only in memory.
+--save-checkpoints repeats the primary runs with identical settings and
+seeds and also stores those weights (trainable.pth; the backbone is the
+unchanged ImageNet model). The repeat writes to results/cv/primary_checkpoints
+and never touches results/cv/primary, which remains the source of all
+Section 6 results. LOEO runs always store checkpoints.
+
 Usage
 -----
 python -m src.training.train_synthetic_cv --candidate B-VGG16 --dry-run
@@ -29,11 +47,18 @@ python -m src.training.train_synthetic_cv --round 1 --dry-run
 python -m src.training.train_synthetic_cv --round 1
 python -m src.training.train_synthetic_cv --round 2
 python -m src.training.train_synthetic_cv --round 3
+python -m src.training.train_synthetic_cv --mode loeo --dry-run
+python -m src.training.train_synthetic_cv --mode loeo
+python -m src.training.train_synthetic_cv --round 1 --round 2 --round 3 --save-checkpoints
 
 Outputs (one directory per run)
 -------------------------------
 results/cv/primary/<candidate>/fold_<k>/seed_<s>/
     summary.json, history.csv, val_predictions.csv, test_predictions.csv
+results/cv/primary_checkpoints/<candidate>/fold_<k>/seed_<s>/
+    the same files and trainable.pth
+results/cv/loeo/<candidate>/env_<environment>/seed_<s>/
+    the same files and trainable.pth
 
 Finished runs (existing summary.json) are skipped, so an interrupted
 round can be restarted with the same command.
@@ -48,6 +73,7 @@ import argparse
 import copy
 import csv
 import json
+import math
 import time
 from pathlib import Path
 
@@ -60,6 +86,7 @@ from torch.utils.data import DataLoader
 
 from src.models.cv_candidates import (
     ALL_CANDIDATES,
+    ROUND1,
     Candidate,
     CandidateModel,
     candidates_for_round,
@@ -81,12 +108,19 @@ DATA_ROOT = PROJECT_ROOT / "data" / "generated"
 LABELS_CSV = DATA_ROOT / "labels.csv"
 SCENE_GROUPS_CSV = DATA_ROOT / "scene_groups.csv"
 OUTPUT_ROOT = PROJECT_ROOT / "results" / "cv"
+ANALYSIS_JSON = OUTPUT_ROOT / "analysis" / "cv_analysis.json"
 
 N_FOLDS = 6
 SEEDS = (42, 7, 123)
 MAX_EPOCHS = 200
 PATIENCE = 20
 EVAL_BATCH_SIZE = 64
+
+# Section 3.4
+ENVIRONMENTS = ("frida_urban", "frida2_highway", "frida2_rural", "frida2_urban")
+LOEO_VALIDATION_FRACTION = 0.15
+LOEO_SPLIT_SEED = 42
+CHECKPOINT_NAME = "trainable.pth"
 
 # Caches larger than this stay in CPU memory and are moved per batch.
 MAX_GPU_CACHE_BYTES = 1.0e9
@@ -132,6 +166,60 @@ def fold_indices(frame: pd.DataFrame, outer_fold: int) -> dict[str, np.ndarray]:
         "val": np.flatnonzero(folds == validation_fold),
         "test": np.flatnonzero(folds == outer_fold),
     }
+
+
+def loeo_indices(frame: pd.DataFrame, environment: str) -> tuple[dict[str, np.ndarray], list[str]]:
+    """
+    Section 3.4: test = every scene of `environment`; inner validation =
+    ceil(15 %) of the remaining groups (seed 42); the rest is training.
+    Groups never span environments, so no group is split.
+    """
+
+    if environment not in ENVIRONMENTS:
+        raise ValueError(f"Unknown environment: {environment}")
+
+    is_test = (frame["environment"] == environment).to_numpy()
+    pool = np.array(sorted(frame.loc[~is_test, "group_id"].unique()))
+    n_val = math.ceil(LOEO_VALIDATION_FRACTION * len(pool))
+    rng = np.random.default_rng(LOEO_SPLIT_SEED)
+    val_groups = sorted(pool[rng.permutation(len(pool))[:n_val]].tolist())
+    is_val = frame["group_id"].isin(val_groups).to_numpy() & ~is_test
+
+    indices = {
+        "train": np.flatnonzero(~is_test & ~is_val),
+        "val": np.flatnonzero(is_val),
+        "test": np.flatnonzero(is_test),
+    }
+    return indices, val_groups
+
+
+def make_splits(frame: pd.DataFrame, mode: str, folds: list[int]) -> list[tuple[str, dict, dict]]:
+    """(directory name, indices, summary fields) for every outer split."""
+
+    if mode == "primary":
+        return [
+            (f"fold_{k}", fold_indices(frame, k),
+             {"outer_fold": k, "validation_fold": (k + 1) % N_FOLDS})
+            for k in folds
+        ]
+    if mode == "loeo":
+        splits = []
+        for environment in ENVIRONMENTS:
+            indices, val_groups = loeo_indices(frame, environment)
+            splits.append((
+                f"env_{environment}", indices,
+                {"cv": "loeo", "test_environment": environment,
+                 "validation_groups": val_groups, "validation_split_seed": LOEO_SPLIT_SEED},
+            ))
+        return splits
+    raise ValueError(f"Unknown mode: {mode}")
+
+
+def loeo_candidates(analysis_path: Path = ANALYSIS_JSON) -> list[Candidate]:
+    """Section 3.4 scope: the Round 1 backbones and the synthetic winner W."""
+
+    winner = json.loads(analysis_path.read_text(encoding="utf-8"))["winner"]
+    return list(dict.fromkeys([*ROUND1, get_candidate(winner)]))
 
 
 # =============================================================================
@@ -213,14 +301,15 @@ def train_run(
     cache: torch.Tensor,
     targets: torch.Tensor,
     frame: pd.DataFrame,
-    outer_fold: int,
+    indices: dict[str, np.ndarray],
+    split_info: dict,
     seed: int,
     max_epochs: int,
     patience: int,
     output_dir: Path,
     dry_run: bool,
+    save_checkpoint: bool = False,
 ) -> dict:
-    indices = fold_indices(frame, outer_fold)
     reset_trainable_parts(model, seed)
 
     train_x, train_y = cache[indices["train"]], targets[indices["train"]]
@@ -291,6 +380,18 @@ def train_run(
     write_predictions(output_dir / "val_predictions.csv", frame.iloc[indices["val"]], val_predictions)
     write_predictions(output_dir / "test_predictions.csv", test_frame, test_predictions)
     pd.DataFrame(history).to_csv(output_dir / "history.csv", index=False)
+    if save_checkpoint:
+        torch.save(
+            {
+                "candidate_id": model.candidate.candidate_id,
+                "split": output_dir.parent.name,
+                "training_seed": seed,
+                "best_epoch": best_epoch,
+                "best_validation_mae_m": best_mae,
+                "state": best_state,
+            },
+            output_dir / CHECKPOINT_NAME,
+        )
 
     candidate = model.candidate
     summary = {
@@ -301,8 +402,7 @@ def train_run(
         "head": candidate.head,
         "mechanism": candidate.mechanism,
         "placement": candidate.placement,
-        "outer_fold": outer_fold,
-        "validation_fold": (outer_fold + 1) % N_FOLDS,
+        **split_info,
         "training_seed": seed,
         "n_train": int(len(indices["train"])),
         "n_val": int(len(indices["val"])),
@@ -326,6 +426,7 @@ def train_run(
         "train_seconds": seconds,
         "seconds_per_epoch": seconds / epochs_run,
         "dry_run": dry_run,
+        "checkpoint_saved": save_checkpoint,
     }
     (output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
@@ -344,12 +445,13 @@ def group_by_cache(candidates: list[Candidate]) -> dict[tuple, list[Candidate]]:
 
 def run(
     candidates: list[Candidate],
-    folds: list[int],
+    splits: list[tuple[str, dict, dict]],
     seeds: list[int],
     max_epochs: int,
     patience: int,
     output_root: Path,
     dry_run: bool,
+    save_checkpoints: bool = False,
 ) -> list[dict]:
     frame = load_frame()
     targets = torch.tensor(frame["visibility_m"].to_numpy(), dtype=torch.float32)
@@ -357,8 +459,8 @@ def run(
 
     for cache_key, group in group_by_cache(candidates).items():
         pending = [
-            (c, k, s) for c in group for k in folds for s in seeds
-            if dry_run or not (output_root / c.candidate_id / f"fold_{k}" / f"seed_{s}" / "summary.json").exists()
+            (c, split, s) for c in group for split in splits for s in seeds
+            if dry_run or not (output_root / c.candidate_id / split[0] / f"seed_{s}" / "summary.json").exists()
         ]
         if not pending:
             print(f"[skip] {cache_key}: all runs finished")
@@ -371,21 +473,21 @@ def run(
         cache_seconds = time.perf_counter() - started
         print(f"    cache {tuple(cache.shape)} in {cache_seconds:.1f} s")
 
-        for candidate, outer_fold, seed in pending:
+        for candidate, (split_name, indices, split_info), seed in pending:
             model = templates[candidate.candidate_id]
             model.gate.to(DEVICE)
             model.rest.to(DEVICE)
             model.head.to(DEVICE)
 
-            output_dir = output_root / candidate.candidate_id / f"fold_{outer_fold}" / f"seed_{seed}"
+            output_dir = output_root / candidate.candidate_id / split_name / f"seed_{seed}"
             summary = train_run(
-                model, cache, targets, frame, outer_fold, seed,
-                max_epochs, patience, output_dir, dry_run,
+                model, cache, targets, frame, indices, split_info, seed,
+                max_epochs, patience, output_dir, dry_run, save_checkpoints,
             )
             summary["cache_seconds"] = cache_seconds
             summaries.append(summary)
             print(
-                f"    {candidate.candidate_id:18s} fold {outer_fold} seed {seed:3d} | "
+                f"    {candidate.candidate_id:18s} {split_name:20s} seed {seed:3d} | "
                 f"best epoch {summary['best_epoch']:3d}/{summary['epochs_run']:3d} | "
                 f"val {summary['best_validation_mae_m']:7.2f} m | "
                 f"{summary['seconds_per_epoch']:.2f} s/epoch"
@@ -398,14 +500,13 @@ def run(
     return summaries
 
 
-def print_estimate(summaries: list[dict], max_epochs: int) -> None:
+def print_estimate(summaries: list[dict], max_epochs: int, runs_per_candidate: int = N_FOLDS * len(SEEDS)) -> None:
     """Upper-bound estimate for the full study: every run uses all epochs."""
 
     per_candidate = {}
     for s in summaries:
         per_candidate.setdefault(s["candidate_id"], []).append(s["seconds_per_epoch"])
 
-    runs_per_candidate = N_FOLDS * len(SEEDS)
     total_hours = 0.0
     print("\n=== time estimate (upper bound: every run reaches the epoch cap) ===")
     for candidate in ALL_CANDIDATES:
@@ -424,6 +525,10 @@ def print_estimate(summaries: list[dict], max_epochs: int) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--mode", choices=("primary", "loeo"), default="primary")
+    parser.add_argument("--save-checkpoints", action="store_true",
+                        help="primary mode: repeat the runs into results/cv/primary_checkpoints "
+                             "and store the head/attention weights")
     parser.add_argument("--round", type=int, action="append", choices=(1, 2, 3))
     parser.add_argument("--candidate", action="append")
     parser.add_argument("--folds", type=int, nargs="+", default=list(range(N_FOLDS)))
@@ -444,24 +549,45 @@ def main() -> None:
         candidates.extend(candidates_for_round(round_number))
     for candidate_id in args.candidate or []:
         candidates.append(get_candidate(candidate_id))
-    if not candidates:
-        raise SystemExit("Give --round and/or --candidate.")
     candidates = list(dict.fromkeys(candidates))
 
+    if args.mode == "loeo":
+        if args.save_checkpoints:
+            raise SystemExit("LOEO runs always store checkpoints; --save-checkpoints is for primary mode.")
+        scope = loeo_candidates()
+        if candidates and not set(candidates) <= set(scope):
+            raise SystemExit("LOEO scope is fixed (Section 3.4): Round 1 backbones and W.")
+        candidates = candidates or scope
+        save_checkpoints = True
+        result_dir = "loeo"
+    else:
+        if not candidates:
+            raise SystemExit("Give --round and/or --candidate.")
+        save_checkpoints = args.save_checkpoints
+        result_dir = "primary_checkpoints" if save_checkpoints else "primary"
+
+    frame = load_frame()
     if args.dry_run:
-        folds, seeds, epochs = [0], [42], args.dry_run_epochs
-        output_root = OUTPUT_ROOT / "dry_run"
+        splits = make_splits(frame, args.mode, [0])[:1]
+        seeds, epochs = [42], args.dry_run_epochs
+        output_root = OUTPUT_ROOT / "dry_run" / result_dir
     else:
         if args.max_epochs != MAX_EPOCHS or args.patience != PATIENCE or tuple(args.seeds) not in (SEEDS, (42, 7)):
             raise SystemExit("Epoch budget, patience and seeds are fixed by the protocol (Section 4).")
-        folds, seeds, epochs = args.folds, args.seeds, args.max_epochs
-        output_root = OUTPUT_ROOT / "primary"
+        splits = make_splits(frame, args.mode, args.folds)
+        seeds, epochs = args.seeds, args.max_epochs
+        output_root = OUTPUT_ROOT / result_dir
 
-    print(f"device: {DEVICE} | candidates: {len(candidates)} | folds {folds} | seeds {seeds}")
-    summaries = run(candidates, folds, seeds, epochs, args.patience, output_root, args.dry_run)
+    print(
+        f"device: {DEVICE} | mode {args.mode} | candidates: {len(candidates)} | "
+        f"splits {[name for name, _, _ in splits]} | seeds {seeds} | checkpoints {save_checkpoints}"
+    )
+    summaries = run(candidates, splits, seeds, epochs, args.patience, output_root,
+                    args.dry_run, save_checkpoints)
 
     if args.dry_run and summaries:
-        print_estimate(summaries, MAX_EPOCHS)
+        full_splits = make_splits(frame, args.mode, list(range(N_FOLDS)))
+        print_estimate(summaries, MAX_EPOCHS, len(full_splits) * len(SEEDS))
 
 
 if __name__ == "__main__":

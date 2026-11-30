@@ -1,0 +1,734 @@
+{
+  "winner": "P5",
+  "configurations": [
+    {
+      "configuration": "B-VGG11",
+      "loeo_rank": 1,
+      "t_frida_urban_m": 45.64057725005679,
+      "t_frida2_highway_m": 119.70551395983922,
+      "t_frida2_rural_m": 74.35076080958048,
+      "t_frida2_urban_m": 56.57757118202391,
+      "t_bar_m": 74.06860580037511,
+      "t_bar_ci95_lower_m": 67.57089360763061,
+      "t_bar_ci95_upper_m": 82.7209866692567,
+      "pooled_mae_m": 66.87110932951882,
+      "pooled_ci95_lower_m": 56.32365249505542,
+      "pooled_ci95_upper_m": 77.81008553022754,
+      "worst_environment": "frida2_highway",
+      "worst_environment_mae_m": 119.70551395983922,
+      "mean_validation_mae_m": 55.289756423471474,
+      "primary_oof_mae_m": 58.8012946162905,
+      "environment_shift_cost_m": 15.267311184084612,
+      "not_converged_runs": 0,
+      "runs": 12,
+      "total_parameters": 22131841
+    },
+    {
+      "configuration": "B-R101",
+      "loeo_rank": 2,
+      "t_frida_urban_m": 45.94614655000192,
+      "t_frida2_highway_m": 138.55020620709374,
+      "t_frida2_rural_m": 73.51717799504598,
+      "t_frida2_urban_m": 63.39889249252895,
+      "t_bar_m": 80.35310581116764,
+      "t_bar_ci95_lower_m": 74.77582071756383,
+      "t_bar_ci95_upper_m": 86.44512342831594,
+      "pooled_mae_m": 73.3887951123336,
+      "pooled_ci95_lower_m": 61.47512527294758,
+      "pooled_ci95_upper_m": 86.29752645567875,
+      "worst_environment": "frida2_highway",
+      "worst_environment_mae_m": 138.55020620709374,
+      "mean_validation_mae_m": 53.40488540605893,
+      "primary_oof_mae_m": 62.230902190719334,
+      "environment_shift_cost_m": 18.122203620448303,
+      "not_converged_runs": 0,
+      "runs": 12,
+      "total_parameters": 43615041
+    },
+    {
+      "configuration": "B-VGG13",
+      "loeo_rank": 3,
+      "t_frida_urban_m": 59.916244162453545,
+      "t_frida2_highway_m": 118.05326810904911,
+      "t_frida2_rural_m": 95.10924809773763,
+      "t_frida2_urban_m": 64.82772695639777,
+      "t_bar_m": 84.47662183140952,
+      "t_bar_ci95_lower_m": 75.84361329172671,
+      "t_bar_ci95_upper_m": 91.45809042373402,
+      "pooled_mae_m": 76.25113287615397,
+      "pooled_ci95_lower_m": 65.31326579067607,
+      "pooled_ci95_upper_m": 87.00923631586436,
+      "worst_environment": "frida2_highway",
+      "worst_environment_mae_m": 118.05326810904911,
+      "mean_validation_mae_m": 59.348627339279844,
+      "primary_oof_mae_m": 65.85321704735831,
+      "environment_shift_cost_m": 18.623404784051203,
+      "not_converged_runs": 0,
+      "runs": 12,
+      "total_parameters": 22316353
+    },
+    {
+      "configuration": "P5",
+      "loeo_rank": 4,
+      "t_frida_urban_m": 50.6399870801855,
+      "t_frida2_highway_m": 125.57500234104339,
+      "t_frida2_rural_m": 109.26483419736226,
+      "t_frida2_urban_m": 53.76589402992514,
+      "t_bar_m": 84.81142941212907,
+      "t_bar_ci95_lower_m": 79.81219256888943,
+      "t_bar_ci95_upper_m": 92.28856881848267,
+      "pooled_mae_m": 71.67125823152887,
+      "pooled_ci95_lower_m": 62.04454875792222,
+      "pooled_ci95_upper_m": 81.31767325066357,
+      "worst_environment": "frida2_highway",
+      "worst_environment_mae_m": 125.57500234104339,
+      "mean_validation_mae_m": 42.355302018932406,
+      "primary_oof_mae_m": 51.04751670360565,
+      "environment_shift_cost_m": 33.76391270852342,
+      "not_converged_runs": 1,
+      "runs": 12,
+      "total_parameters": 24753986
+    },
+    {
+      "configuration": "B-R50v2",
+      "loeo_rank": 5,
+      "t_frida_urban_m": 67.71886223333854,
+      "t_frida2_highway_m": 152.81639541898454,
+      "t_frida2_rural_m": 59.648848851521805,
+      "t_frida2_urban_m": 64.94233595364032,
+      "t_bar_m": 86.2816106143713,
+      "t_bar_ci95_lower_m": 80.84034016048746,
+      "t_bar_ci95_upper_m": 94.41160943217776,
+      "pooled_mae_m": 79.55280541230938,
+      "pooled_ci95_lower_m": 67.99546994849516,
+      "pooled_ci95_upper_m": 92.01896627627676,
+      "worst_environment": "frida2_highway",
+      "worst_environment_mae_m": 152.81639541898454,
+      "mean_validation_mae_m": 54.713959708928115,
+      "primary_oof_mae_m": 67.78901538915105,
+      "environment_shift_cost_m": 18.492595225220256,
+      "not_converged_runs": 3,
+      "runs": 12,
+      "total_parameters": 24622913
+    },
+    {
+      "configuration": "B-R50v1",
+      "loeo_rank": 6,
+      "t_frida_urban_m": 50.72487892044915,
+      "t_frida2_highway_m": 124.80097245886213,
+      "t_frida2_rural_m": 117.88934542338055,
+      "t_frida2_urban_m": 59.91176095968556,
+      "t_bar_m": 88.33173944059436,
+      "t_bar_ci95_lower_m": 82.30819245826689,
+      "t_bar_ci95_upper_m": 96.1355271538775,
+      "pooled_mae_m": 75.6601053515804,
+      "pooled_ci95_lower_m": 66.11720711792229,
+      "pooled_ci95_upper_m": 84.88440770304226,
+      "worst_environment": "frida2_highway",
+      "worst_environment_mae_m": 124.80097245886213,
+      "mean_validation_mae_m": 48.2775805642444,
+      "primary_oof_mae_m": 55.89509297972396,
+      "environment_shift_cost_m": 32.4366464608704,
+      "not_converged_runs": 3,
+      "runs": 12,
+      "total_parameters": 24622913
+    },
+    {
+      "configuration": "B-VGG16G",
+      "loeo_rank": 7,
+      "t_frida_urban_m": 81.45788076188829,
+      "t_frida2_highway_m": 102.6601029010046,
+      "t_frida2_rural_m": 114.54505626360576,
+      "t_frida2_urban_m": 71.68257399110331,
+      "t_bar_m": 92.58640347940049,
+      "t_bar_ci95_lower_m": 87.20703571813256,
+      "t_bar_ci95_upper_m": 99.66733047256011,
+      "pooled_mae_m": 84.04288053083867,
+      "pooled_ci95_lower_m": 76.838045311573,
+      "pooled_ci95_upper_m": 91.09479677253607,
+      "worst_environment": "frida2_rural",
+      "worst_environment_mae_m": 114.54505626360576,
+      "mean_validation_mae_m": 58.582302641892234,
+      "primary_oof_mae_m": 64.46655683639267,
+      "environment_shift_cost_m": 28.11984664300782,
+      "not_converged_runs": 4,
+      "runs": 12,
+      "total_parameters": 15043137
+    },
+    {
+      "configuration": "B-VGG16",
+      "loeo_rank": 8,
+      "t_frida_urban_m": 67.14963004324171,
+      "t_frida2_highway_m": 124.18644492966789,
+      "t_frida2_rural_m": 121.79193050066628,
+      "t_frida2_urban_m": 61.84322346770574,
+      "t_bar_m": 93.74280723532041,
+      "t_bar_ci95_lower_m": 88.68167162659839,
+      "t_bar_ci95_upper_m": 100.45355655249519,
+      "pooled_mae_m": 80.50759833861912,
+      "pooled_ci95_lower_m": 70.93929042646238,
+      "pooled_ci95_upper_m": 90.18076871439348,
+      "worst_environment": "frida2_highway",
+      "worst_environment_mae_m": 124.18644492966789,
+      "mean_validation_mae_m": 58.2740888505701,
+      "primary_oof_mae_m": 62.98723671739063,
+      "environment_shift_cost_m": 30.755570517929783,
+      "not_converged_runs": 0,
+      "runs": 12,
+      "total_parameters": 27626049
+    },
+    {
+      "configuration": "B-VGG19",
+      "loeo_rank": 9,
+      "t_frida_urban_m": 63.71855295145953,
+      "t_frida2_highway_m": 126.79990455082485,
+      "t_frida2_rural_m": 117.54115050633747,
+      "t_frida2_urban_m": 76.6199588302582,
+      "t_bar_m": 96.16989170972002,
+      "t_bar_ci95_lower_m": 87.07610916023216,
+      "t_bar_ci95_upper_m": 106.41492397536419,
+      "pooled_mae_m": 87.0902665806195,
+      "pooled_ci95_lower_m": 72.59662358231688,
+      "pooled_ci95_upper_m": 104.1488018959181,
+      "worst_environment": "frida2_highway",
+      "worst_environment_mae_m": 126.79990455082485,
+      "mean_validation_mae_m": 62.974000378071324,
+      "primary_oof_mae_m": 71.54798282233497,
+      "environment_shift_cost_m": 24.621908887385047,
+      "not_converged_runs": 0,
+      "runs": 12,
+      "total_parameters": 32935745
+    },
+    {
+      "configuration": "B-R34",
+      "loeo_rank": 10,
+      "t_frida_urban_m": 74.53466830871724,
+      "t_frida2_highway_m": 141.5773610646526,
+      "t_frida2_rural_m": 106.80224707921346,
+      "t_frida2_urban_m": 74.09623702609586,
+      "t_bar_m": 99.2526283696698,
+      "t_bar_ci95_lower_m": 92.10041109541089,
+      "t_bar_ci95_upper_m": 109.61773419977234,
+      "pooled_mae_m": 89.33061321845484,
+      "pooled_ci95_lower_m": 78.49995459957128,
+      "pooled_ci95_upper_m": 99.78503779751497,
+      "worst_environment": "frida2_highway",
+      "worst_environment_mae_m": 141.5773610646526,
+      "mean_validation_mae_m": 78.71220358700033,
+      "primary_oof_mae_m": 74.82898334407852,
+      "environment_shift_cost_m": 24.42364502559127,
+      "not_converged_runs": 0,
+      "runs": 12,
+      "total_parameters": 21613121
+    },
+    {
+      "configuration": "B-R18",
+      "loeo_rank": 11,
+      "t_frida_urban_m": 77.49862921679463,
+      "t_frida2_highway_m": 140.62458199546452,
+      "t_frida2_rural_m": 116.31329652468364,
+      "t_frida2_urban_m": 70.43079589872015,
+      "t_bar_m": 101.21682590891572,
+      "t_bar_ci95_lower_m": 95.60212359981861,
+      "t_bar_ci95_upper_m": 107.87052026064413,
+      "pooled_mae_m": 89.10649841466535,
+      "pooled_ci95_lower_m": 79.03044288311506,
+      "pooled_ci95_upper_m": 99.1248220056774,
+      "worst_environment": "frida2_highway",
+      "worst_environment_mae_m": 140.62458199546452,
+      "mean_validation_mae_m": 66.70396239837957,
+      "primary_oof_mae_m": 76.95587885841756,
+      "environment_shift_cost_m": 24.26094705049816,
+      "not_converged_runs": 1,
+      "runs": 12,
+      "total_parameters": 11504961
+    }
+  ],
+  "selection": {
+    "chosen_per_environment": {
+      "frida_urban": "P5",
+      "frida2_highway": "P5",
+      "frida2_rural": "B-R101",
+      "frida2_urban": "P5"
+    },
+    "environment_test_mae_m": {
+      "frida_urban": 50.6399870801855,
+      "frida2_highway": 125.57500234104339,
+      "frida2_rural": 73.51717799504598,
+      "frida2_urban": 53.76589402992514
+    },
+    "selection_error_m": 75.87451536155001,
+    "ci95_lower_m": 69.8027540074389,
+    "ci95_upper_m": 83.41863948236906,
+    "pooled_mae_m": 67.41558487411028,
+    "distinct_choices": 2
+  },
+  "ranking": {
+    "spearman_rho": 0.690909090909091,
+    "n_configurations": 11,
+    "p_value_descriptive": 0.01856503338159501
+  },
+  "winner_loeo_rank": 4,
+  "environment_level": [
+    {
+      "configuration": "P5",
+      "environment": "frida2_highway",
+      "ground_truth_m": 50.0,
+      "mae_m": 11.22691245306106,
+      "images": 14
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_highway",
+      "ground_truth_m": 80.0,
+      "mae_m": 16.568810599190847,
+      "images": 14
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_highway",
+      "ground_truth_m": 100.0,
+      "mae_m": 21.79136694045294,
+      "images": 14
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_highway",
+      "ground_truth_m": 150.0,
+      "mae_m": 44.06644258045015,
+      "images": 14
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_highway",
+      "ground_truth_m": 200.0,
+      "mae_m": 73.07186907813663,
+      "images": 14
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_highway",
+      "ground_truth_m": 300.0,
+      "mae_m": 129.82811155773345,
+      "images": 14
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_highway",
+      "ground_truth_m": 500.0,
+      "mae_m": 240.29851786295575,
+      "images": 14
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_highway",
+      "ground_truth_m": 800.0,
+      "mae_m": 467.7479876563662,
+      "images": 14
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_rural",
+      "ground_truth_m": 50.0,
+      "mae_m": 14.119399897257486,
+      "images": 10
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_rural",
+      "ground_truth_m": 80.0,
+      "mae_m": 14.921071116129559,
+      "images": 10
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_rural",
+      "ground_truth_m": 100.0,
+      "mae_m": 11.683603922526043,
+      "images": 10
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_rural",
+      "ground_truth_m": 150.0,
+      "mae_m": 13.174442799886071,
+      "images": 10
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_rural",
+      "ground_truth_m": 200.0,
+      "mae_m": 34.85034840901693,
+      "images": 10
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_rural",
+      "ground_truth_m": 300.0,
+      "mae_m": 97.9554941813151,
+      "images": 10
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_rural",
+      "ground_truth_m": 500.0,
+      "mae_m": 240.7159352620443,
+      "images": 10
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_rural",
+      "ground_truth_m": 800.0,
+      "mae_m": 446.69837799072263,
+      "images": 10
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_urban",
+      "ground_truth_m": 50.0,
+      "mae_m": 24.15549018996812,
+      "images": 42
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_urban",
+      "ground_truth_m": 80.0,
+      "mae_m": 26.750711892509745,
+      "images": 42
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_urban",
+      "ground_truth_m": 100.0,
+      "mae_m": 26.25207402971056,
+      "images": 42
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_urban",
+      "ground_truth_m": 150.0,
+      "mae_m": 23.900465526278055,
+      "images": 42
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_urban",
+      "ground_truth_m": 200.0,
+      "mae_m": 30.505418323335192,
+      "images": 42
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_urban",
+      "ground_truth_m": 300.0,
+      "mae_m": 57.68864610460069,
+      "images": 42
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_urban",
+      "ground_truth_m": 500.0,
+      "mae_m": 92.96682509164962,
+      "images": 42
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida2_urban",
+      "ground_truth_m": 800.0,
+      "mae_m": 147.90752108134922,
+      "images": 42
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida_urban",
+      "ground_truth_m": 50.0,
+      "mae_m": 13.346273069028502,
+      "images": 18
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida_urban",
+      "ground_truth_m": 80.0,
+      "mae_m": 21.805901562726053,
+      "images": 18
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida_urban",
+      "ground_truth_m": 100.0,
+      "mae_m": 25.397590354636865,
+      "images": 18
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida_urban",
+      "ground_truth_m": 150.0,
+      "mae_m": 33.87488781964337,
+      "images": 18
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida_urban",
+      "ground_truth_m": 200.0,
+      "mae_m": 46.70275172480831,
+      "images": 18
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida_urban",
+      "ground_truth_m": 300.0,
+      "mae_m": 71.18401986581308,
+      "images": 18
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida_urban",
+      "ground_truth_m": 500.0,
+      "mae_m": 115.79033915201823,
+      "images": 18
+    },
+    {
+      "configuration": "P5",
+      "environment": "frida_urban",
+      "ground_truth_m": 800.0,
+      "mae_m": 77.0181330928096,
+      "images": 18
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_highway",
+      "ground_truth_m": 50.0,
+      "mae_m": 19.218363716488795,
+      "images": 14
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_highway",
+      "ground_truth_m": 80.0,
+      "mae_m": 26.495222636631556,
+      "images": 14
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_highway",
+      "ground_truth_m": 100.0,
+      "mae_m": 29.93821652730306,
+      "images": 14
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_highway",
+      "ground_truth_m": 150.0,
+      "mae_m": 35.667514256068635,
+      "images": 14
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_highway",
+      "ground_truth_m": 200.0,
+      "mae_m": 47.93925348917644,
+      "images": 14
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_highway",
+      "ground_truth_m": 300.0,
+      "mae_m": 107.58285903930664,
+      "images": 14
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_highway",
+      "ground_truth_m": 500.0,
+      "mae_m": 247.34601084391278,
+      "images": 14
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_highway",
+      "ground_truth_m": 800.0,
+      "mae_m": 479.3041189284551,
+      "images": 14
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_rural",
+      "ground_truth_m": 50.0,
+      "mae_m": 15.958993784586587,
+      "images": 10
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_rural",
+      "ground_truth_m": 80.0,
+      "mae_m": 25.077898279825845,
+      "images": 10
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_rural",
+      "ground_truth_m": 100.0,
+      "mae_m": 28.80255991617838,
+      "images": 10
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_rural",
+      "ground_truth_m": 150.0,
+      "mae_m": 32.41590805053711,
+      "images": 10
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_rural",
+      "ground_truth_m": 200.0,
+      "mae_m": 38.10500055948893,
+      "images": 10
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_rural",
+      "ground_truth_m": 300.0,
+      "mae_m": 93.98739115397134,
+      "images": 10
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_rural",
+      "ground_truth_m": 500.0,
+      "mae_m": 245.32883656819658,
+      "images": 10
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_rural",
+      "ground_truth_m": 800.0,
+      "mae_m": 494.6588556925456,
+      "images": 10
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_urban",
+      "ground_truth_m": 50.0,
+      "mae_m": 20.75982555510506,
+      "images": 42
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_urban",
+      "ground_truth_m": 80.0,
+      "mae_m": 24.766051035078746,
+      "images": 42
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_urban",
+      "ground_truth_m": 100.0,
+      "mae_m": 28.361326157100613,
+      "images": 42
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_urban",
+      "ground_truth_m": 150.0,
+      "mae_m": 31.13055571298751,
+      "images": 42
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_urban",
+      "ground_truth_m": 200.0,
+      "mae_m": 34.122469705248626,
+      "images": 42
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_urban",
+      "ground_truth_m": 300.0,
+      "mae_m": 48.04315960596479,
+      "images": 42
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_urban",
+      "ground_truth_m": 500.0,
+      "mae_m": 86.32460361056857,
+      "images": 42
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida2_urban",
+      "ground_truth_m": 800.0,
+      "mae_m": 221.23779635959198,
+      "images": 42
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida_urban",
+      "ground_truth_m": 50.0,
+      "mae_m": 19.63678607234248,
+      "images": 18
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida_urban",
+      "ground_truth_m": 80.0,
+      "mae_m": 30.15285689742477,
+      "images": 18
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida_urban",
+      "ground_truth_m": 100.0,
+      "mae_m": 36.39214847705983,
+      "images": 18
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida_urban",
+      "ground_truth_m": 150.0,
+      "mae_m": 52.283678690592446,
+      "images": 18
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida_urban",
+      "ground_truth_m": 200.0,
+      "mae_m": 68.05006182635272,
+      "images": 18
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida_urban",
+      "ground_truth_m": 300.0,
+      "mae_m": 116.85252775969327,
+      "images": 18
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida_urban",
+      "ground_truth_m": 500.0,
+      "mae_m": 106.63760036892363,
+      "images": 18
+    },
+    {
+      "configuration": "B-VGG16",
+      "environment": "frida_urban",
+      "ground_truth_m": 800.0,
+      "mae_m": 107.19138025354457,
+      "images": 18
+    }
+  ],
+  "test_images": {
+    "frida_urban": 144,
+    "frida2_highway": 112,
+    "frida2_rural": 80,
+    "frida2_urban": 336
+  },
+  "test_groups": {
+    "frida_urban": 18,
+    "frida2_highway": 6,
+    "frida2_rural": 8,
+    "frida2_urban": 38
+  }
+}

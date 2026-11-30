@@ -1,0 +1,11 @@
+{
+  "runs_compared": 846,
+  "expected_runs": 846,
+  "checkpoints_saved": 846,
+  "max_absolute_difference_m": 0.0,
+  "mean_absolute_difference_m": 0.0,
+  "identical_validation_mae_runs": 846,
+  "different_best_epoch_runs": 0,
+  "winner_original": "P5",
+  "winner_repeat": "P5"
+}

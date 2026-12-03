@@ -38,3 +38,17 @@ TÜBİTAK 2209-A projesi: VGG16 / ResNet50 transfer öğrenme ile sisli görünt
 4. Bölüm 9.1 (FRIDA sabit-MOR), 9.2 (CIDET Spearman; FROSI yanıtı beklenmektedir), 9.3 (attention ve Grad-CAM), 9.4 (karmaşıklık).
 5. README'de ayrı "genişletilmiş çalışma" bölümü; makale (gönderim 31.12.2026).
 6. Her commit öncesi `python scripts/sanitize_result_paths.py`. Commit ve push'u kullanıcı kendisi yapar; komutları ver.
+
+## Bekleyen e-posta yanıtları (hatırlatmalar 02.12.2026'da gönderildi)
+
+Veri seti yazışmaları kullanıcının Gmail hesabındadır; yanıt kontrolü oradan yapılır. Adresleri bu dosyaya yazma.
+
+**Çalışmayı etkileyenler (veri alındı, sorular yanıtsız):**
+- **FROSI — D. Gruyer (CC: J.-P. Tarel):** sis seviyeleri %5 kontrast eşiğine (V = 3/k) mı dayanıyor; `Mask/*.txt` sütunları (x, y, w, h, mesafe?); FRIDA/FRIDA2 ile sahne örtüşmesi, atıf ve kullanım koşulları. İlk soru 07.11.2026. Yanıt Bölüm 9.2 FROSI dış testini etkiler.
+- **FVEI — Zhao Youting:** 500 m etiketi "≥ 500 m" mi; görüntü başına kamera indeksi (1/2/3); yalnızca metadata (dosya adı, etiket, split, tahmin) yayınlama izni. İlk soru 25.10.2026. Kamera indeksi 18.12.2026'dan önce gelirse §8.5 OCR yerine kullanılması protokol sapmasıdır; önce §13'e kaydedilir. Metadata izni gelene kadar kural 5 geçerli.
+
+**Yalnızca ileriki çalışma için (22.11.2026 sınırı geçtiği için §9.2'de kullanılamaz):**
+- HKCHC-VD — Prof. Lo (ilk talep 25.10.2026).
+- Otoyol veri seti (Sensors 2023) — Dr. Xiao, Dr. Sun (ilk talep 24.10.2026; makaledeki sorumlu yazar adresi ve bir CC adresi geri döndü).
+- JS-FHVI / DG-FHVI — Dr. Guo, Prof. Huang (ilk talep 24.10.2026).
+- FHVI — Dr. Yan, Dr. Xun (üç talep: 29.09, 02.10, 24.10.2026). 02.12'deki not "son" olarak gönderildi; tekrar yazılmaz.

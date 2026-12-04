@@ -69,5 +69,10 @@ results/ci_statistics/
 results/fvei/*_predictions.csv
 results/fvei/runs/*/*_predictions.csv
 results/fvei/finalists/**/*_predictions.csv
+# FVEI zaman damgası (Bölüm 8.5): görüntü bazlı okumalar ve kontrol sayfaları izlenmez;
+# yalnızca toplu özetler (summary.json, accuracy.json) izlenir.
+results/fvei/finalists/timestamp_ocr/anchors.csv
+results/fvei/finalists/timestamp_ocr/ocr_readings.csv
+results/fvei/finalists/timestamp_ocr/manual_check/
 results/**/*.jpg
 results/**/*.jpeg

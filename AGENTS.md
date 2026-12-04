@@ -29,15 +29,15 @@ TÜBİTAK 2209-A projesi: VGG16 / ResNet50 transfer öğrenme ile sisli görünt
 - FVEI finalistleri (Bölüm 8): P5, P7, B-R50v1+CA@L, B-VGG16, B-R50v2 (d03a0b7). Makale modeli doğrulama MAE'siyle **P7, seed 123** seçildi ve kilitli testten önce commit edildi (`results/fvei/finalists/selection.json`, bfcb13b).
 - Kilitli test (Bölüm 8.4, 753a317): P7 3 seed 24.79 m, seed 123 24.37 m, TÜBİTAK modeli 25.13 m; hiçbir finalist TÜBİTAK modelinden Holm sonrası anlamlı farklı değil. Rapor: `docs/reports/fvei_locked_test.md`. Kilitli test yeniden değerlendirilmez; makale modeli P7 olarak kalır.
 - Bölüm 8.5 OCR sınırı 18.12.2026'ya alındı (01306b0).
+- LOEO (Bölüm 3.4) ve checkpoint'li birincil CV tekrarı (60c1050, 818e7db, d20a814): LOEO seçim hatası 75.87 m; tekrar 846/846 koşuda bire bir aynı. Raporlar: `docs/reports/cv_loeo.md`, `docs/reports/cv_reproducibility.md`.
+- Kilitli test raporuna aynı mimaride başlangıç noktası notu eklendi (8f9924b; betimleyici, yeni değerlendirme yok).
 
 ## Bekleyen işler (sırayla)
 
-1. `src/training/train_synthetic_cv.py`: LOEO modu (Bölüm 3.4) ve başlık + attention checkpoint kaydı. Birincil CV koşuları checkpoint kaydetmedi; Bölüm 9.1–9.3 için 846 koşu aynı ayar ve seed'lerle, checkpoint kaydederek yeniden eğitilecek. §13 satırı koşulardan **önce** commit edilir. Bölüm 6 sonuçları ve seçimler orijinal koşulardan gelir, değişmez. Yeni çıktılar mevcut `results/cv/primary/` dosyalarının üzerine yazmaz.
-2. LOEO koşuları (11 yapılandırma × 4 ortam katı), ardından checkpoint'li yeniden eğitim; tekrarlanabilirlik kontrolü (yeni ve orijinal doğrulama MAE'si).
-3. Bölüm 8.5: OCR betiği ve 100 görüntülük elle kontrol (kullanıcı). Doğruluk ≥ %95 ve 18.12.2026'ya kadar sağlanırsa adım 3–4 (P7 ve B-VGG16 gruplu koşular); değilse sınırlılık olarak raporlanır.
-4. Bölüm 9.1 (FRIDA sabit-MOR), 9.2 (CIDET Spearman; FROSI yanıtı beklenmektedir), 9.3 (attention ve Grad-CAM), 9.4 (karmaşıklık).
-5. README'de ayrı "genişletilmiş çalışma" bölümü; makale (gönderim 31.12.2026).
-6. Her commit öncesi `python scripts/sanitize_result_paths.py`. Commit ve push'u kullanıcı kendisi yapar; komutları ver.
+1. Bölüm 8.5: OCR betiği ve 100 görüntülük elle kontrol (kullanıcı). Doğruluk ≥ %95 ve 18.12.2026'ya kadar sağlanırsa adım 2–4 (kamera ataması, sızıntı ölçümü, P7 ve B-VGG16 gruplu koşular); değilse sınırlılık olarak raporlanır.
+2. Bölüm 9.1 (FRIDA sabit-MOR), 9.2 (CIDET Spearman ve FROSI dış testi; Gruyer'in yanıtı beklenmektedir), 9.3 (attention ve Grad-CAM), 9.4 (karmaşıklık). Checkpoint'ler `results/cv/primary_checkpoints/` altında hazır. Koşular en geç 22.12.2026.
+3. README'de ayrı "genişletilmiş çalışma" bölümü; makale (gönderim 31.12.2026).
+4. Her commit öncesi `python scripts/sanitize_result_paths.py`. Commit ve push'u kullanıcı kendisi yapar; komutları ver.
 
 ## Bekleyen e-posta yanıtları (hatırlatmalar 02.12.2026'da gönderildi)
 

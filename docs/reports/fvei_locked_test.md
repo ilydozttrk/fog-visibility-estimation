@@ -55,3 +55,21 @@ Sınırlılık: görüntüler kamera veya sahne paylaşabilir; görüntü düzey
 - Finalistler Bölüm 8.2 gereği ImageNet ağırlıklarından başlatıldı. FVEI eğitim kümesindeki en yüksek hedef 499 m olduğundan 500 m'nin üzerine nadiren çıkarlar (P7 ve B-VGG16 seed medyanları 448–510 m).
 
 Dolayısıyla sentetik ön eğitim, kesin etiketli MAE'yi ölçülebilir biçimde iyileştirmese de modelin eğitim aralığının üst sınırını aşan görüş mesafelerini ayırt etmesine katkı sağlıyor olabilir. Bu karşılaştırma ön kayıtlı bir test değildir ve başlangıç noktası dışındaki farkları (seed, mimari) ayırmaz; betimleyici olarak raporlanır.
+
+## Ek yorum notu: aynı mimaride başlangıç noktası (sonuçlar görüldükten sonra elle eklendi, 04.12.2026)
+
+Yukarıdaki notta başlangıç noktası mimariden ayrılmıyordu. Bunu ayırmak için mevcut iki VGG16 modelinin 500 m grubundaki tahminleri karşılaştırıldı. İki model aynı mimariye ve aynı FVEI eğitim ayarlarına sahiptir; yalnızca başlangıç noktaları farklıdır. Görüntü kümesi aynıdır (900 görüntü).
+
+| Model | Başlangıç | Kesin etiketli MAE (m) | ≥ 500 m oranı | Medyan tahmin (m) | Çeyrekler (m) |
+|---|---|---:|---:|---:|---|
+| TÜBİTAK VGG16 (`vgg16_fvei_block5_best.pth`) | Sentetik VGG16 | 25,13 | %93,3 | 560 | 532–597 |
+| `vgg16_fvei_imagenet_lastblock_s42` | ImageNet | 24,33 | %54,1 | 504 | 479–528 |
+
+Bu karşılaştırmanın sınırları:
+
+- **Ön kayıtlı değildir.** Karşılaştırmaya, yukarıdaki 500 m farkı görüldükten sonra bakıldı.
+- **Yeni bir test değerlendirmesi içermez.** Yalnızca 18.10.2026'da üretilmiş mevcut çıktılar okundu (`results/fvei/vgg16_fvei_ceiling_predictions.csv`, `results/fvei/runs/vgg16_fvei_imagenet_lastblock_s42/ceiling_predictions.csv`; görüntü bazlı oldukları için commit edilmez).
+- **Her iki model de tek seed'dir.** ImageNet başlangıçlı VGG16'da bu oran seed'e göre çok değişkendir (B-VGG16: %3,9–62,7); %54,1 bu aralığın içinde, %93,3 dışındadır. Sentetik başlangıçlı modelin seed değişkenliği bilinmez. Sentetik başlangıç birden çok seed ile denenmedi, çünkü bu kilitli testte yeni değerlendirme gerektirir.
+- **Hiçbir seçimi veya sonucu değiştirmez.** Makale modeli (P7), finalistler ve yukarıdaki karşılaştırma tablosu aynı kalır.
+
+Sonuç: Aynı mimaride de sentetik başlangıçlı model 500 m üstünü daha sık ayırt etti. Bu, yukarıdaki açıklamayla tutarlıdır, ancak tek seed nedeniyle bir başlangıç etkisinin kanıtı sayılmaz. Kesin etiketli MAE'de sentetik başlangıcın avantajı yoktur.

@@ -1,0 +1,14 @@
+{
+  "n_checked": 100,
+  "n_correct": 100,
+  "accuracy": 1.0,
+  "accuracy_wilson_95": [
+    0.963,
+    1.0
+  ],
+  "date_only_accuracy": 1.0,
+  "pass_threshold": 0.95,
+  "passed": true,
+  "mismatched_sample_ids": [],
+  "scored": "2026-12-04T22:42:37"
+}

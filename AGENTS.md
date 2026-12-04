@@ -31,10 +31,11 @@ TÜBİTAK 2209-A projesi: VGG16 / ResNet50 transfer öğrenme ile sisli görünt
 - Bölüm 8.5 OCR sınırı 18.12.2026'ya alındı (01306b0).
 - LOEO (Bölüm 3.4) ve checkpoint'li birincil CV tekrarı (60c1050, 818e7db, d20a814): LOEO seçim hatası 75.87 m; tekrar 846/846 koşuda bire bir aynı. Raporlar: `docs/reports/cv_loeo.md`, `docs/reports/cv_reproducibility.md`.
 - Kilitli test raporuna aynı mimaride başlangıç noktası notu eklendi (8f9924b; betimleyici, yeni değerlendirme yok).
+- Bölüm 8.5 adım 1 (OCR, `src/evaluation/fvei_timestamp_ocr.py`; kural bd65023 ile kontrolden önce sabitlendi): 4 500 karenin damgası şablon eşleştirmesiyle okundu; kör elle kontrol 100/100 doğru (Wilson %95 GA [0.963, 1.0]), eşik ≥ 0.95 geçildi. `accuracy.json` yeniden puanlanmaz. Görüntü bazlı okumalar commit edilmez.
 
 ## Bekleyen işler (sırayla)
 
-1. Bölüm 8.5: OCR betiği ve 100 görüntülük elle kontrol (kullanıcı). Doğruluk ≥ %95 ve 18.12.2026'ya kadar sağlanırsa adım 2–4 (kamera ataması, sızıntı ölçümü, P7 ve B-VGG16 gruplu koşular); değilse sınırlılık olarak raporlanır.
+1. Bölüm 8.5 adım 2–4: kamera ataması, sızıntı ölçümü, P7 ve B-VGG16 gruplu koşular (+ damga maskeleme). Ayrıntılar koşulardan **önce** ayrı bir §13 satırıyla sabitlenir. Adım 1 geçildi (aşağıda).
 2. Bölüm 9.1 (FRIDA sabit-MOR), 9.2 (CIDET Spearman ve FROSI dış testi; Gruyer'in yanıtı beklenmektedir), 9.3 (attention ve Grad-CAM), 9.4 (karmaşıklık). Checkpoint'ler `results/cv/primary_checkpoints/` altında hazır. Koşular en geç 22.12.2026.
 3. README'de ayrı "genişletilmiş çalışma" bölümü; makale (gönderim 31.12.2026).
 4. Her commit öncesi `python scripts/sanitize_result_paths.py`. Commit ve push'u kullanıcı kendisi yapar; komutları ver.

@@ -76,3 +76,6 @@ results/fvei/finalists/timestamp_ocr/ocr_readings.csv
 results/fvei/finalists/timestamp_ocr/manual_check/
 results/**/*.jpg
 results/**/*.jpeg
+results/fvei/finalists/grouped_cv/folds.csv
+results/fvei/finalists/grouped_cv/oof_predictions.csv
+results/fvei/finalists/grouped_cv/runs/**/predictions.csv

@@ -1,0 +1,171 @@
+{
+  "protocol": "Section 8.5 step 3 (Section 13 row 08.12.2026); descriptive, no model is run",
+  "group": "day = calendar date of the OCR-read stamp; single camera (FVEI owner, 07.12.2026)",
+  "n_days_all": 254,
+  "days": {
+    "train": {
+      "n_images": 2245,
+      "n_days": 197,
+      "images_per_day_median": 6.0,
+      "images_per_day_max": 88
+    },
+    "val": {
+      "n_images": 480,
+      "n_days": 146,
+      "images_per_day_median": 2.0,
+      "images_per_day_max": 22
+    },
+    "test": {
+      "n_images": 482,
+      "n_days": 135,
+      "images_per_day_median": 2.0,
+      "images_per_day_max": 25
+    },
+    "ceiling_eval": {
+      "n_images": 900,
+      "n_days": 72,
+      "images_per_day_median": 9.0,
+      "images_per_day_max": 55
+    }
+  },
+  "target": {
+    "test": {
+      "shared_day_with_train": {
+        "n": 482,
+        "n_shared_day": 473,
+        "share_shared_day": 0.9813278008298755,
+        "by_level": {
+          "0": {
+            "n": 118,
+            "n_shared_day": 118
+          },
+          "1": {
+            "n": 127,
+            "n_shared_day": 127
+          },
+          "2": {
+            "n": 119,
+            "n_shared_day": 118
+          },
+          "3": {
+            "n": 118,
+            "n_shared_day": 110
+          }
+        }
+      },
+      "nearest_train_gap_minutes": {
+        "median": 6.0,
+        "q1": 3.0,
+        "q3": 12.0,
+        "max": 7501.4,
+        "share_le_10_min": 0.7261410788381742,
+        "share_le_60_min": 0.9481327800829875
+      },
+      "shared_day_with_train_val": {
+        "n": 482,
+        "n_shared_day": 475,
+        "share_shared_day": 0.9854771784232366,
+        "by_level": {
+          "0": {
+            "n": 118,
+            "n_shared_day": 118
+          },
+          "1": {
+            "n": 127,
+            "n_shared_day": 127
+          },
+          "2": {
+            "n": 119,
+            "n_shared_day": 118
+          },
+          "3": {
+            "n": 118,
+            "n_shared_day": 112
+          }
+        }
+      },
+      "nearest_train_val_gap_minutes": {
+        "median": 3.0,
+        "q1": 3.0,
+        "q3": 9.0,
+        "max": 7501.4,
+        "share_le_10_min": 0.7780082987551867,
+        "share_le_60_min": 0.9626556016597511
+      }
+    },
+    "val": {
+      "shared_day_with_train": {
+        "n": 480,
+        "n_shared_day": 471,
+        "share_shared_day": 0.98125,
+        "by_level": {
+          "0": {
+            "n": 117,
+            "n_shared_day": 117
+          },
+          "1": {
+            "n": 126,
+            "n_shared_day": 125
+          },
+          "2": {
+            "n": 119,
+            "n_shared_day": 117
+          },
+          "3": {
+            "n": 118,
+            "n_shared_day": 112
+          }
+        }
+      },
+      "nearest_train_gap_minutes": {
+        "median": 6.0,
+        "q1": 3.0,
+        "q3": 12.0,
+        "max": 5537.983333333334,
+        "share_le_10_min": 0.7166666666666667,
+        "share_le_60_min": 0.93125
+      }
+    },
+    "ceiling_eval": {
+      "shared_day_with_train": {
+        "n": 900,
+        "n_shared_day": 236,
+        "share_shared_day": 0.26222222222222225,
+        "by_level": {
+          "4": {
+            "n": 900,
+            "n_shared_day": 236
+          }
+        }
+      },
+      "nearest_train_gap_minutes": {
+        "median": 1588.5,
+        "q1": 492.0,
+        "q3": 3840.75,
+        "max": 10116.133333333333,
+        "share_le_10_min": 0.0033333333333333335,
+        "share_le_60_min": 0.044444444444444446
+      },
+      "shared_day_with_train_val": {
+        "n": 900,
+        "n_shared_day": 236,
+        "share_shared_day": 0.26222222222222225,
+        "by_level": {
+          "4": {
+            "n": 900,
+            "n_shared_day": 236
+          }
+        }
+      },
+      "nearest_train_val_gap_minutes": {
+        "median": 1558.5,
+        "q1": 492.0,
+        "q3": 3822.1,
+        "max": 10101.133333333333,
+        "share_le_10_min": 0.0033333333333333335,
+        "share_le_60_min": 0.044444444444444446
+      }
+    }
+  },
+  "created": "2026-12-08"
+}

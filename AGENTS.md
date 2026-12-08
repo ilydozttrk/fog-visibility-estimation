@@ -14,7 +14,7 @@ TÜBİTAK 2209-A projesi: VGG16 / ResNet50 transfer öğrenme ile sisli görünt
 2. **Mevcut checkpoint'lerin üzerine yazma**: `results/checkpoints/*_best.pth` dosyaları raporlanan sonuçların kaynağıdır. Yeni deneyler `results/checkpoints/fvei_runs/` ve `results/multiseed/` altına yazar. Genişletilmiş çalışmanın çıktıları yalnızca `results/cv/` ve `results/fvei/finalists/` altına yazılır.
 3. `data/processed/fvei/fvei_final_split_manifest.csv` dosyasını yeniden üretme veya değiştirme.
 4. `docs/reports/tubitak_final_report_*.md` ve `docs/reports/final_results_summary.md` dosyalarını kullanıcı açıkça istemedikçe düzenleme.
-5. Veri seti görüntülerini (`data/raw`, `results/**/*.jpg`), `*.pth` dosyalarını ve lisans netleşene kadar FVEI split manifestini ile FVEI görüntü bazlı tahmin CSV'lerini commit etme. `codex/private-fvei-validation-backup` dalını push etme.
+5. Veri seti görüntülerini (`data/raw`, `results/**/*.jpg`), `*.pth` dosyalarını FVEI split manifestini ve FVEI görüntü bazlı dosyaları (dosya adı, etiket, split/kat/gün ataması, tahmin, OCR okuması) commit etme; veri sahibi 07.12.2026'da metadata yayınlamaya izin vermedi, bu kural kalıcıdır. `codex/private-fvei-validation-backup` dalını push etme.
 6. Commit öncesi `python scripts/sanitize_result_paths.py` çalıştır (mutlak `C:\...` yollarını temizler).
 7. **Model seçim protokolü**: VGG16–ResNet50 kararı yalnızca `docs/MODEL_SELECTION_PROTOCOL.md` kuralına göre verilir. Protokolü, eşikleri veya `protocol_decision` fonksiyonunu sonuçları gördükten sonra değiştirme.
 8. Sentetik deneylerde öğrenme oranı, batch size, kayıp fonksiyonu ve dondurma stratejisi önceki protokolle aynı kalır; yalnızca epoch bütçesi ve erken durdurma değişir.
@@ -35,7 +35,7 @@ TÜBİTAK 2209-A projesi: VGG16 / ResNet50 transfer öğrenme ile sisli görünt
 
 ## Bekleyen işler (sırayla)
 
-1. Bölüm 8.5 adım 2–4: kamera ataması, sızıntı ölçümü, P7 ve B-VGG16 gruplu koşular (+ damga maskeleme). Ayrıntılar koşulardan **önce** ayrı bir §13 satırıyla sabitlenir. Adım 1 geçildi (aşağıda).
+1. Bölüm 8.5 adım 3–4: §13 satırı 08.12.2026 (commit edilmeden koşu başlatılmaz). Tek sahne → tek kamera, gruplar yalnızca gün; kamera-dışarıda-bırakma yapılmaz. Sızıntı ölçümü; P7 ve B-VGG16 için gruplu ve grupsuz 5 katlı CV (60 koşu) + damga maskeleme. Çıktı `results/fvei/finalists/grouped_cv/`.
 2. Bölüm 9.1 (FRIDA sabit-MOR), 9.2 (CIDET Spearman ve FROSI dış testi; Gruyer'in yanıtı beklenmektedir), 9.3 (attention ve Grad-CAM), 9.4 (karmaşıklık). Checkpoint'ler `results/cv/primary_checkpoints/` altında hazır. Koşular en geç 22.12.2026.
 3. README'de ayrı "genişletilmiş çalışma" bölümü; makale (gönderim 31.12.2026).
 4. Her commit öncesi `python scripts/sanitize_result_paths.py`. Commit ve push'u kullanıcı kendisi yapar; komutları ver.
@@ -44,9 +44,9 @@ TÜBİTAK 2209-A projesi: VGG16 / ResNet50 transfer öğrenme ile sisli görünt
 
 Veri seti yazışmaları kullanıcının Gmail hesabındadır; yanıt kontrolü oradan yapılır. Adresleri bu dosyaya yazma.
 
-**Çalışmayı etkileyenler (veri alındı, sorular yanıtsız):**
+**Çalışmayı etkileyenler (veri alındı):**
 - **FROSI — D. Gruyer (CC: J.-P. Tarel):** sis seviyeleri %5 kontrast eşiğine (V = 3/k) mı dayanıyor; `Mask/*.txt` sütunları (x, y, w, h, mesafe?); FRIDA/FRIDA2 ile sahne örtüşmesi, atıf ve kullanım koşulları. İlk soru 07.11.2026. Yanıt Bölüm 9.2 FROSI dış testini etkiler.
-- **FVEI — Zhao Youting:** 500 m etiketi "≥ 500 m" mi; görüntü başına kamera indeksi (1/2/3); yalnızca metadata (dosya adı, etiket, split, tahmin) yayınlama izni. İlk soru 25.10.2026. Kamera indeksi 18.12.2026'dan önce gelirse §8.5 OCR yerine kullanılması protokol sapmasıdır; önce §13'e kaydedilir. Metadata izni gelene kadar kural 5 geçerli.
+- **FVEI — Zhao Youting: YANITLADI (07.12.2026).** (a) 500 m etiketi "500 m veya üstü"; kesin değer metriklerinin dışında tutulur (kodumuz zaten böyle). (b) Tüm görüntüler aynı sahneden; kamera indeksi yok, görülmemiş kamera testi yapılamaz → §13 08.12.2026. (c) Metadata (dosya adları, etiketler, split atamaları, görüntü bazlı tahminler) yayınlanmayacak, gizli kalacak → kural 5 kalıcı. Makaleye ve raporlara atıf istendi. Açık konu: README, `fvei_real_world_evaluation.md`, araştırma günlüğü ve `split_fvei.py` doğrulamadan çıkarılan iki dosya adını içeriyor; ne yapılacağı kullanıcının kararı.
 
 **Yalnızca ileriki çalışma için (22.11.2026 sınırı geçtiği için §9.2'de kullanılamaz):**
 - HKCHC-VD — Prof. Lo (ilk talep 25.10.2026).

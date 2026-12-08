@@ -1,0 +1,16 @@
+{
+  "scheme": "random",
+  "model": "B-VGG16",
+  "fold": 1,
+  "seed": 42,
+  "n_train": 1744,
+  "n_inner_val": 436,
+  "n_test": 545,
+  "best_epoch": 20,
+  "best_validation_mae_m": 22.97446060180664,
+  "held_out_mae_m": 24.89261817932129,
+  "held_out_mae_masked_m": 25.466115951538086,
+  "train_seconds": 487.16535959998146,
+  "device": "NVIDIA GeForce GTX 1650",
+  "locked_test_used": false
+}

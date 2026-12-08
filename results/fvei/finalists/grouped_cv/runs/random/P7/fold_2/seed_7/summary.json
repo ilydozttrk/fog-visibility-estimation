@@ -1,0 +1,16 @@
+{
+  "scheme": "random",
+  "model": "P7",
+  "fold": 2,
+  "seed": 7,
+  "n_train": 1744,
+  "n_inner_val": 436,
+  "n_test": 545,
+  "best_epoch": 18,
+  "best_validation_mae_m": 24.485578536987305,
+  "held_out_mae_m": 26.534812927246094,
+  "held_out_mae_masked_m": 26.099760055541992,
+  "train_seconds": 356.44835059996694,
+  "device": "NVIDIA GeForce GTX 1650",
+  "locked_test_used": false
+}

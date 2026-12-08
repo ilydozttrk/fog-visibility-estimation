@@ -24,7 +24,7 @@ jobs:
 
       - name: Install test dependencies
         run: |
-          pip install flask pillow numpy pandas scipy matplotlib openpyxl pytest
+          pip install flask pillow numpy pandas scipy scikit-learn matplotlib openpyxl pytest
 
       - name: Run tests
         run: pytest -q

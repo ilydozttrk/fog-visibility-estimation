@@ -81,3 +81,6 @@ results/fvei/finalists/grouped_cv/oof_predictions.csv
 results/fvei/finalists/grouped_cv/runs/**/predictions.csv
 results/cv/external/frida_mor/predictions.csv
 results/cv/external/cidet/predictions.csv
+results/cv/attention/per_image.csv
+results/cv/attention/dry_run/
+results/cv/attention/examples/

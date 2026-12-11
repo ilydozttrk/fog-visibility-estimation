@@ -1,0 +1,14 @@
+{
+  "runs_checked": 846,
+  "max_abs_diff_m": 0.0020751953125,
+  "worst_run": {
+    "candidate": "B-R50v1+SE@L",
+    "fold": 5,
+    "seed": 7,
+    "max_abs_diff_m": 0.0020751953125
+  },
+  "tolerance_m": 0.01,
+  "passed": true,
+  "seconds": 988.2647954000004,
+  "created": "2026-12-11"
+}

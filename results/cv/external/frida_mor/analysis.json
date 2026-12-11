@@ -1,0 +1,1818 @@
+{
+  "protocol": "Section 9.1 (Section 13 row 11.12.2026); descriptive, no decision",
+  "target_mor_m": 80.0,
+  "target_project_m": 104.4692288416578,
+  "mor_per_project": 0.7657757302033369,
+  "bootstrap": {
+    "unit": "CV group (group_id)",
+    "reps": 10000,
+    "seed": 42
+  },
+  "configurations": {
+    "B-VGG11": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 118.43281173706055,
+          "mae_to_target_m": 29.299185363065714,
+          "mae_ci95": [
+            22.74692653547117,
+            35.866001023036
+          ],
+          "median_signed_error_m": 13.963582895402752
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 170.52387746175128,
+          "mae_to_target_m": 80.46561766825839,
+          "mae_ci95": [
+            67.39809233774788,
+            95.7254608081063
+          ],
+          "median_signed_error_m": 66.0546486200935
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 138.9198176066081,
+          "mae_to_target_m": 44.529371685861605,
+          "mae_ci95": [
+            37.582777314947634,
+            52.2746282259119
+          ],
+          "median_signed_error_m": 34.45058876495028
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 196.2322285970052,
+          "mae_to_target_m": 96.73969155433039,
+          "mae_ci95": [
+            81.8807884957379,
+            114.4202345660837
+          ],
+          "median_signed_error_m": 91.76299975534741
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 58.41471479809473,
+          "median_m": 45.379737854003906,
+          "mean_ci95": [
+            46.27173509311389,
+            73.69505730059632
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 54.75426237923758,
+          "median_m": 39.576446533203104,
+          "mean_ci95": [
+            41.487847523869014,
+            71.36532331577916
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 22.076169574071493,
+          "median_m": 22.611338297526046,
+          "mean_ci95": [
+            19.300432362742704,
+            25.050604394994824
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 18.41571715521434,
+          "median_m": 17.23080825805662,
+          "mean_ci95": [
+            15.697428907288446,
+            21.53943921570681
+          ]
+        }
+      }
+    },
+    "B-VGG11+SE@L": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 118.0196812947591,
+          "mae_to_target_m": 29.134286190249593,
+          "mae_ci95": [
+            22.53412736917444,
+            35.59650947454124
+          ],
+          "median_signed_error_m": 13.5504524531013
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 168.82124074300128,
+          "mae_to_target_m": 79.71851419139804,
+          "mae_ci95": [
+            66.78478594712436,
+            94.68979678695935
+          ],
+          "median_signed_error_m": 64.3520119013435
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 140.51378377278644,
+          "mae_to_target_m": 44.114132730197355,
+          "mae_ci95": [
+            37.118845688160526,
+            51.717117300792566
+          ],
+          "median_signed_error_m": 36.04455493112866
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 195.95550537109375,
+          "mae_to_target_m": 95.92857871146782,
+          "mae_ci95": [
+            81.08469761318636,
+            113.38190729473776
+          ],
+          "median_signed_error_m": 91.48627652943595
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 57.37975049397303,
+          "median_m": 44.404982248942076,
+          "mean_ci95": [
+            45.33354204833705,
+            72.47938168962472
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 54.14161175016375,
+          "median_m": 41.408859888712556,
+          "mean_ci95": [
+            41.0831098804822,
+            70.6627414504687
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 21.79553763071696,
+          "median_m": 22.269391377766937,
+          "mean_ci95": [
+            19.098097605802526,
+            24.701343850821374
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 18.557398886907674,
+          "median_m": 16.795150756835945,
+          "mean_ci95": [
+            15.776555212039506,
+            21.806872638235618
+          ]
+        }
+      }
+    },
+    "B-VGG11+CBAM@L": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 117.81106440226239,
+          "mae_to_target_m": 29.334377052705413,
+          "mae_ci95": [
+            22.780739638888644,
+            35.873024459568164
+          ],
+          "median_signed_error_m": 13.341835560604586
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 169.0533167521159,
+          "mae_to_target_m": 80.36856597439967,
+          "mae_ci95": [
+            67.37090414374882,
+            95.33969147054435
+          ],
+          "median_signed_error_m": 64.5840879104581
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 140.8388646443685,
+          "mae_to_target_m": 44.375370465037385,
+          "mae_ci95": [
+            37.3838464607369,
+            52.10390786400707
+          ],
+          "median_signed_error_m": 36.369635802710704
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 195.16397603352863,
+          "mae_to_target_m": 96.54373474893468,
+          "mae_ci95": [
+            81.68943402592711,
+            113.95606388024534
+          ],
+          "median_signed_error_m": 90.69474719187085
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 57.75831717536563,
+          "median_m": 43.61546707153321,
+          "mean_ci95": [
+            45.71594688381686,
+            72.87453649180777
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 54.38842912704226,
+          "median_m": 38.08274586995443,
+          "mean_ci95": [
+            41.3961098221388,
+            70.8804002683599
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 21.653017755538702,
+          "median_m": 22.0789222717285,
+          "mean_ci95": [
+            18.91937792852836,
+            24.635299286980253
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 18.28312970721532,
+          "median_m": 16.890254974365256,
+          "mean_ci95": [
+            15.488677460600282,
+            21.565596674292355
+          ]
+        }
+      }
+    },
+    "B-VGG11+CA@L": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 116.83214950561523,
+          "mae_to_target_m": 29.21350826850651,
+          "mae_ci95": [
+            22.67926999065729,
+            35.723886502070044
+          ],
+          "median_signed_error_m": 12.36292066395744
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 168.98026529947916,
+          "mae_to_target_m": 80.77817664700224,
+          "mae_ci95": [
+            67.84180943429506,
+            95.71234795398003
+          ],
+          "median_signed_error_m": 64.51103645782136
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 140.56685384114581,
+          "mae_to_target_m": 44.47175194009242,
+          "mae_ci95": [
+            37.53795915047844,
+            52.03879017209961
+          ],
+          "median_signed_error_m": 36.09762499948803
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 196.60901387532553,
+          "mae_to_target_m": 96.96973985737145,
+          "mae_ci95": [
+            82.27304372675358,
+            114.2967321186883
+          ],
+          "median_signed_error_m": 92.13978503366774
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 58.554215128459624,
+          "median_m": 46.033089955647796,
+          "mean_ci95": [
+            46.501868361131685,
+            73.65185900468674
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 54.83033814505926,
+          "median_m": 37.58551534016927,
+          "mean_ci95": [
+            41.729174749257886,
+            71.28721429233845
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 22.190014006599547,
+          "median_m": 21.99500910441082,
+          "mean_ci95": [
+            19.44453821450615,
+            25.14742594146728
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 18.46613702319917,
+          "median_m": 17.027108510335275,
+          "mean_ci95": [
+            15.748333647426735,
+            21.625159655253096
+          ]
+        }
+      }
+    },
+    "B-VGG13": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 120.66347503662108,
+          "mae_to_target_m": 29.912010519165705,
+          "mae_ci95": [
+            24.156029041245546,
+            35.53569338515712
+          ],
+          "median_signed_error_m": 16.194246194963284
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 169.2884775797526,
+          "mae_to_target_m": 75.72768645394724,
+          "mae_ci95": [
+            62.50358900655082,
+            91.2445227813632
+          ],
+          "median_signed_error_m": 64.8192487380948
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 142.4381154378255,
+          "mae_to_target_m": 46.82576571737368,
+          "mae_ci95": [
+            39.83862285605784,
+            54.522759918162656
+          ],
+          "median_signed_error_m": 37.96888659616772
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 195.14374542236328,
+          "mae_to_target_m": 97.74043569634766,
+          "mae_ci95": [
+            81.83743434966395,
+            116.10843087194183
+          ],
+          "median_signed_error_m": 90.67451658070549
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 52.939518504672584,
+          "median_m": 38.39997100830077,
+          "mean_ci95": [
+            40.363188424723226,
+            67.86536741128926
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 51.687417832631915,
+          "median_m": 35.46697616577149,
+          "mean_ci95": [
+            37.51583191958785,
+            68.93718827201607
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 25.249656283666223,
+          "median_m": 27.013193766276046,
+          "mean_ci95": [
+            21.93779182267287,
+            28.68035040424111
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 23.99755561162555,
+          "median_m": 22.34981155395505,
+          "mean_ci95": [
+            20.31426937908092,
+            28.11819728130466
+          ]
+        }
+      }
+    },
+    "B-VGG16": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 123.26474380493164,
+          "mae_to_target_m": 28.215857816955264,
+          "mae_ci95": [
+            23.217856157318653,
+            33.26116524531076
+          ],
+          "median_signed_error_m": 18.795514963273845
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 148.48395284016925,
+          "mae_to_target_m": 72.51303100501008,
+          "mae_ci95": [
+            57.074132552661275,
+            92.28800707758492
+          ],
+          "median_signed_error_m": 44.01472399851147
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 143.68833414713544,
+          "mae_to_target_m": 42.24334228016432,
+          "mae_ci95": [
+            35.577036362690045,
+            49.770236042514405
+          ],
+          "median_signed_error_m": 39.219105305477626
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 166.46920267740887,
+          "mae_to_target_m": 87.81432363069092,
+          "mae_ci95": [
+            68.29184436209746,
+            112.06051928529736
+          ],
+          "median_signed_error_m": 61.999973835751064
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 44.833288419814345,
+          "median_m": 28.212403615315758,
+          "mean_ci95": [
+            29.26138096518933,
+            65.3298740389053
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 44.16214684077672,
+          "median_m": 23.28458150227864,
+          "mean_ci95": [
+            26.440977570705797,
+            67.55273437354676
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 21.20242839389377,
+          "median_m": 21.18100611368815,
+          "mean_ci95": [
+            17.84190246770717,
+            24.98727470171035
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 20.531286814856152,
+          "median_m": 17.29163869222006,
+          "mean_ci95": [
+            16.125208213571593,
+            25.539553007744903
+          ]
+        }
+      }
+    },
+    "B-VGG16G": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 110.75023142496745,
+          "mae_to_target_m": 26.57877917411385,
+          "mae_ci95": [
+            21.209842965134587,
+            32.74632464981217
+          ],
+          "median_signed_error_m": 6.281002583309657
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 119.71645228068033,
+          "mae_to_target_m": 63.87264917199199,
+          "mae_ci95": [
+            49.68405950414255,
+            81.94024689203204
+          ],
+          "median_signed_error_m": 15.247223439022534
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 128.9675203959147,
+          "mae_to_target_m": 36.26371838637937,
+          "mae_ci95": [
+            29.963874066869764,
+            43.73829387354154
+          ],
+          "median_signed_error_m": 24.498291554256916
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 141.56302134195965,
+          "mae_to_target_m": 69.32071763076654,
+          "mae_ci95": [
+            53.40408811231427,
+            89.47663084690245
+          ],
+          "median_signed_error_m": 37.093792500301845
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 26.030169789753263,
+          "median_m": 2.359058380126953,
+          "mean_ci95": [
+            10.034620451008076,
+            45.90291837785801
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 27.243243225037105,
+          "median_m": 7.994441986083984,
+          "mean_ci95": [
+            10.736114702469262,
+            48.256120464323565
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 14.531390659392825,
+          "median_m": 12.453353881835938,
+          "mean_ci95": [
+            11.063090992861015,
+            18.400737886506366
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 15.74446409467667,
+          "median_m": 18.012319564819332,
+          "mean_ci95": [
+            12.257065182689272,
+            19.530490683975966
+          ]
+        }
+      }
+    },
+    "B-VGG16G+SE@L": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 111.60360463460287,
+          "mae_to_target_m": 25.979358202773255,
+          "mae_ci95": [
+            20.847418591863015,
+            31.802125414476905
+          ],
+          "median_signed_error_m": 7.134375792945079
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 115.90973790486652,
+          "mae_to_target_m": 60.34289737773408,
+          "mae_ci95": [
+            46.71498018108048,
+            77.7378494725253
+          ],
+          "median_signed_error_m": 11.440509063208722
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 127.78614298502603,
+          "mae_to_target_m": 33.941491725787145,
+          "mae_ci95": [
+            28.10609240950128,
+            40.81188128460763
+          ],
+          "median_signed_error_m": 23.316914143368237
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 129.82947667439777,
+          "mae_to_target_m": 65.37687462641287,
+          "mae_ci95": [
+            50.37977116184376,
+            84.627654164569
+          ],
+          "median_signed_error_m": 25.360247832739987
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 21.411117254741605,
+          "median_m": 1.1748453776041572,
+          "mean_ci95": [
+            6.216120494382325,
+            40.446884702190964
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 23.245756399063836,
+          "median_m": 7.2443084716796875,
+          "mean_ci95": [
+            7.527017886647376,
+            43.42856707817045
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 12.446775829981242,
+          "median_m": 11.832564036051423,
+          "mean_ci95": [
+            9.162633095451419,
+            16.099956708247863
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 14.281414974303479,
+          "median_m": 15.275986989339195,
+          "mean_ci95": [
+            10.864596505681218,
+            17.910019063843617
+          ]
+        }
+      }
+    },
+    "B-VGG16G+CBAM@L": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 113.3882802327474,
+          "mae_to_target_m": 25.997999992527475,
+          "mae_ci95": [
+            20.830382911635695,
+            31.647827708790803
+          ],
+          "median_signed_error_m": 8.919051391089603
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 117.22625986735027,
+          "mae_to_target_m": 62.23076163937016,
+          "mae_ci95": [
+            47.68591658389782,
+            81.32054816675124
+          ],
+          "median_signed_error_m": 12.75703102569247
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 126.0212148030599,
+          "mae_to_target_m": 34.243127839477474,
+          "mae_ci95": [
+            28.612246451673826,
+            40.95809785196537
+          ],
+          "median_signed_error_m": 21.551985961402103
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 128.91069285074872,
+          "mae_to_target_m": 67.5143384041972,
+          "mae_ci95": [
+            51.8536801744921,
+            88.08200978474748
+          ],
+          "median_signed_error_m": 24.441464009090907
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 22.180245937986506,
+          "median_m": 1.6365534464518348,
+          "mean_ci95": [
+            6.213293597799638,
+            42.7876820848753
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 23.23166949786837,
+          "median_m": 5.145945231119789,
+          "mean_ci95": [
+            6.734128168034773,
+            44.883983924883594
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 12.560610120258637,
+          "median_m": 13.135807037353523,
+          "mean_ci95": [
+            9.159158916747232,
+            16.370470369560774
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 13.6120336801405,
+          "median_m": 15.332413991292313,
+          "mean_ci95": [
+            9.744569912462714,
+            17.571583843123708
+          ]
+        }
+      }
+    },
+    "B-VGG16G+CA@L": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 117.60708999633788,
+          "mae_to_target_m": 31.396623853858028,
+          "mae_ci95": [
+            25.062528717271178,
+            38.01382342298893
+          ],
+          "median_signed_error_m": 13.137861154680081
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 130.87098693847656,
+          "mae_to_target_m": 71.76509417069954,
+          "mae_ci95": [
+            56.299931097911845,
+            91.38722388127101
+          ],
+          "median_signed_error_m": 26.401758096818767
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 134.4631004333496,
+          "mae_to_target_m": 42.15627160882918,
+          "mae_ci95": [
+            34.40618663343014,
+            50.18493588043523
+          ],
+          "median_signed_error_m": 29.993871591691814
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 149.24030303955078,
+          "mae_to_target_m": 78.18730875717488,
+          "mae_ci95": [
+            60.817142557909506,
+            100.08706444555186
+          ],
+          "median_signed_error_m": 44.771074197892986
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 32.5027544044313,
+          "median_m": 9.956605275472008,
+          "mean_ci95": [
+            14.957444385307845,
+            54.663098748046345
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 31.705910463181752,
+          "median_m": 14.289815266927071,
+          "mean_ci95": [
+            13.276944649676555,
+            55.30142173417025
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 17.195947177826408,
+          "median_m": 16.78968175252278,
+          "mean_ci95": [
+            13.208880492980693,
+            21.657363933092455
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 16.399103236576867,
+          "median_m": 18.564959208170563,
+          "mean_ci95": [
+            11.910555727388616,
+            21.094328163090363
+          ]
+        }
+      }
+    },
+    "B-VGG19": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 124.2640266418457,
+          "mae_to_target_m": 32.15786415747871,
+          "mae_ci95": [
+            25.413177462966416,
+            41.09937696446205
+          ],
+          "median_signed_error_m": 19.794797800187915
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 149.49173990885416,
+          "mae_to_target_m": 74.70687781943477,
+          "mae_ci95": [
+            56.97287407874661,
+            96.32251681262287
+          ],
+          "median_signed_error_m": 45.02251106719636
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 140.49681599934897,
+          "mae_to_target_m": 46.153853756821036,
+          "mae_ci95": [
+            36.77128488761019,
+            59.20498723101677
+          ],
+          "median_signed_error_m": 36.02758715769117
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 165.13106536865234,
+          "mae_to_target_m": 92.61020067863839,
+          "mae_ci95": [
+            70.11812695111762,
+            119.99439506472196
+          ],
+          "median_signed_error_m": 60.66183652699455
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 48.74333852434916,
+          "median_m": 29.354026794433597,
+          "mean_ci95": [
+            31.01188946433993,
+            70.84032752662297
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 49.3236578078497,
+          "median_m": 21.156044006347656,
+          "mean_ci95": [
+            30.509284178243696,
+            72.63455126334165
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 20.372991032070587,
+          "median_m": 16.338462829589837,
+          "mean_ci95": [
+            15.609128741874502,
+            25.81369022262849
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 20.953310315571134,
+          "median_m": 14.252555847167969,
+          "mean_ci95": [
+            15.513397013961443,
+            27.73717226900105
+          ]
+        }
+      }
+    },
+    "B-R18": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 110.2769775390625,
+          "mae_to_target_m": 24.9847189354056,
+          "mae_ci95": [
+            19.42331275777829,
+            30.30126661897838
+          ],
+          "median_signed_error_m": 5.807748697404705
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 184.22300974527997,
+          "mae_to_target_m": 115.80488769989978,
+          "mae_ci95": [
+            94.33267610625295,
+            140.57388847705047
+          ],
+          "median_signed_error_m": 79.75378090362217
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 122.68369420369464,
+          "mae_to_target_m": 35.34966403991258,
+          "mae_ci95": [
+            27.775464353823303,
+            44.730528253201065
+          ],
+          "median_signed_error_m": 18.214465362036854
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 208.20334370930988,
+          "mae_to_target_m": 134.64063663329793,
+          "mae_ci95": [
+            109.36291869625673,
+            163.42151789499803
+          ],
+          "median_signed_error_m": 103.7341148676521
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 101.63796989501469,
+          "median_m": 78.97656313578287,
+          "mean_ci95": [
+            80.84772336971182,
+            125.59016059033624
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 101.53866888984803,
+          "median_m": 72.50670623779295,
+          "mean_ci95": [
+            78.8545573289695,
+            127.27532969413444
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 20.358201829213943,
+          "median_m": 17.55727640787761,
+          "mean_ci95": [
+            14.138283712481815,
+            27.904743143442555
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 20.25890082404727,
+          "median_m": 18.00320180257161,
+          "mean_ci95": [
+            10.84733579635875,
+            30.528274122262925
+          ]
+        }
+      }
+    },
+    "B-R34": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 108.28971989949544,
+          "mae_to_target_m": 29.619253956240545,
+          "mae_ci95": [
+            24.325111837973978,
+            35.46829504835897
+          ],
+          "median_signed_error_m": 3.8204910578376428
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 169.0233154296875,
+          "mae_to_target_m": 107.39068868003501,
+          "mae_ci95": [
+            87.85961196260008,
+            130.55691808029303
+          ],
+          "median_signed_error_m": 64.5540865880297
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 124.74019114176431,
+          "mae_to_target_m": 42.102276523479574,
+          "mae_ci95": [
+            32.33245285922124,
+            53.82032747870161
+          ],
+          "median_signed_error_m": 20.270962300106525
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 202.32841746012372,
+          "mae_to_target_m": 135.45088835850441,
+          "mae_ci95": [
+            109.90853050547639,
+            165.4215270342535
+          ],
+          "median_signed_error_m": 97.85918861846591
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 87.4301665472606,
+          "median_m": 65.3527145385742,
+          "mean_ci95": [
+            68.36283209175954,
+            109.62109954802582
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 96.0568980602991,
+          "median_m": 72.80768458048502,
+          "mean_ci95": [
+            74.03947096316585,
+            122.47333444572558
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 23.224623157864524,
+          "median_m": 15.96028963724773,
+          "mean_ci95": [
+            17.52743601788049,
+            29.94058076689673
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 31.851354670903042,
+          "median_m": 27.195309321085606,
+          "mean_ci95": [
+            20.385297830794347,
+            44.967086579611426
+          ]
+        }
+      }
+    },
+    "B-R50v1": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 109.59785588582355,
+          "mae_to_target_m": 20.768925981333265,
+          "mae_ci95": [
+            15.687629805315899,
+            25.714341819570603
+          ],
+          "median_signed_error_m": 5.128627044165761
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 143.15693155924478,
+          "mae_to_target_m": 74.91393874035654,
+          "mae_ci95": [
+            57.42141010618955,
+            91.808390011202
+          ],
+          "median_signed_error_m": 38.68770271758699
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 139.69439442952475,
+          "mae_to_target_m": 46.97956743735454,
+          "mae_ci95": [
+            36.78104375748286,
+            56.28558741073284
+          ],
+          "median_signed_error_m": 35.225165587866954
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 174.6756591796875,
+          "mae_to_target_m": 103.26949721857491,
+          "mae_ci95": [
+            82.45905319712719,
+            124.30212730905674
+          ],
+          "median_signed_error_m": 70.2064303380297
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 52.342694312807104,
+          "median_m": 28.436625162760414,
+          "mean_ci95": [
+            35.823489814002514,
+            71.61437280348235
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 55.14962856353275,
+          "median_m": 34.0498504638672,
+          "mean_ci95": [
+            36.59670968323859,
+            77.49129388185978
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 33.782669067382805,
+          "median_m": 30.380894978841134,
+          "mean_ci95": [
+            25.884656571780397,
+            41.058745233684526
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 36.58960331810846,
+          "median_m": 32.693720499674484,
+          "mean_ci95": [
+            30.00679955824875,
+            43.012230784242085
+          ]
+        }
+      }
+    },
+    "B-R50v1+SE@L": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 107.36736043294272,
+          "mae_to_target_m": 18.59772596493644,
+          "mae_ci95": [
+            14.44811806632322,
+            22.495375578717084
+          ],
+          "median_signed_error_m": 2.8981315912849226
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 132.6623306274414,
+          "mae_to_target_m": 68.47176755735491,
+          "mae_ci95": [
+            51.23888442324656,
+            84.90357943910547
+          ],
+          "median_signed_error_m": 28.19310178578361
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 139.5859832763672,
+          "mae_to_target_m": 42.71950536639279,
+          "mae_ci95": [
+            35.119160181654074,
+            49.87778331929697
+          ],
+          "median_signed_error_m": 35.11675443470939
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 168.81178283691406,
+          "mae_to_target_m": 96.81060490279233,
+          "mae_ci95": [
+            76.90757042058046,
+            116.22729042871156
+          ],
+          "median_signed_error_m": 64.34255399525627
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 45.87898696415008,
+          "median_m": 17.859058380126946,
+          "mean_ci95": [
+            30.12872720043115,
+            63.83308505275496
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 51.138222633846226,
+          "median_m": 20.79918162027996,
+          "mean_ci95": [
+            33.869468490385906,
+            71.16538471208679
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 31.512761706397647,
+          "median_m": 26.006010691324875,
+          "mean_ci95": [
+            25.808068869084487,
+            36.71906979170881
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 36.77199737609379,
+          "median_m": 30.08832931518555,
+          "mean_ci95": [
+            30.31158575808715,
+            43.027394201764025
+          ]
+        }
+      }
+    },
+    "B-R50v1+CA@L": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 109.83720779418945,
+          "mae_to_target_m": 25.115896979122194,
+          "mae_ci95": [
+            19.349002887105367,
+            30.50508921226272
+          ],
+          "median_signed_error_m": 5.367978952531665
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 153.16250101725262,
+          "mae_to_target_m": 82.89737894988073,
+          "mae_ci95": [
+            66.1416886082191,
+            100.56625960366952
+          ],
+          "median_signed_error_m": 48.693272175594814
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 151.08020782470703,
+          "mae_to_target_m": 54.9141241038587,
+          "mae_ci95": [
+            44.684606671346266,
+            64.0923930103459
+          ],
+          "median_signed_error_m": 46.610978983049236
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 189.08515675862628,
+          "mae_to_target_m": 115.48426329835902,
+          "mae_ci95": [
+            95.06693588077209,
+            138.40769741731708
+          ],
+          "median_signed_error_m": 84.6159279169685
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 62.933493258461134,
+          "median_m": 42.60675938924154,
+          "mean_ci95": [
+            45.41148499899253,
+            83.87178129172442
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 60.9753891475617,
+          "median_m": 50.98199462890624,
+          "mean_ci95": [
+            41.15842630495778,
+            84.84500597639824
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 38.898615784115265,
+          "median_m": 41.359565734863274,
+          "mean_ci95": [
+            30.68450893495749,
+            46.11014589041271
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 36.94051167321582,
+          "median_m": 31.967631022135407,
+          "mean_ci95": [
+            29.631559329562716,
+            45.4245753737357
+          ]
+        }
+      }
+    },
+    "B-R50v2": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 111.23545201619467,
+          "mae_to_target_m": 24.15671586128058,
+          "mae_ci95": [
+            17.575722373893047,
+            31.03186064268467
+          ],
+          "median_signed_error_m": 6.766223174536869
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 134.09405771891275,
+          "mae_to_target_m": 53.99094368477354,
+          "mae_ci95": [
+            43.339664888289484,
+            64.83081269032131
+          ],
+          "median_signed_error_m": 29.624828877254956
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 142.45150502522785,
+          "mae_to_target_m": 52.13640786203984,
+          "mae_ci95": [
+            43.94393199134189,
+            59.6794422427362
+          ],
+          "median_signed_error_m": 37.982276183570065
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 164.9269307454427,
+          "mae_to_target_m": 84.69907661109555,
+          "mae_ci95": [
+            68.46206249740851,
+            102.932395940139
+          ],
+          "median_signed_error_m": 60.45770190378491
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 30.344991782354935,
+          "median_m": 20.485889434814453,
+          "mean_ci95": [
+            16.325939482908982,
+            46.68982772116076
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 29.941191552177315,
+          "median_m": 11.224527994791671,
+          "mean_ci95": [
+            14.377680745811803,
+            48.53371163633861
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 38.93531205919054,
+          "median_m": 31.6381238301595,
+          "mean_ci95": [
+            30.387976390088124,
+            48.215569448471065
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 38.53151182901292,
+          "median_m": 26.442887624104806,
+          "mean_ci95": [
+            29.863636340021657,
+            48.8555402719866
+          ]
+        }
+      }
+    },
+    "B-R101": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 110.51874415079752,
+          "mae_to_target_m": 20.1825573063801,
+          "mae_ci95": [
+            16.17672852231276,
+            24.898166677312084
+          ],
+          "median_signed_error_m": 6.0495153091397285
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 143.34636942545575,
+          "mae_to_target_m": 68.8330169758369,
+          "mae_ci95": [
+            55.38118921845283,
+            83.25169060305802
+          ],
+          "median_signed_error_m": 38.87714058379794
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 137.18736012776694,
+          "mae_to_target_m": 46.16720331092499,
+          "mae_ci95": [
+            35.29311060298904,
+            56.807138573630695
+          ],
+          "median_signed_error_m": 32.71813128610914
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 173.9454142252604,
+          "mae_to_target_m": 94.95028639658057,
+          "mae_ci95": [
+            77.57286791487614,
+            111.4435933434121
+          ],
+          "median_signed_error_m": 69.47618538360261
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 52.697382805839425,
+          "median_m": 29.055371602376297,
+          "mean_ci95": [
+            39.90785885435527,
+            67.74551068462294
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 52.86677412002806,
+          "median_m": 34.157722473144545,
+          "mean_ci95": [
+            40.195581115099415,
+            67.14299815075695
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 33.83155126420278,
+          "median_m": 23.17356618245445,
+          "mean_ci95": [
+            24.64605129064594,
+            42.646211439304885
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 34.000942578391424,
+          "median_m": 28.425926208496108,
+          "mean_ci95": [
+            24.65690840812915,
+            42.91408542308531
+          ]
+        }
+      }
+    },
+    "B-R101+CA@L": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 112.68955612182616,
+          "mae_to_target_m": 21.116696306633614,
+          "mae_ci95": [
+            16.59791546726404,
+            26.62427621283606
+          ],
+          "median_signed_error_m": 8.220327280168362
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 174.6234385172526,
+          "mae_to_target_m": 91.23273271394504,
+          "mae_ci95": [
+            76.26638885872578,
+            108.57647694232085
+          ],
+          "median_signed_error_m": 70.1542096755948
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 151.90921274820963,
+          "mae_to_target_m": 57.509432789706,
+          "mae_ci95": [
+            45.45903006633357,
+            68.75639608967947
+          ],
+          "median_signed_error_m": 47.43998390655183
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 206.0189208984375,
+          "mae_to_target_m": 131.6646973682915,
+          "mae_ci95": [
+            114.40032707420814,
+            149.03133234500837
+          ],
+          "median_signed_error_m": 101.5496920567797
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 77.20188890184674,
+          "median_m": 56.01300303141275,
+          "mean_ci95": [
+            62.300897521172686,
+            95.03018688493304
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 76.59459619673473,
+          "median_m": 56.59257761637369,
+          "mean_ci95": [
+            62.23235519196468,
+            93.75667238314894
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 43.753199108063235,
+          "median_m": 36.26097997029624,
+          "mean_ci95": [
+            34.71606845049791,
+            52.230317792324804
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 43.14590640295119,
+          "median_m": 38.79908752441406,
+          "mean_ci95": [
+            32.760969768736096,
+            52.74594529974105
+          ]
+        }
+      }
+    },
+    "P5": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 107.39252090454102,
+          "mae_to_target_m": 20.1611746543274,
+          "mae_ci95": [
+            15.039193055926944,
+            25.043212194705575
+          ],
+          "median_signed_error_m": 2.9232920628832204
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 145.9992396036784,
+          "mae_to_target_m": 73.87384445557232,
+          "mae_ci95": [
+            55.53639712538965,
+            92.17561101877227
+          ],
+          "median_signed_error_m": 41.530010762020595
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 138.05298105875653,
+          "mae_to_target_m": 45.12141759789905,
+          "mae_ci95": [
+            35.942954284099535,
+            53.36760444889714
+          ],
+          "median_signed_error_m": 33.58375221709872
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 168.48877716064453,
+          "mae_to_target_m": 101.22389608063239,
+          "mae_ci95": [
+            80.60521351843218,
+            122.77978884315493
+          ],
+          "median_signed_error_m": 64.01954831898674
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 53.573595243787004,
+          "median_m": 30.693792978922538,
+          "mean_ci95": [
+            36.02331749747781,
+            74.66597295865672
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 55.43769962068588,
+          "median_m": 27.732933044433594,
+          "mean_ci95": [
+            36.669797121137556,
+            78.3476321083598
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 32.19635365501282,
+          "median_m": 30.610830942789704,
+          "mean_ci95": [
+            25.31285432793606,
+            38.18804451588013
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 34.0604580319117,
+          "median_m": 31.962649027506522,
+          "mean_ci95": [
+            28.16476422338044,
+            39.72585363238795
+          ]
+        }
+      }
+    },
+    "P6": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 110.29364395141602,
+          "mae_to_target_m": 19.251352291675722,
+          "mae_ci95": [
+            14.960617585463943,
+            23.31620550879936
+          ],
+          "median_signed_error_m": 5.824415109758213
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 143.60610707600912,
+          "mae_to_target_m": 71.58652794465407,
+          "mae_ci95": [
+            56.72404184777809,
+            87.60513236884526
+          ],
+          "median_signed_error_m": 39.13687823435133
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 145.44854227701825,
+          "mae_to_target_m": 46.665683992522666,
+          "mae_ci95": [
+            38.557447735223455,
+            54.62344364174138
+          ],
+          "median_signed_error_m": 40.97931343536044
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 184.3401107788086,
+          "mae_to_target_m": 103.00429494669842,
+          "mae_ci95": [
+            84.8101466227183,
+            123.61992505189495
+          ],
+          "median_signed_error_m": 79.87088193715081
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 51.460088427104644,
+          "median_m": 33.713072458902985,
+          "mean_ci95": [
+            36.02316786254932,
+            70.12173382325894
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 54.5919446188306,
+          "median_m": 28.579054514567062,
+          "mean_ci95": [
+            36.930550324456746,
+            75.93188511605547
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 35.65218229142446,
+          "median_m": 31.04178237915039,
+          "mean_ci95": [
+            29.626782824913356,
+            40.978860150019315
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 38.78403848315043,
+          "median_m": 35.38413747151693,
+          "mean_ci95": [
+            33.368248114535405,
+            44.664249498505306
+          ]
+        }
+      }
+    },
+    "P7": {
+      "fog_types": {
+        "U080": {
+          "name": "homogeneous",
+          "n": 84,
+          "median_prediction_m": 107.27330907185873,
+          "mae_to_target_m": 24.08753371217476,
+          "mae_ci95": [
+            18.83984050622279,
+            28.983826886966828
+          ],
+          "median_signed_error_m": 2.804080230200931
+        },
+        "K080": {
+          "name": "heterogeneous",
+          "n": 84,
+          "median_prediction_m": 145.173947652181,
+          "mae_to_target_m": 70.2323647014179,
+          "mae_ci95": [
+            55.852317374330504,
+            84.06563588712861
+          ],
+          "median_signed_error_m": 40.704718810523204
+        },
+        "L080": {
+          "name": "cloudy_homogeneous",
+          "n": 84,
+          "median_prediction_m": 155.9593276977539,
+          "mae_to_target_m": 65.63660721024735,
+          "mae_ci95": [
+            53.258006992186445,
+            76.87864331760113
+          ],
+          "median_signed_error_m": 51.49009885609611
+        },
+        "M080": {
+          "name": "cloudy_heterogeneous",
+          "n": 84,
+          "median_prediction_m": 199.27288818359375,
+          "mae_to_target_m": 118.05602845164428,
+          "mae_ci95": [
+            99.21323197366812,
+            136.76265630371313
+          ],
+          "median_signed_error_m": 94.80365934193597
+        }
+      },
+      "shifts": {
+        "heterogeneity_K_minus_U": {
+          "mean_m": 48.99262508513436,
+          "median_m": 35.86551030476888,
+          "mean_ci95": [
+            35.24962143384247,
+            64.84005516472999
+          ]
+        },
+        "heterogeneity_M_minus_L": {
+          "mean_m": 52.02499092949762,
+          "median_m": 47.31040191650391,
+          "mean_ci95": [
+            37.106835392826476,
+            69.42738161433307
+          ]
+        },
+        "cloud_L_minus_U": {
+          "mean_m": 55.43174465118893,
+          "median_m": 47.274381001790374,
+          "mean_ci95": [
+            45.911425265027326,
+            63.68961698048517
+          ]
+        },
+        "cloud_M_minus_K": {
+          "mean_m": 58.46411049555218,
+          "median_m": 53.07552464803061,
+          "mean_ci95": [
+            50.010680935236685,
+            66.235143987192
+          ]
+        }
+      }
+    }
+  },
+  "created": "2026-12-11"
+}

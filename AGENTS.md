@@ -32,13 +32,13 @@ TÜBİTAK 2209-A projesi: VGG16 / ResNet50 transfer öğrenme ile sisli görünt
 - LOEO (Bölüm 3.4) ve checkpoint'li birincil CV tekrarı (60c1050, 818e7db, d20a814): LOEO seçim hatası 75.87 m; tekrar 846/846 koşuda bire bir aynı. Raporlar: `docs/reports/cv_loeo.md`, `docs/reports/cv_reproducibility.md`.
 - Kilitli test raporuna aynı mimaride başlangıç noktası notu eklendi (8f9924b; betimleyici, yeni değerlendirme yok).
 - Bölüm 8.5 adım 1 (OCR, `src/evaluation/fvei_timestamp_ocr.py`; kural bd65023 ile kontrolden önce sabitlendi): 4 500 karenin damgası şablon eşleştirmesiyle okundu; kör elle kontrol 100/100 doğru (Wilson %95 GA [0.963, 1.0]), eşik ≥ 0.95 geçildi. `accuracy.json` yeniden puanlanmaz. Görüntü bazlı okumalar commit edilmez.
+- Bölüm 8.5 adım 2–4 (§13 08.12.2026, a17a75d; kod 345ab1f): tek sahne (veri sahibi) → gün grupları, kamera-dışarıda-bırakma yapılamadı. Kilitli testin %98'i eğitimle aynı günü paylaşıyor (medyan en yakın kare 6 dk). Gruplu − grupsuz 5 katlı CV MAE: P7 +0.57 m [0.08, 1.07], B-VGG16 +0.49 m [0.01, 0.98] (~%2). Damga maskeleme MAE etkisi ≤ 0.6 m. Rapor: `docs/reports/fvei_grouped_cv.md`. Karar üretmez.
 
 ## Bekleyen işler (sırayla)
 
-1. Bölüm 8.5 adım 3–4: §13 satırı 08.12.2026 (commit edilmeden koşu başlatılmaz). Tek sahne → tek kamera, gruplar yalnızca gün; kamera-dışarıda-bırakma yapılmaz. Sızıntı ölçümü; P7 ve B-VGG16 için gruplu ve grupsuz 5 katlı CV (60 koşu) + damga maskeleme. Çıktı `results/fvei/finalists/grouped_cv/`.
-2. Bölüm 9.1 (FRIDA sabit-MOR), 9.2 (CIDET Spearman ve FROSI dış testi; Gruyer'in yanıtı beklenmektedir), 9.3 (attention ve Grad-CAM), 9.4 (karmaşıklık). Checkpoint'ler `results/cv/primary_checkpoints/` altında hazır. Koşular en geç 22.12.2026.
-3. README'de ayrı "genişletilmiş çalışma" bölümü; makale (gönderim 31.12.2026).
-4. Her commit öncesi `python scripts/sanitize_result_paths.py`. Commit ve push'u kullanıcı kendisi yapar; komutları ver.
+1. Bölüm 9.1 (FRIDA sabit-MOR), 9.2 (CIDET Spearman ve FROSI dış testi; Gruyer'in yanıtı beklenmektedir), 9.3 (attention ve Grad-CAM), 9.4 (karmaşıklık). Checkpoint'ler `results/cv/primary_checkpoints/` altında hazır. Koşular en geç 22.12.2026.
+2. README'de ayrı "genişletilmiş çalışma" bölümü; makale (gönderim 31.12.2026).
+3. Her commit öncesi `python scripts/sanitize_result_paths.py`. Commit ve push'u kullanıcı kendisi yapar; komutları ver.
 
 ## Bekleyen e-posta yanıtları (hatırlatmalar 02.12.2026'da gönderildi)
 

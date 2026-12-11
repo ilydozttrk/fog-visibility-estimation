@@ -79,3 +79,5 @@ results/**/*.jpeg
 results/fvei/finalists/grouped_cv/folds.csv
 results/fvei/finalists/grouped_cv/oof_predictions.csv
 results/fvei/finalists/grouped_cv/runs/**/predictions.csv
+results/cv/external/frida_mor/predictions.csv
+results/cv/external/cidet/predictions.csv

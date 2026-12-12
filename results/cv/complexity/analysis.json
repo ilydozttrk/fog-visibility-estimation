@@ -1,0 +1,56 @@
+{
+  "protocol": "Section 9.4 (Section 13 row 11.12.2026); descriptive",
+  "n_candidates": 47,
+  "parameter_check": {
+    "mismatches": [],
+    "passed": true
+  },
+  "round_difference_pct": {
+    "median_abs": 5.031290205233065,
+    "max_abs": 58.645520190998084
+  },
+  "pareto_parameters": [
+    "P5",
+    "P7",
+    "B-R50v1",
+    "B-VGG11",
+    "B-VGG16G+SE@L",
+    "B-VGG16G",
+    "B-VGG16G+CA@L",
+    "B-R18"
+  ],
+  "pareto_time": [
+    "P5",
+    "P7",
+    "B-R50v1+CA@L",
+    "B-R50v1",
+    "B-VGG11",
+    "B-VGG11+CA@L",
+    "B-R18"
+  ],
+  "winner": "P5",
+  "paper_model": "P7",
+  "recommendation": {
+    "candidate": "B-VGG11",
+    "fastest_in_best_set_ms": 7.127182499789342,
+    "within_5_percent": [
+      "B-VGG11",
+      "B-VGG11+CA@L",
+      "B-VGG11+CBAM@L",
+      "B-VGG11+SE@L"
+    ],
+    "rule": "Section 13 row 11.12.2026, item 5"
+  },
+  "created": "2026-12-12",
+  "timing": {
+    "gpu": "NVIDIA GeForce GTX 1650",
+    "torch": "2.13.0+cu126",
+    "cudnn_benchmark": false,
+    "batch": 1,
+    "warmup": 20,
+    "timed": 200,
+    "rounds": 2,
+    "seconds": 539.056769200004,
+    "created": "2026-12-12"
+  }
+}

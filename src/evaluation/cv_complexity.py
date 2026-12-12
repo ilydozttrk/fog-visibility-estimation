@@ -251,11 +251,19 @@ def plot(table: pd.DataFrame, result: dict, path: Path = FIGURE_PATH) -> None:
                 near[0]["names"].append(row["candidate"])
                 continue
             placed.append({"xy": xy, "names": [row["candidate"]]})
+        span = np.ptp(np.log(table[col] * scale)) if col == "total_parameters" else np.ptp(table[col] * scale)
+        position = (lambda v: np.log(v)) if col == "total_parameters" else (lambda v: v)
+        drawn = []
         for item in placed:
             names = item["names"]
             text = names[0] if len(names) == 1 else f"{min(names, key=len)} (+{len(names) - 1})"
-            ax.annotate(text, item["xy"], fontsize=7.5, xytext=(7, -2), textcoords="offset points",
-                        color="#222222", va="top")
+            # a label whose neighbour sits close below it goes above the point instead
+            clash = any(abs(position(d[0]) - position(item["xy"][0])) < 0.15 * span
+                        and abs(d[1] - item["xy"][1]) < 1.5 and not up for d, up in drawn)
+            offset, va = ((7, 6), "bottom") if clash else ((7, -2), "top")
+            ax.annotate(text, item["xy"], fontsize=7.5, xytext=offset, textcoords="offset points",
+                        color="#222222", va=va)
+            drawn.append((item["xy"], clash))
         if col == "total_parameters":
             ax.set_xscale("log")
             ax.set_xticks([10, 15, 20, 30, 40])

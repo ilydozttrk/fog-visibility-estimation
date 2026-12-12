@@ -1,0 +1,11 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "torch": "2.13.0+cu126",
+  "cudnn_benchmark": false,
+  "batch": 1,
+  "warmup": 20,
+  "timed": 200,
+  "rounds": 2,
+  "seconds": 539.056769200004,
+  "created": "2026-12-12"
+}

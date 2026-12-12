@@ -48,7 +48,7 @@ TÜBİTAK 2209-A projesi: VGG16 / ResNet50 transfer öğrenme ile sisli görünt
 Veri seti yazışmaları kullanıcının Gmail hesabındadır; yanıt kontrolü oradan yapılır. Adresleri bu dosyaya yazma.
 
 **Çalışmayı etkileyenler (veri alındı):**
-- **FROSI — D. Gruyer (CC: J.-P. Tarel):** sis seviyeleri %5 kontrast eşiğine (V = 3/k) mı dayanıyor; `Mask/*.txt` sütunları (x, y, w, h, mesafe?); FRIDA/FRIDA2 ile sahne örtüşmesi, atıf ve kullanım koşulları. İlk soru 07.11.2026. Yanıt Bölüm 9.2 FROSI dış testini etkiler.
+- **FROSI — D. Gruyer (CC: J.-P. Tarel):** sis seviyeleri %5 kontrast eşiğine (V = 3/k) mı dayanıyor; `Mask/*.txt` sütunları (x, y, w, h, mesafe?); FRIDA/FRIDA2 ile sahne örtüşmesi, atıf ve kullanım koşulları. İlk soru 07.11.2026; hatırlatmalar 02.12 ve 12.12.2026 (sonuncusu yalnızca %5/%2 sorusuna odaklı, 18.12'ye kadar yanıt yoksa iki ölçek raporlanacağı bildirildi). Yanıt Bölüm 9.2 FROSI dış testini etkiler.
 - **FVEI — Zhao Youting: YANITLADI (07.12.2026).** (a) 500 m etiketi "500 m veya üstü"; kesin değer metriklerinin dışında tutulur (kodumuz zaten böyle). (b) Tüm görüntüler aynı sahneden; kamera indeksi yok, görülmemiş kamera testi yapılamaz → §13 08.12.2026. (c) Metadata (dosya adları, etiketler, split atamaları, görüntü bazlı tahminler) yayınlanmayacak, gizli kalacak → kural 5 kalıcı. Makaleye ve raporlara atıf istendi. İki dosya adı (12.12.2026, kullanıcı kararı) README, `fvei_real_world_evaluation.md` ve araştırma günlüğünden kaldırıldı; `split_fvei.py` artık yol adlarının SHA-256 özetini kullanıyor (çıktı eski kodla bayt bayt aynı). Adlar eski commit'lerde (ce8e361, 446d793) duruyor; geçmiş yeniden yazılmadı.
 
 **Yalnızca ileriki çalışma için (22.11.2026 sınırı geçtiği için §9.2'de kullanılamaz):**

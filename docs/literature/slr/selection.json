@@ -1,0 +1,593 @@
+{
+ "included_db": [
+  {
+   "rid": "R0002",
+   "key": "airview2025"
+  },
+  {
+   "rid": "R0011",
+   "key": "dmrvisnet"
+  },
+  {
+   "rid": "R0047",
+   "key": "giyenko2018"
+  },
+  {
+   "rid": "R0051",
+   "key": "deepquant"
+  },
+  {
+   "rid": "R0052",
+   "key": "pointcloud2025"
+  },
+  {
+   "rid": "R0054",
+   "key": "palvanov2019"
+  },
+  {
+   "rid": "R0058",
+   "key": "rev_crc2025"
+  },
+  {
+   "rid": "R0060",
+   "key": "rev_atm2024"
+  },
+  {
+   "rid": "R0062",
+   "key": "zhang2022feat"
+  },
+  {
+   "rid": "R0063",
+   "key": "rev_mtap2023"
+  },
+  {
+   "rid": "R0070",
+   "key": "liu2021ldl"
+  },
+  {
+   "rid": "R0074",
+   "key": "mstf2025"
+  },
+  {
+   "rid": "R0079",
+   "key": "li2019jaot"
+  },
+  {
+   "rid": "R0081",
+   "key": "li2017webcam"
+  },
+  {
+   "rid": "R0087",
+   "key": "xun2022visor"
+  },
+  {
+   "rid": "R0088",
+   "key": "yang2023fvei"
+  },
+  {
+   "rid": "R0090",
+   "key": "stcn2022"
+  },
+  {
+   "rid": "R0092",
+   "key": "lo2020svr"
+  },
+  {
+   "rid": "R0095",
+   "key": "ratattn2026"
+  },
+  {
+   "rid": "R0096",
+   "key": "panopticvis2023"
+  },
+  {
+   "rid": "R0097",
+   "key": "hammn2026"
+  },
+  {
+   "rid": "R0100",
+   "key": "lo2021app"
+  },
+  {
+   "rid": "R0102",
+   "key": "rev_prml2023"
+  },
+  {
+   "rid": "R0103",
+   "key": "lo2021pso"
+  },
+  {
+   "rid": "R0104",
+   "key": "ordprompt2026"
+  },
+  {
+   "rid": "R0107",
+   "key": "msf2023"
+  },
+  {
+   "rid": "R0109",
+   "key": "yan2023wsl"
+  },
+  {
+   "rid": "R0111",
+   "key": "lowlight2024"
+  },
+  {
+   "rid": "R0119",
+   "key": "wang2025iovt"
+  },
+  {
+   "rid": "R0128",
+   "key": "kopecka2025"
+  },
+  {
+   "rid": "R0138",
+   "key": "qin2021tvr"
+  },
+  {
+   "rid": "R0155",
+   "key": "dualbranch2024"
+  },
+  {
+   "rid": "R0156",
+   "key": "synthaiaa2025"
+  },
+  {
+   "rid": "R0193",
+   "key": "zhang2021sim"
+  },
+  {
+   "rid": "R0219",
+   "key": "chaabani2017"
+  },
+  {
+   "rid": "R0228",
+   "key": "negru2013"
+  },
+  {
+   "rid": "R0238",
+   "key": "mor2026"
+  },
+  {
+   "rid": "R0759",
+   "key": "hfgr2025"
+  },
+  {
+   "rid": "R0779",
+   "key": "pixelwise2025"
+  },
+  {
+   "rid": "R0783",
+   "key": "r18gated2026"
+  },
+  {
+   "rid": "R0099",
+   "key": "lo2025lmo"
+  },
+  {
+   "rid": "R0114",
+   "key": "ordinal2026"
+  },
+  {
+   "rid": "R0083",
+   "key": "seafog2026"
+  },
+  {
+   "rid": "R0157",
+   "key": "swa2021"
+  },
+  {
+   "rid": "R0143",
+   "key": "entropy2020"
+  }
+ ],
+ "excluded": {
+  "EC1 Derin öğrenme/öğrenme içermeyen klasik yöntem": [
+   {
+    "rid": "R0001",
+    "year": 2018,
+    "title": "Expressway visibility estimation based on image entropy and piecewise stationary time series analysis"
+   },
+   {
+    "rid": "R0013",
+    "year": 2015,
+    "title": "Measuring Visibility using Atmospheric Transmission and Digital Surface Model"
+   },
+   {
+    "rid": "R0108",
+    "year": 2021,
+    "title": "Visibility detection and prediction of foggy highway based on lane line detection and Winters additive model"
+   },
+   {
+    "rid": "R0113",
+    "year": 2025,
+    "title": "Research on visibility detection method based on pitch Angle compensation"
+   },
+   {
+    "rid": "R0123",
+    "year": 2021,
+    "title": "Automatic estimation of road visibility in foggy weather based on image feature statistics"
+   },
+   {
+    "rid": "R0126",
+    "year": 2022,
+    "title": "Dark Channel Based Visibility Measuring from Daytime Scene Videos"
+   },
+   {
+    "rid": "R0182",
+    "year": 2018,
+    "title": "Automatic Sea Fog Detection and Estimation of Visibility Distance on CCTV"
+   },
+   {
+    "rid": "R0202",
+    "year": 2010,
+    "title": "Visibility detection based on traffic camera imagery"
+   },
+   {
+    "rid": "R0203",
+    "year": 2018,
+    "title": "A Total Bounded Variation Approach to Low Visibility Estimation on Expressways"
+   },
+   {
+    "rid": "R0209",
+    "year": 2023,
+    "title": "Fog detection and visibility measurement using SVM"
+   },
+   {
+    "rid": "R0215",
+    "year": 2015,
+    "title": "Real-time visibility distance evaluation based on monocular and dark channel prior"
+   },
+   {
+    "rid": "R0217",
+    "year": 2016,
+    "title": "Model-Based Estimation of Meteorological Visibility in the Context of Automotive Camera Systems"
+   },
+   {
+    "rid": "R0220",
+    "year": 2010,
+    "title": "Visibility distance estimation based on structure from motion"
+   },
+   {
+    "rid": "R0223",
+    "year": 2019,
+    "title": "Coastal Visibility Distance Estimation Using Dark Channel Prior and Distance Map Under Sea-Fog: Korean Peninsula Case"
+   },
+   {
+    "rid": "R0225",
+    "year": 2013,
+    "title": "Traffic meteorological visibility estimation based on homogenous area extraction"
+   },
+   {
+    "rid": "R0227",
+    "year": 2010,
+    "title": "Static Estimation of the Meteorological Visibility Distance in Night Fog with Imagery"
+   },
+   {
+    "rid": "R0231",
+    "year": 2016,
+    "title": "Visibility detection approach to road scene foggy images"
+   },
+   {
+    "rid": "R0236",
+    "year": 2015,
+    "title": "Comparison between optical and computer vision estimates of visibility in daytime fog"
+   },
+   {
+    "rid": "R0293",
+    "year": 2021,
+    "title": "Vision-based Visibility Estimation: From Fog Detection to Complete Visual Range"
+   },
+   {
+    "rid": "R0338",
+    "year": 2018,
+    "title": "Visibility distance estimation in foggy situations and single image dehazing based on transmission computation model"
+   },
+   {
+    "rid": "R0339",
+    "year": 2016,
+    "title": "Atmospheric visibility estimation and image contrast calibration"
+   },
+   {
+    "rid": "R0340",
+    "year": 2016,
+    "title": "Two-dimensional anisotropic Gaussian-Laplace filter design for visibility distance estimation under foggy weather"
+   },
+   {
+    "rid": "R0342",
+    "year": 2013,
+    "title": "Measurements and Observations of Meteorological Visibility at ITS Stations"
+   },
+   {
+    "rid": "R0343",
+    "year": 2016,
+    "title": "Atmospheric Visibility Measurement Based on Dark Channel Prior"
+   },
+   {
+    "rid": "R0354",
+    "year": 2019,
+    "title": "Self-adaptive Defogging Algorithm for Vehicle Video with Automatic Estimation of Visibility"
+   },
+   {
+    "rid": "R0363",
+    "year": 2022,
+    "title": "A New Cellular Vehicle-to-Everything Application: Daytime Visibility Detection and Prewarning on Expressways"
+   },
+   {
+    "rid": "R0698",
+    "year": 2014,
+    "title": "No-Reference Visibility Prediction Model of Foggy Images Using Perceptual Fog-Aware Statistical Features"
+   },
+   {
+    "rid": "R0750",
+    "year": 2015,
+    "title": "An algorithm of imaging simulation of fog with different visibility"
+   },
+   {
+    "rid": "R0768",
+    "year": 2010,
+    "title": "Visibility estimated in foggy road traffic based on atmospheric scattering model"
+   },
+   {
+    "rid": "R0769",
+    "year": 2015,
+    "title": "Research of Fog Driving Scenarios and Visibility Recognition Algorithm Based on Video"
+   },
+   {
+    "rid": "R0978",
+    "year": 2010,
+    "title": "Using Sharpness Image with Haar Function for Urban Atmospheric Visibility Measurement"
+   }
+  ],
+  "EC2 Görüntü dışı veri (meteorolojik zaman serisi, sensör, uydu) ya da ileriye dönük tahmin": [
+   {
+    "rid": "R0077",
+    "year": 2021,
+    "title": "Estimation and prediction of fog day-based visibility based on convolutional neural network"
+   },
+   {
+    "rid": "R0078",
+    "year": 2024,
+    "title": "Video visibility prediction method for foggy weather based on spatio-temporal variation features"
+   },
+   {
+    "rid": "R0080",
+    "year": 2021,
+    "title": "Research of Deep Learning-Based Visibility Prediction Model for Foggy Days in Airport"
+   },
+   {
+    "rid": "R0098",
+    "year": 2022,
+    "title": "Estimating the visibility in foggy weather based on meteorological and video data: A Recurrent Neural Network approach"
+   },
+   {
+    "rid": "R0116",
+    "year": 2014,
+    "title": "Fog Visibility Based on Neural Network Algorithm Research"
+   },
+   {
+    "rid": "R0149",
+    "year": 2024,
+    "title": "A Visibility Level Evaluation and Prediction Algorithm for Airports Based on Multimodal Information"
+   },
+   {
+    "rid": "R0158",
+    "year": 2026,
+    "title": "Predicting Visibility Conditions at the CCTV installation site using Long Short-Term Memory"
+   },
+   {
+    "rid": "R1036",
+    "year": 2019,
+    "title": "Yapay Sinir Ağları ile Esenboğa Havaalanı için Sis Görüş Mesafesinin Tahmin Edilebilirliği"
+   },
+   {
+    "rid": "R0469",
+    "year": 2024,
+    "title": "ATCNet: A Novel Approach for Predicting Highway Visibility Using Attention-Enhanced Transformer–Capsule Networks"
+   },
+   {
+    "rid": "R0472",
+    "year": 2025,
+    "title": "A Deep Learning Framework for Fine-Grained Sea Fog Visibility Classification Using Forward-Scattering Sensor Data"
+   },
+   {
+    "rid": "R0771",
+    "year": 2026,
+    "title": "Classification and Attribution of Low-Visibility Events Using Deep Learning"
+   }
+  ],
+  "EC3 Özet yok / yöntem bilgisi yetersiz": [
+   {
+    "rid": "R0049",
+    "year": 2019,
+    "title": "Fog Image Classification and Visibility Detection Using CNN"
+   },
+   {
+    "rid": "R0059",
+    "year": 2026,
+    "title": "VisHKO: A new weather image dataset for deep learning-based atmospheric visibility estimation"
+   },
+   {
+    "rid": "R0065",
+    "year": 2021,
+    "title": "Residual Neural Network Based on Attention Mechanism for Visibility Estimation of Fog Figure"
+   },
+   {
+    "rid": "R0072",
+    "year": 2022,
+    "title": "Visibility Prediction Method in Foggy Weather Based on Spatio-temporal Variation Characteristics of Video using Wavelet Neural Network"
+   },
+   {
+    "rid": "R0082",
+    "year": 2026,
+    "title": "Physics-informed video-based measurement for multi-horizon highway visibility estimation in fog conditions"
+   },
+   {
+    "rid": "R0446",
+    "year": 2022,
+    "title": "Multi-scale Feature Based Densely Channel Attention Network for Vision-Based Haze Visibility Detection"
+   },
+   {
+    "rid": "R0791",
+    "year": 2026,
+    "title": "IsoWeatherBench: An Iso-Severity Benchmark for Adverse-Weather Video Generators with a Physically-Calibrated Visibility Axis (Better, or Just Milder?)"
+   }
+  ],
+  "EC4 Farklı görev ya da alan": [
+   {
+    "rid": "R0015",
+    "year": 2026,
+    "title": "Bridging the Gap Between Image Restoration and Navigational Safety in Hazy Conditions: A New Visibility Estimation Metric for Maritime Surveillance"
+   },
+   {
+    "rid": "R0057",
+    "year": 2023,
+    "title": "DeepViss: For Camera Image-Based Visibility Estimation Using Atmospheric Chemical Sensor"
+   },
+   {
+    "rid": "R0069",
+    "year": 2023,
+    "title": "DeepScene, DeepVis, DeepDist, And DeepReject: Image-Based Visibility Estimation System For UAV"
+   },
+   {
+    "rid": "R0127",
+    "year": 2026,
+    "title": "Edge-Deployable CNN for UAV Visibility Proxy Classification with Reliability Evaluation"
+   },
+   {
+    "rid": "R0166",
+    "year": 2025,
+    "title": "Identification of Visibility Level for Enhanced Road Safety under Different Visibility Conditions: A Hierarchical Clustering-Based Learning Model"
+   },
+   {
+    "rid": "R0557",
+    "year": 2026,
+    "title": "Performance Evaluation and Applicability Analysis of Deep Learning-Based Visibility-Reducing Weather Classification Models using CCTV Images for Helicopter Operational Decision Support"
+   },
+   {
+    "rid": "R0764",
+    "year": 2015,
+    "title": "Visibility And Confidence Estimation Of An Onboard-Camera Image For An Intelligent Vehicle"
+   },
+   {
+    "rid": "R0788",
+    "year": 2026,
+    "title": "Dynamic Visibility Recognition and Driving Risk Assessment Under Rain–Fog Conditions Using Monocular Surveillance Imagery"
+   },
+   {
+    "rid": "R0789",
+    "year": 2026,
+    "title": "How Murky Before a VLM Knows It Cannot See? Accuracy, Confidence and Abstention on a Physical Visibility Axis"
+   }
+  ],
+  "EC5 Tam metin İngilizce/Türkçe değil": [
+   {
+    "rid": "R0067",
+    "year": 2020,
+    "title": "Ordinal Relation and Relative Learning for Foggy Image Visibility Detection"
+   },
+   {
+    "rid": "R0091",
+    "year": 2019,
+    "title": "A Visibility Detection Method Based on Transfer Learning"
+   }
+  ],
+  "EC6 Düşük kanıt düzeyi (yöntem/veri/değerlendirme ayrıntısı yetersiz konferans bildirisi ya da hakemsiz ön baskı)": [
+   {
+    "rid": "R0048",
+    "year": 2019,
+    "title": "The Visibility Measurement Based on Convolutional Neural Network"
+   },
+   {
+    "rid": "R0050",
+    "year": 2022,
+    "title": "Visibility detection of single image in foggy days based on Fourier transform and convolutional neural network"
+   },
+   {
+    "rid": "R0053",
+    "year": 2022,
+    "title": "Air Visibility Detection Based on Convolutional Neural Networks"
+   },
+   {
+    "rid": "R0055",
+    "year": 2021,
+    "title": "Research on Deep Learning Model of Fog Visibility Estimation Based on CNN"
+   },
+   {
+    "rid": "R0064",
+    "year": 2021,
+    "title": "Visibility estimation of foggy weather based on continuous video information"
+   },
+   {
+    "rid": "R0068",
+    "year": 2022,
+    "title": "Efficient Deep Learning Methods for Automated Visibility Estimation at Airports"
+   },
+   {
+    "rid": "R0075",
+    "year": 2025,
+    "title": "Meteorological Visibility Estimation Through Multi-Modal Feature Fusion with Convolutional and Frequency Domain Representations"
+   },
+   {
+    "rid": "R0076",
+    "year": 2018,
+    "title": "DHCNN for Visibility Estimation in Foggy Weather Conditions"
+   },
+   {
+    "rid": "R0085",
+    "year": 2023,
+    "title": "Research on Visibility Estimation Model Based on DenseNet"
+   },
+   {
+    "rid": "R0093",
+    "year": 2020,
+    "title": "Visibility Prediction Based on Landmark Detection in Foggy Weather"
+   },
+   {
+    "rid": "R0105",
+    "year": 2022,
+    "title": "Atmospheric Visibility Image-Based System for Instrument Meteorological Conditions Estimation: A Deep Learning Approach"
+   },
+   {
+    "rid": "R0146",
+    "year": 2021,
+    "title": "Efficient Resnet Model for Atmospheric Visibility Classification"
+   },
+   {
+    "rid": "R0175",
+    "year": 2024,
+    "title": "Visibility Detection Method Based on Automatic Image Recognition"
+   },
+   {
+    "rid": "R0251",
+    "year": 2022,
+    "title": "Visibility Analysis in Fog Weather Based on Convolution Neural Network and Transfer Learning"
+   },
+   {
+    "rid": "R0374",
+    "year": 2026,
+    "title": "Improving Multimodal Atmospheric Visibility Estimation Using Modern Image Feature Extractors and Attention-Based Fusion"
+   },
+   {
+    "rid": "R0464",
+    "year": 2023,
+    "title": "FGS-Net: A Visibility Estimation Method Based on Statistical Feature Stream in Fog Area"
+   },
+   {
+    "rid": "R0535",
+    "year": 2026,
+    "title": "A Deep Hybrid CNN–ViT Architecture Incorporating Advanced 3D Features for the Estimation of Visibility and Runway Visual Range"
+   },
+   {
+    "rid": "R0536",
+    "year": 2024,
+    "title": "Enhancing Road Safety: Real-Time Classification of Low Visibility Foggy Weather Using ABNet Deep-Learning Model"
+   },
+   {
+    "rid": "R0761",
+    "year": 2022,
+    "title": "Where can distinguishing features be extracted in an image for visibility estimate?"
+   }
+  ]
+ }
+}

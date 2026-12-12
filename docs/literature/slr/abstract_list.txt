@@ -1,0 +1,496 @@
+## 0001 | 2018 | arXiv | preprint | cites None
+Expressway visibility estimation based on image entropy and piecewise stationary time series analysis
+Vision-based methods for visibility estimation can play a critical role in reducing traffic accidents caused by fog and haze. To overcome the disadvantages of current visibility estimation methods, we present a novel data-driven approach based on Gaussian image entropy and piecewise stationary time series analysis (SPEV). This is the first time that Gaussian image entropy is used for estimating atmospheric visibility
+
+## 0002 | 2025 | arXiv | preprint | cites None
+AIR-VIEW: The Aviation Image Repository for Visibility Estimation of Weather, A Dataset and Benchmark
+Machine Learning for aviation weather is a growing area of research for providing low-cost alternatives for traditional, expensive weather sensors; however, in the area of atmospheric visibility estimation, publicly available datasets, tagged with visibility estimates, of distances relevant for aviation, of diverse locations, of sufficient size for use in supervised learning, are absent. This paper introduces a new d
+
+## 0011 | 2021 | arXiv | preprint | cites None
+DMRVisNet: Deep Multi-head Regression Network for Pixel-wise Visibility Estimation Under Foggy Weather
+Scene perception is essential for driving decision-making and traffic safety. However, fog, as a kind of common weather, frequently appears in the real world, especially in the mountain areas, making it difficult to accurately observe the surrounding environments. Therefore, precisely estimating the visibility under foggy weather can significantly benefit traffic management and safety. To address this, most current m
+
+## 0013 | 2015 | arXiv | preprint | cites None
+Measuring Visibility using Atmospheric Transmission and Digital Surface Model
+Reliable and exact assessment of visibility is essential for safe air traffic. In order to overcome the drawbacks of the currently subjective reports from human observers, we present an approach to automatically derive visibility measures by means of image processing. It first exploits image based estimation of the atmospheric transmission describing the portion of the light that is not scattered by atmospheric pheno
+
+## 0015 | 2026 | arXiv | preprint | cites None
+Bridging the Gap Between Image Restoration and Navigational Safety in Hazy Conditions: A New Visibility Estimation Metric for Maritime Surveillance
+Visibility distance is critical to maritime navigational safety because it determines the effective observation range of shipborne and shore-based monitoring systems. Under hazy conditions, degraded visual information shortens observable distance and increases navigational risks and economic losses. Although numerous image dehazing methods have been developed, conventional image quality assessment metrics, such as PS
+
+## 0047 | 2018 | International Conference on Information Networking | conference-paper | cites 33
+Application of convolutional neural networks for visibility estimation of CCTV images
+In this paper we discuss the possibility of application of a Convolutional Neural Network for visual atmospheric visibility estimation. A system utilizing such a neural network can greatly benefit a smart city by providing real time localized visibility data across all highways and roads by utilizing a dense network of traffic and security cameras that exist in most developed urban areas. To achieve this, we implemen
+
+## 0048 | 2019 | International Conference on Meteorology Observations (ICMO) | conference-paper | cites 8
+The Visibility Measurement Based on Convolutional Neural Network
+Conventional visibility detection instrument has an expensive price and requires for the deployment field strictly. To achieve the goal of low-cost visibility detection, this article studies a low-cost approach which combines monitor camera device and deep learning algorithm. Cameras mounted in the external field are used to capture images, which are the input images of the convolutional neural network (CNN). The sca
+
+## 0049 | 2019 | Advances in intelligent systems and computing | conference-paper | cites 16
+Fog Image Classification and Visibility Detection Using CNN
+NO ABSTRACT
+
+## 0050 | 2022 | International Conference on Applied Mathematics, Modelling and Intelligent Computing (CAMMIC) | conference-paper | cites 4
+Visibility detection of single image in foggy days based on Fourier transform and convolutional neural network
+Visibility is a very important meteorological observation factor, the reduction of which will cause inconvenience to traffic, and even cause traffic accidents. It is of great significance to estimate and monitor the visibility. In this paper, a foggy image visibility detection algorithm based on Fourier transform and convolution neural network was proposed. Firstly, Fourier transform was used to obtain the image char
+
+## 0051 | 2022 | Atmosphere | article | cites 12
+Deep Quantified Visibility Estimation for Traffic Image
+Image-based quantified visibility estimation is an important task for both atmospheric science and computer vision. Traditional methods rely largely on meteorological observation or manual camera calibration, which restricts its performance and generality. In this paper, we propose a new end-to-end pipeline for single image-based quantified visibility estimation by an elaborate integration between meteorological phys
+
+## 0052 | 2025 | Journal of Computing in Civil Engineering | article | cites 4
+Road Visibility Detection Based on Convolutional Neural Networks with Point Cloud: RGB Fused Fog Images
+Fog imposes adverse effect on driving safety. Traditional visibility measurement methods are expensive and limited to a short distance along the roadway. This study aims to identify visibility levels from foggy road images with deep learning methods. To address the shortage of foggy road image data set, a novel method is proposed to generate synthetic fog images based on point cloud and red, blue, & green (RGB) image
+
+## 0053 | 2022 | International Conference on Intelligent Control, Measurement and Signal Processing (ICMSP) | conference-paper | cites 1
+Air Visibility Detection Based on Convolutional Neural Networks
+The reduced visibility caused by smog often causes serious traffic accidents, and even brings a large number of casualties and incalculable economic losses. With the development of science and technology, haze visibility detection methods have become a research hotspot in the field of image processing and computer vision. Due to the low accuracy, poor generalization ability and long time consumption of traditional im
+
+## 0054 | 2019 | Sensors | article | cites 102
+VisNet: Deep Convolutional Neural Networks for Forecasting Atmospheric Visibility
+Visibility is a complex phenomenon inspired by emissions and air pollutants or by factors, including sunlight, humidity, temperature, and time, which decrease the clarity of what is visible through the atmosphere. This paper provides a detailed overview of the state-of-the-art contributions in relation to visibility estimation under various foggy weather conditions. We propose VisNet, which is a new approach based on
+
+## 0055 | 2021 | IEEE Advanced Information Management, Communicates, Electronic and Automation Control Conference (IMCEC) | conference-paper | cites 4
+Research on Deep Learning Model of Fog Visibility Estimation Based on CNN
+Visibility prediction is an important subject of transportation safety research. At present, traditional sensing technology based on fog visibility prediction has problems such as large errors, high prices, and single-point monitoring defects. This article extracts airport video surveillance videos and extracts Frame extraction pictures, import the convolutional neural network deep learning model to identify the sele
+
+## 0057 | 2023 | IEEE Conference on Artificial Intelligence (CAI) | conference-paper | cites 1
+DeepViss: For Camera Image-Based Visibility Estimation Using Atmospheric Chemical Sensor
+Visibility is important for transportation systems, i.e., vehicles, airplanes, drones, ships. Weather, atmospheric, and artificial conditions, i.e., rain, fog, and chemical components, determine visibility levels and distances. Visibility sensors have been used for specific purposes. On the other hand, camera image-based approaches have enhanced image quality, i.e., visibility, in foggy and rainy scenes. However, it 
+
+## 0058 | 2025 | CRC Press eBooks | book-chapter | cites 1
+A review of image-based deep learning approaches for atmospheric visibility estimation
+Atmospheric visibility is an important factor for transportation safety, including road, aviation, and maritime operations. Reduced visibility impairs the driver's awareness of potential road dangers, increasing the risk of accidents. Deep learning (DL) techniques have been proven to be better and more efficient in many computer vision applications. Recently, atmospheric visibility has also used DL algorithms for acc
+
+## 0059 | 2026 | Signal Image and Video Processing | article | cites 0
+VisHKO: A new weather image dataset for deep learning-based atmospheric visibility estimation
+NO ABSTRACT
+
+## 0060 | 2024 | Atmosphere | review | cites 15
+Deep Learning-Based Atmospheric Visibility Detection
+Atmospheric visibility is a crucial meteorological element impacting urban air pollution monitoring, public transportation, and military security. Traditional visibility detection methods, primarily manual and instrumental, have been costly and imprecise. With advancements in data science and computing, deep learning-based visibility detection technologies have rapidly emerged as a research hotspot in atmospheric sci
+
+## 0062 | 2022 | Journal of Atmospheric and Oceanic Technology | article | cites 8
+Comparison of Visual Features for Image-Based Visibility Detection
+The image-based visibility detection methods have been one of the active research issues in surface meteorological observation. The visual feature extraction is the basis of these methods, and its effectiveness has become a key factor in accurately estimating visibility. In this study, we compare and analyze the effectiveness of various visual features in visibility detection from three aspects, namely, visibility se
+
+## 0063 | 2023 | Multimedia Tools and Applications | article | cites 26
+Atmospheric visibility estimation: a review of deep learning approach
+NO ABSTRACT
+
+## 0064 | 2021 | Remote Sensing Letters | article | cites 3
+Visibility estimation of foggy weather based on continuous video information
+Low visibility in foggy weather can easily cause accidents and affect normal life. Accurate visibility estimate is critical to transportation, aviation, marine and other fields. For visibility estimation, this paper proposes a visibility estimation algorithm Mean Square Error Based on Convolution Neural Network (MSEBCNN) based on continuous surveillance video, which is an improved neural network deep learning algorit
+
+## 0065 | 2021 | Lecture notes on data engineering and communications technologies | conference-paper | cites 0
+Residual Neural Network Based on Attention Mechanism for Visibility Estimation of Fog Figure
+NO ABSTRACT
+
+## 0067 | 2020 | Journal of Computer-Aided Design & Computer Graphics | article | cites 5
+Ordinal Relation and Relative Learning for Foggy Image Visibility Detection
+The visibility detection of fog image has great value in the field of automatic driving, weather forecast and so on. However, existing methods ignored the relative information among images. Inspired by this, we propose a deep learning method based on the ordinal relation and triplet relative learning to conduct visibility detection of foggy image. The method uses the ordinal relation hidden in the data to constrain t
+
+## 0068 | 2022 | Cybernetics & Informatics (K&I) | conference-paper | cites 9
+Efficient Deep Learning Methods for Automated Visibility Estimation at Airports
+The goal of this paper is to design and develop new visibility estimation methods for airports based on deep neural networks. Their input consists of partially annotated image meteorological data, especially camera images from automatic meteorological stations. These have been processed, normalized, cleaned, and annotated according to meteorological observation codes and geographic data, with manually entered values.
+
+## 0069 | 2023 | IEEE Aerospace Conference (AERO) | conference-paper | cites 3
+DeepScene, DeepVis, DeepDist, And DeepReject: Image-Based Visibility Estimation System For UAV
+This paper presents a method of multiple Deep Learning model-based visibility estimation for a fixed and drone camera under adversarial conditions. High visibility is required for safe flights at airports, cities, and fields. On the other hand, local weather conditions can suddenly vary during the flight. Fog and clouds are known to cause invisibility that impedes critical issues for flights. Due to expensive systems
+
+## 0070 | 2021 | Journal of Cloud Computing Advances Systems and Applications | article | cites 16
+Visibility estimation via deep label distribution learning in cloud environment
+The visibility estimation of the environment has great research and application value in the fields of production. To estimate the visibility, we can utilize the camera to obtain some images as evidence. However, the camera only solves the image acquisition problem, and the analysis of image visibility requires strong computational power. To realize effective and efficient visibility estimation, we employ the cloud c
+
+## 0072 | 2022 | Zenodo (CERN European Organization for Nuclear Research) | article | cites 0
+Visibility Prediction Method in Foggy Weather Based on Spatio-temporal Variation Characteristics of Video using Wavelet Neural Network
+NO ABSTRACT
+
+## 0074 | 2025 | Journal of Computing in Civil Engineering | article | cites 3
+Road Visibility Estimation Based on Multimodal Fusion of Time-Series Images and Meteorological Data
+Accurate estimation of road visibility is critical for transportation safety and environmental monitoring. Traditional processing methods relying on single-modal information often fail to adapt effectively to dynamic and diverse environmental conditions. In this paper, we present a Multimodal Spatial-Temporal Fusion Network (MSTF-Net), which achieves robust visibility estimation by integrating time-series images and 
+
+## 0075 | 2025 | IEEE International Conference on Computer and Communications (ICCC) | conference-paper | cites 1
+Meteorological Visibility Estimation Through Multi-Modal Feature Fusion with Convolutional and Frequency Domain Representations
+Traditional computer vision approaches for visibility estimation often rely exclusively on spatial features extracted through convolutional neural networks (CNNs), potentially overlooking valuable frequency-domain information available in compressed images that could enhance robustness to environmental variations. In this paper, we present a novel dual-branch deep learning architecture that integrates Convolutional B
+
+## 0076 | 2018 | Joint International Conference on Soft Computing and Intelligent Systems and International Symposium on Advanced Intelligent Systems (SCIS&ISIS) | conference-paper | cites 20
+DHCNN for Visibility Estimation in Foggy Weather Conditions
+This paper proposes a new method to estimate visibility range in strong foggy weather conditions on a basis of the Deep Hybrid Convolutional Neural Network (DHCNN). Our method is designed to estimate visibility distance from a digital camera in real-time but by way of using deep networks, it becomes a more challenging task to achieve outcomes quickly. In addition to this, prior to making any prediction, the model nee
+
+## 0077 | 2021 | International Conference on Image Processing and Intelligent Control (IPIC) | conference-paper | cites 0
+Estimation and prediction of fog day-based visibility based on convolutional neural network
+Visibility prediction is a concern issue in the field of public transportation, which is related to the normal operation of flights and the safe travel of vehicles. Therefore, reasonable prediction of visibility is very important to improve the efficiency and safety of public transportation. This paper mainly combines data and video, and images are quantified for quantitative analysis of large fog evolution trends. F
+
+## 0078 | 2024 | International Conference on Computer Vision and Data Mining (ICCVDM) | conference-paper | cites 0
+Video visibility prediction method for foggy weather based on spatio-temporal variation features
+Visibility prediction affects travel safety and is a major concern for highway and airline authorities. However, current visibility prediction methods based on video data usually capture some features in static images, which are relatively simple and are not commonly used for continuous variation information of video data. This study proposes a visibility prediction method based on the spatio-temporal variation featu
+
+## 0079 | 2019 | Journal of Atmospheric and Oceanic Technology | article | cites 24
+A Method of Visibility Detection Based on the Transfer Learning
+Atmospheric visibility is an important element of meteorological observation. With existing methods, defining image features that reflect visibility accurately and comprehensively is difficult. This paper proposes a visibility detection method based on transfer learning using deep convolutional neural networks (DCNN) that addresses issues caused by a lack of sufficient visibility labeled datasets. In the proposed met
+
+## 0080 | 2021 | International Conference on Intelligent Computing and Signal Processing (ICSP) | conference-paper | cites 4
+Research of Deep Learning-Based Visibility Prediction Model for Foggy Days in Airport
+In this paper, we estimate the visibility distance under heavy fog conditions based on the airport video image containing information about the varying process of fog and the observed meteorological data. This article uses data from 00:00:16 to 11:47:48 on March 13, 2020, for an airport. By establishing two regression models, the Multiple Linear Regression (MLR) model and the Multiple Polynomial Regression (MPR) mode
+
+## 0081 | 2017 | International Journal of Computer Theory and Engineering | article | cites 61
+Meteorological Visibility Evaluation on Webcam Weather Image Using Deep Learning Features
+—The estimation methods of meteorological visibility currently in use on digital image are mainly based on the meteorological laws and the corresponding features are extracted manually to calculate the visibility. However, besides the parameters of camera setting, the environmental and weather conditions will also affect the image quality and cause different kinds of noise to influence the evaluation accuracy. It is 
+
+## 0082 | 2026 | Measurement | article | cites 0
+Physics-informed video-based measurement for multi-horizon highway visibility estimation in fog conditions
+NO ABSTRACT
+
+## 0083 | 2026 | Journal of Marine Science and Engineering | article | cites 0
+Intelligent Visibility Estimation Under Sea Fog Conditions Based on Deep Learning
+Accurate visibility information under sea fog or low-visibility conditions is essential for ensuring navigational safety in ports and nearshore waters. This study combines single-frame images extracted from nearshore sea fog observation videos with synchronized meteorological variables to investigate sea fog visibility estimation and develops the ConvNeXt-MS-WDFM model. The model employs feature-wise linear modulatio
+
+## 0085 | 2023 | International Journal of Advanced Network Monitoring and Controls | article | cites 2
+Research on Visibility Estimation Model Based on DenseNet
+In recent years, the road visibility detection method based on video has been paid more and more attention. It has overcome the deficiency of laser visibility meter to some extent. Deep learning has a good effect in image processing and analysis. This paper firstly analyzes the current situation of deep learning, and then compares DenseNet and ResNet to propose a visibility estimation model based on deep DenseNet. Th
+
+## 0087 | 2022 | Sensors | article | cites 18
+VISOR-NET: Visibility Estimation Based on Deep Ordinal Relative Learning under Discrete-Level Labels
+This paper proposes a novel end-to-end pipeline that uses the ordinal information and relative relation of images for visibility estimation (VISOR-NET). By encoding ordinal information into a set of relatively ordered image pairs, VISOR-NET can learn a global ranking function effectively. Due to the lack of real scenes or continuous labels in public foggy datasets, we collect a large-scale dataset that we term Foggy 
+
+## 0088 | 2023 | Expert Systems with Applications | article | cites 29
+Multi visual feature fusion based fog visibility estimation for expressway surveillance using deep learning network
+Visibility in foggy weather is of great value for traffic management and pollution monitoring. However, vision-based fog visibility estimation methods are usually based on a single image to approximate the visibility in foggy weather, and most existing data-driven machine learning models struggle to capture effective features and achieve high estimation accuracy due to the severe image degradation caused by reduced v
+
+## 0090 | 2022 | IEEE Access | article | cites 23
+STCN-Net: A Novel Multi-Feature Stream Fusion Visibility Estimation Approach
+Low visibility always leads to serious traffic accidents worldwide, although extensive works are studied to deal with the estimation of visibility in meteorology areas, it is still a tough problem. Deep learning-based visibility estimation methods, it has low accuracy due to lacking “specific features” of the foggy images. Meanwhile, physical model-based visibility estimation methods are only applicable to some speci
+
+## 0091 | 2019 | Jisuanji gongcheng | article | cites 2
+A Visibility Detection Method Based on Transfer Learning
+In order to study the image features that can effectively reflect visibility,and solve the difficulties to structure a large-scale training data set,this paper proposes a method for applying deep convolution neural networks to visibility detection. The sample image is divided into several subdomains and encoded by using the pre-trained VGG-16 network. Support Vector Regression(SVR) models are trained with coded featu
+
+## 0092 | 2020 | Journal of Advances in Information Technology | article | cites 37
+Meteorology Visibility Estimation by Using Multi-Support Vector Regression Method
+Meteorological visibility measures the transparency of the atmosphere or air and it provides important information for road, flight and sea transportation safety. Problem of pollution can also affect the visibility of a certain area. Measurement and estimation of visibility is a challenging and complex problem as visibility is affected by various factors such as dust, smoke, fog and haze. Traditional digital image-ba
+
+## 0093 | 2020 | International Conference on Robots & Intelligent System | conference-paper | cites 5
+Visibility Prediction Based on Landmark Detection in Foggy Weather
+Visibility prediction has important application value in transportation, aviation, military, agriculture and other fields. Traditional visibility monitoring instruments have the disadvantages of complex operation, expensive price and low accuracy. At the same time, the existing visibility prediction methods based on video images also have the disadvantages of low accuracy. In this paper, a visibility prediction metho
+
+## 0095 | 2026 | Sensors | article | cites 1
+A Range-Aware Attention Framework for Meteorological Visibility Estimation
+Accurate meteorological visibility estimation is critical to the safety and reliability of transportation and environmental monitoring systems. Despite the prevalence of deep learning, models often struggle with the non-linear visual degradation caused by varying atmospheric conditions and a scarcity of instrument-calibrated datasets. This study makes two primary contributions. First, we introduce the Hong Kong Chu H
+
+## 0096 | 2023 | IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW) | conference-paper | cites 15
+PanopticVis: Integrated Panoptic Segmentation for Visibility Estimation at Twilight and Night
+Visibility affects traffic flow and control on city roads, highways, and runways. Visibility distance or level is an important measure for predicting the risk on the road. Particularly, it is known that traffic accidents can be raised at foggy twilight and night. Cameras monitor visual conditions like fog. However, only a few papers have tackled such nighttime vision with visibility estimation. This paper proposes a 
+
+## 0097 | 2026 | IEEE International Conference on Pattern Recognition, Machine Vision and Artificial Intelligence (PRMVAI) | conference-paper | cites 0
+Hybrid Attention Multi-Magnification Network for Visibility Estimation
+Meteorological visibility is a critical parameter in aviation, transportation, and climate monitoring. To address the limitations of existing physics-based visibility estimation methods under complex illumination, non-uniform atmospheric conditions, and textureless regions, this paper proposes a Hybrid Attention Multi-Magnification Network (HAMMN) for robust pixel-level visibility estimation from webcam imagery. The 
+
+## 0098 | 2022 | IET Signal Processing | article | cites 13
+Estimating the visibility in foggy weather based on meteorological and video data: A Recurrent Neural Network approach
+The research of visibility detection in foggy days is of great significance to both road traffic and air transport safety. Based on the meteorological and video data collected from an airport, a deep Recurrent Neural Network (RNN) model was established in this study to predict the visibility. First, the Fourier Transform was used to extract feature variables from video data. Then, the Principal Component Analysis met
+
+## 0099 | 2025 | Sensors | article | cites 5
+Meteorological Visibility Estimation Using Landmark Object Extraction and the ANN Method
+Visibility can be interpreted as the largest distance of an object that can be recognized or detected under a bright environment that can be used as an environmental indicator for weather conditions and air pollution. The accuracy of the classical approach of visibility calculation, in which meteorological laws and image feature extraction from digital images are used, depends on the quality and noise disturbances of
+
+## 0100 | 2021 | Applied Sciences | article | cites 30
+A Transfer Learning Method for Meteorological Visibility Estimation Based on Feature Fusion Method
+Meteorological visibility is an important meteorological observation indicator to measure the weather transparency which is important for the transport safety. It is a challenging problem to estimate the visibilities accurately from the image characteristics. This paper proposes a transfer learning method for the meteorological visibility estimation based on image feature fusion. Different from the existing methods, 
+
+## 0102 | 2023 | IEEE International Conference on Pattern Recognition and Machine Learning (PRML) | conference-paper | cites 3
+Visibility Detection Methods in Road Traffic Scene-A Survey
+Visibility is an important index to measure the clarity of visible objects in the atmosphere, which is of great significance to traffic safety, aviation navigation, environmental monitoring and other fields. Visibility detection is a process that uses sensors and algorithms to estimate and predict visibility levels. Different visibility detection methods were summarized, shortcomings and limitations of existing metho
+
+## 0103 | 2021 | Atmosphere | article | cites 14
+Experimental Evaluation of PSO Based Transfer Learning Method for Meteorological Visibility Estimation
+Estimation of Meteorological visibility from image characteristics is a challenging problem in the research of meteorological parameters estimation. Meteorological visibility can be used to indicate the weather transparency and this indicator is important for transport safety. This paper summarizes the outcomes of the experimental evaluation of a Particle Swarm Optimization (PSO) based transfer learning method for me
+
+## 0104 | 2026 | IEEE International Conference on Multimedia and Expo (ICME) | conference-paper | cites 0
+Visual Visibility Estimation with Physics-Aware Ordinal Prompt Learning
+While deep learning has revolutionized meteorological sensing, a fundamental dissonance persists: the stochastic, continuous evolution of atmospheric aerosols is conflicts with the rigid, discrete regression paradigms dominating modern visibility estimation. Purely data-driven approaches frequently decouple from physical reality, struggling particularly in data-scarce regimes. Visibility Estimation Contrastive Langua
+
+## 0105 | 2022 | International Conference on Wireless Networks and Mobile Communications (WINCOM) | conference-paper | cites 7
+Atmospheric Visibility Image-Based System for Instrument Meteorological Conditions Estimation: A Deep Learning Approach
+Visibility degradation is the cause of many road accidents and air crashes around the globe, it is caused and controlled by multiple key factors that hinder the observer from having a clear vision of what's ahead, playing a crucial role in aviation safety. Alas, researchers and engineers created many tools to measure or restore images suffering from those degradations. This paper compares different image-based deep l
+
+## 0107 | 2023 | Sensors | article | cites 12
+Highway Visibility Estimation in Foggy Weather via Multi-Scale Fusion Network
+Poor visibility has a significant impact on road safety and can even lead to traffic accidents. The traditional means of visibility monitoring no longer meet the current needs in terms of temporal and spatial accuracy. In this work, we propose a novel deep network architecture for estimating the visibility directly from highway surveillance images. Specifically, we employ several image feature extraction methods to e
+
+## 0108 | 2021 | Chinese Control Conference (CCC) | conference-paper | cites 8
+Visibility detection and prediction of foggy highway based on lane line detection and Winters additive model
+Highway fog is one of the main reasons of causing a traffic accident, so the fog highway visibility detection is very important. In the existing methods, it is necessary to set an appropriate target in advance for visibility calculation and most of the methods are based on neural network for visibility prediction, which restricts the efficiency of visibility detection and prediction. In view of the above problems, th
+
+## 0109 | 2023 | Sensors | article | cites 3
+Visibility Estimation Based on Weakly Supervised Learning under Discrete Label Distribution
+This paper proposes an end-to-end neural network model that fully utilizes the characteristic of uneven fog distribution to estimate visibility in fog images. Firstly, we transform the original single labels into discrete label distributions and introduce discrete label distribution learning on top of the existing classification networks to learn the difference in visibility information among different regions of an 
+
+## 0111 | 2024 | Journal of Electronic Imaging | article | cites 1
+Low-light enhancement network for nighttime highway visibility estimation in foggy weather
+Dense fog often appears on highways at night and early in the morning, seriously affecting visibility and posing important traffic safety risks. The surveillance images taken during this period have poor imaging quality due to low light, which brings great challenges to visibility estimation from surveillance images. To cope with this problem, we propose a deep network with low-light enhancement capability to achieve
+
+## 0113 | 2025 | IEEE International Conference on Big Data and Artificial Intelligence (BDAI) | conference-paper | cites 0
+Research on visibility detection method based on pitch Angle compensation
+It is of great significance for traffic safety to realize real-time detection of road visibility in foggy environment and obtain clear visibility images. In this chapter, the atmospheric scattering model and the pitch Angle compensation model are established to reduce the error of the traditional dark channel atmospheric visibility detection algorithm to solve the distance from the camera to the target. Finally, the 
+
+## 0114 | 2026 | Sensors | article | cites 0
+Multimodal Ordinal Learning for Atmospheric Visibility Recognition Using Visual and Meteorological Data
+Reliable atmospheric visibility recognition is important for meteorological monitoring and environmental sensing. However, real-world visibility recognition remains challenging due to image degradation caused by fog and reduced visibility, class imbalance in real-world visibility observations, and temporal variations in meteorological conditions. This study proposes a multimodal ordinal learning framework integrating
+
+## 0116 | 2014 | COTA International Conference of Transportation Professionals (CICTP) | conference-paper | cites 3
+Fog Visibility Based on Neural Network Algorithm Research
+In this paper, by confirming the elements of meteorological factors of fog formation, we can find the relationship between fog visibility and the four factors, including:(1) temperature; (2)relative humidity; (3) air pressure; and, (4) wind speed. With different foggy weather conditions, the images of object rendering have diverse characteristics. The visibility prediction value can be obtained from the following ste
+
+## 0119 | 2024 | IEEE Transactions on Intelligent Transportation Systems | article | cites 7
+Traffic Road Visibility Retrieval in the Internet of Video Things Through Physical Feature-Based Learning Network
+This study addresses the challenge of retrieving traffic road visibility in the Internet of Video Things (IoVT). The complexity arises from the highly ill-posed inverse problem of estimating road visibility from video frames due to indirect inference, leading to ambiguity and multiple possible solutions. Initially, this study formulates the fog effects on images and discovers that the first and second eigenvalues of 
+
+## 0123 | 2021 | Journal of Electronic Imaging | article | cites 4
+Automatic estimation of road visibility in foggy weather based on image feature statistics
+We propose a method that uses the visibility feature extraction module and support vector machine (VFEM SEM) classification algorithm for visibility estimation. First, five statistical image features are extracted to fit a multivariate Gaussian (MVG) model; then, the visibility indexes and Mahalanobis distance are calculated from the MVG model and the reference samples, which are selected from the highest and lowest 
+
+## 0126 | 2022 | 網際網路技術學刊 | article | cites 1
+Dark Channel Based Visibility Measuring from Daytime Scene Videos
+Visibility is one of the most important factors of meteorological observation. Low visibility caused by fog often has a great impact on human production and daily life. Therefore, visibility measurements and warnings are given as early as possible to avoid accidents. This paper proposes a new visibility measuring method based on dark channel characteristics of digital images in natural scenes. It uses the means of da
+
+## 0127 | 2026 | None | conference-paper | cites 0
+Edge-Deployable CNN for UAV Visibility Proxy Classification with Reliability Evaluation
+Since small-scale unmanned aerial vehicles (UAVs) with VLOS operation limitations need a practical way of visibility measurement, but lack of sufficient payload capacity and energy resources makes it impossible to equip such UAVs with special visibility sensors, the current research explores the idea of visibility risk proxying based on images captured by a single camera. Specifically, in this paper we propose a ligh
+
+## 0128 | 2025 | Knowledge-Based Systems | article | cites 13
+Estimation of atmospheric visibility by deep learning model using multimodal dataset
+Accurate estimation of atmospheric visibility is essential for numerous safety-critical applications, particularly in the field of transportation. In this study, a deep learning-based approach is investigated using a multimodal input representation that combines RGB images from a fixed-position surveillance camera with tabular meteorological variables collected from a nearby meteorological station. The meteorological
+
+## 0138 | 2021 | IEEE Access | article | cites 17
+An End-to-End Traffic Visibility Regression Algorithm
+Traffic visibility detection plays a vital role in intelligent transportation, autonomous driving, safe driving, etc. Convolutional neural networks (CNNs) based regression and classification algorithms have been shown competitive performance in many applications, but little attention has been paid to traffic visibility identification. In this paper, we propose a trainable end-to-end system called traffic visibility r
+
+## 0143 | 2020 | IEEE International Conference on Intelligent Transportation Systems (ITSC) | conference-paper | cites 16
+Real-time fog visibility range estimation for autonomous driving applications
+In this paper, we present a novel fog visibility range estimation algorithm for autonomous driving application. The proposed method is based on a hybrid neural network for which localized image entropy and image-based features are given as an input. While entropy used for visibility estimation, image-based features act as a basis for distance calibration. The proposed network is tested on real data collected and cali
+
+## 0146 | 2021 | IEEE Global Conference for Advancement in Technology (GCAT) | conference-paper | cites 6
+Efficient Resnet Model for Atmospheric Visibility Classification
+Atmospheric visibility is an important element of meteorological observation. With existing methods, defining image features that reflect visibility accurately and comprehensively is difficult. This paper proposes a visibility detection method based on a deep learning model termed Resnet that addresses issues caused by a lack of sufficient visibility labelled datasets. The proposed model is used for calculating the v
+
+## 0149 | 2024 | International Conference on Electronic Information Engineering and Computer Science (EIECS) | conference-paper | cites 2
+A Visibility Level Evaluation and Prediction Algorithm for Airports Based on Multimodal Information
+To address the issue that many existing visibility prediction methods rely primarily on single numerical data and insufficiently consider the integration of multimodal information, leading to suboptimal accuracy, this paper proposes a visibility prediction model based on multimodal information. By analyzing collected image and atmospheric data, various correlation analysis methods are employed to extract key influenc
+
+## 0155 | 2024 | IEEE Transactions on Intelligent Transportation Systems | article | cites 5
+Highway Visibility Level Prediction Using Geometric and Visual Features Driven Dual-Branch Fusion Network
+Automatic prediction of visibility from surveillance images can provide timely warnings for transportation management departments and drivers, which is of great significance for improving the driving safety of highways in foggy weather. The currently mainstream prediction models are based on deep networks, which mainly learn visual features as clues to predict visibility levels. However, the geometric features of hig
+
+## 0156 | 2025 | AIAA SciTech Forum | conference-paper | cites 2
+Synthetic Imagery in the Use of Training Visibility Estimators
+Weather significantly impacts the safe operation of aircraft, with fog being a notable concern for safety. A critical measurement that the Federal Aviation Administration (FAA) uses to classify flight-ready conditions is atmospheric visibility. Current technologies for visibility measurements are expensive. As such, the FAA has identified the use of Machine Learning as a primary target in their FY24-28 National Resea
+
+## 0157 | 2021 | Atmosphere | article | cites 9
+An Atmospheric Visibility Grading Method Based on Ensemble Learning and Stochastic Weight Average
+In order to adequately characterize the visual characteristics of atmospheric visibility and overcome the disadvantages of the traditional atmospheric visibility measurement method with significant dependence on preset reference objects, high cost, and complicated steps, this paper proposed an ensemble learning method for atmospheric visibility grading based on deep neural network and stochastic weight averaging. An 
+
+## 0158 | 2026 | Transportation Research Record Journal of the Transportation Research Board | article | cites 0
+Predicting Visibility Conditions at the CCTV installation site using Long Short-Term Memory
+Predicting visibility conditions at closed-circuit television (CCTV) installation sites is important for enhancing driver safety in winter. The present study proposes a visibility prediction method based on long short-term memory (LSTM), which is a type of deep learning architecture. The method was trained using observed weighted intensity of power spectrum (WIPS) values as visibility information, as well as meteorol
+
+## 0166 | 2025 | Computers, materials & continua/Computers, materials & continua (Print) | article | cites 2
+Identification of Visibility Level for Enhanced Road Safety under Different Visibility Conditions: A Hierarchical Clustering-Based Learning Model
+Low visibility conditions, particularly those caused by fog, significantly affect road safety and reduce drivers’ ability to see ahead clearly. The conventional approaches used to address this problem primarily rely on instrument-based and fixed-threshold-based theoretical frameworks, which face challenges in adaptability and demonstrate lower performance under varying environmental conditions. To overcome these chal
+
+## 0175 | 2024 | Academic Journal of Science and Technology | JournalArticle | cites 0
+Visibility Detection Method Based on Automatic Image Recognition
+Visibility detection has great research and practical application value in the fields of weather forecasting and autonomous driving. At the same time, the existing visibility detection methods have some problems, such as the high price of hardware equipment, the need to set specific markers, and the large amount of calculation. In this paper, a visibility detection algorithm based on automatic image recognition is pr
+
+## 0182 | 2018 | Journal of Coastal Research |  | cites 13
+Automatic Sea Fog Detection and Estimation of Visibility Distance on CCTV
+Choi, Y.; Choe, H.-G.; Choi, J.Y.; Kim, K.T.; Kim, J.-B., and Kim, N.-I., 2018. Automatic sea fog detection and estimation of visibility distance on CCTV. In: Shim, J.-S.; Chun, I., and Lim, H.S. (eds.), Proceedings from the International Coastal Symposium (ICS) 2018 (Busan, Republic of Korea). Journal of Coastal Research, Special Issue No. 85, pp. 881–885. Coconut Creek (Florida), ISSN 0749-0208. Sea fog is one of t
+
+## 0193 | 2021 | IEEE Transactions on Image Processing | JournalArticle | cites 14
+Simulation of Atmospheric Visibility Impairment
+Changes in aerosol composition and its proportions can cause changes in atmospheric visibility. Vision systems deployed outdoors must take into account the negative effects brought by visibility impairment. In order to develop vision algorithms that can adapt to low atmospheric visibility conditions, a large-scale dataset containing pairs of clear images and their visibility-impaired versions (along with other annota
+
+## 0202 | 2010 | Isis | Conference | cites 13
+Visibility detection based on traffic camera imagery
+To make full use of traffic video along the highway, to achieve low-visibility weather monitoring, a meteorological visibility detection method is proposed on the traffic video. Fog causes the disappearance of edges in the frame, which is well reflected by the change in high frequency information. In order to extract out the edge feature that reflects the changes in visibility of the image feature parameters, the alg
+
+## 0203 | 2018 | Italian National Conference on Sensors | JournalArticle | cites 11
+A Total Bounded Variation Approach to Low Visibility Estimation on Expressways
+Low visibility on expressways caused by heavy fog and haze is a main reason for traffic accidents. Real-time estimation of atmospheric visibility is an effective way to reduce traffic accident rates. With the development of computer technology, estimating atmospheric visibility via computer vision becomes a research focus. However, the estimation accuracy should be enhanced since fog and haze are complex and time-var
+
+## 0209 | 2023 | 2023 2nd International Conference on Advancements in Electrical, Electronics, Communication, Computing and Automation (ICAECA) | Conference | cites 1
+Fog detection and visibility measurement using SVM
+Fog which present in the atmosphere due to temperature variance reduces the clear vision of driver or driving applications. Restricted visibility due to fog will affect the accuracy of visualization and it may leads to accident. To overcome this, defogging need to be done in a moving vehicle. We propose a cost-effective fog detection system which can be used in real world. The input images are taken from the camera w
+
+## 0215 | 2015 | Int. J. Comput. Sci. Eng. | JournalArticle | cites 6
+Real-time visibility distance evaluation based on monocular and dark channel prior
+A real time traffic meteorological visibility distance evaluation algorithm in foggy weather by using dark channel prior and lane detection methodology is proposed in this paper. In foggy image, dark channel prior directly provides accurate transmission estimation. A novel lane detection algorithm which is called variable box search (VBS) is proposed in this paper. This novel algorithm only needs little running time 
+
+## 0217 | 2016 |  |  | cites 3
+Model-Based Estimation of Meteorological Visibility in the Context of Automotive Camera Systems
+Highly integrated and increasingly complex video-based driver assistance systems are rapidly developing nowadays. Following the trend towards autonomous driving, they have to operate not only under advantageous but also under adverse conditions. This includes sight impairments caused by atmospheric aerosols such as fog or smog. It is an important part of environmental understanding to thoroughly analyze the optical p
+
+## 0219 | 2017 | EUSPN/ICTH | JournalArticle,Review | cites 64
+A Neural network approach to visibility range estimation under foggy weather conditions
+Abstract The degradation of visibility due to foggy weather conditions is a common trigger for road accidents and, as a result, there has been a growing interest to develop intelligent fog detection and visibility range estimation systems. In this contribution, we provide a brief overview of the state-of-the-art contributions in relation to estimating visibility distance under foggy weather conditions. We then presen
+
+## 0220 | 2010 | International Conference on Control, Automation, Robotics and Vision | JournalArticle,Conference | cites 12
+Visibility distance estimation based on structure from motion
+It is obvious to say that perception is necessary to drive. Futhermore we can say that a good visibility is a guaranty for passengers security. The driver will adapt the vehicle speed to the offered visibility. Strong visibility reductions (dense fog for instance) are conditions of risk of accident. We therefore propose here a method to perform an onboard estimation of the visibility distance. Once this estimate is o
+
+## 0223 | 2019 | Italian National Conference on Sensors | JournalArticle | cites 11
+Coastal Visibility Distance Estimation Using Dark Channel Prior and Distance Map Under Sea-Fog: Korean Peninsula Case
+Commercial visibility sensors among meteorological sensors estimate the visibility distance based on transmission, backward scattering, and forward scattering principle. These optical visibility sensors yield comparatively accurate local visibility distance. However, it is still difficult to obtain comprehensive visibility information for a wide area, such as the coast or harbor due to the sensor structure using stra
+
+## 0225 | 2013 | International journal of computer application and technology | JournalArticle | cites 5
+Traffic meteorological visibility estimation based on homogenous area extraction
+A novel technique for estimating traffic visibility based on homogenous area extraction is presented in this paper. Focusing on the problem of detecting daytime fog and estimating visibility, this proposed algorithm adopts a measure defined by the International Commission on Illumination (CIE) as the distance beyond which a black object of an appropriate dimension is perceived with a contrast of less than 5%. The key
+
+## 0227 | 2010 | IAPR International Workshop on Machine Vision Applications | JournalArticle | cites 15
+Static Estimation of the Meteorological Visibility Distance in Night Fog with Imagery
+In this paper, we propose a new way to estimate fog extinction at night using a classification of fog depending on the forward scattering. We show that a characterization of fog based on the atmospheric extinction parameter only is not sufficient. This method works in dense fogs (meteorological visibility distances < 400m) with a single image and three known light sources. The method is validated on synthetic images 
+
+## 0228 | 2013 | International Conference on Computational Photography | Conference | cites 65
+Image based fog detection and visibility estimation for driving assistance systems
+An advanced driving assistance system (ADAS) must also take into account the weather conditions. One of the most dangerous weather conditions for driving scenarios is the presence of fog. So an important task for a driving assistance system is to detect the presence of fog, estimate the fog's density and determine the visibility distance of the driver. Our method is based on a single in-vehicle camera and is actually
+
+## 0231 | 2016 | KSII Transactions on Internet and Information Systems | JournalArticle | cites 22
+Visibility detection approach to road scene foggy images
+A cause of vehicle accidents is the reduced visibility due to bad weather conditions such as fog. Therefore, an onboard vision system should take visibility detection into account. In this paper, we propose a simple and effective approach for measuring the visibility distance using a single camera placed onboard a moving vehicle. The proposed algorithm is controlled by a few parameters and mainly includes camera para
+
+## 0236 | 2015 |  |  | cites 4
+Comparison between optical and computer vision estimates of visibility in daytime fog
+This paper investigates visibility in daytime fog as estimated optically with a visibility sensor and computationally with an image sensor. We use a database collected on a weather observation site equipped with both a forward scatter visibility meter and a CCTV camera. We implement a computer vision method based on the contrast sensitivity function of the human visual system to estimate the visibility level (VL) of 
+
+## 0238 | 2026 | ACTA IMEKO | JournalArticle | cites 2
+On the effectiveness of the Meteorological Optical Range for representing visibility as perceived by human drivers and by ADAS employing visible cameras
+Adverse weather conditions continue to present a significant challenge for Advanced Driver Assistance Systems (ADAS). Quantification of visibility in fog is typically accomplished by measuring the Meteorological Optical Range (MOR). Despite the MOR's extensive recognition and utilisation across diverse domains, including aviation, navigation, and traffic management, there exists a potential discrepancy between the vi
+
+## 0251 | 2022 | International Conferences on Artificial Intelligence, Information Processing and Cloud Computing | JournalArticle,Conference | cites 1
+Visibility Analysis in Fog Weather Based on Convolution Neural Network and Transfer Learning
+In this paper, a deep learning model based on convolutional neural network and transfer learning is adopted to realize the recognition and estimation of airport video images, and to evaluate the accuracy of the estimated visibility. In order to highlight the advantages of the transfer learning method, we have established a deep learning model and a machine learning model respectively. In the traditional image recogni
+
+## 0293 | 2021 |  |  | cites 1
+Vision-based Visibility Estimation: From Fog Detection to Complete Visual Range
+<p>In air traffic management (ATM) and monitoring of critical infrastructure, the exact description of the near surface atmospheric state - and thus the visibility - is an indispensable basis for situation awareness and any further weather forecast.</p><p>In order to overcome the drawbacks of the currently subjective reports from human observers, we present an innovative solution to automatically derive visibility me
+
+## 0338 | 2018 | IET Image Processing | article | cites 5
+Visibility distance estimation in foggy situations and single image dehazing based on transmission computation model
+The existing visibility distance estimation algorithms in foggy situations use the region growing method to extract the vertical position of inflection point of image intensity changing. These algorithms have lower inflection point location accuracy for an image with a non‐homogeneous road surface. To deal with these problems, this study presents a novel visibility distance measuring technique under foggy weather con
+
+## 0339 | 2016 | Proceedings of SPIE, the International Society for Optical Engineering/Proceedings of SPIE | conference-paper | cites 1
+Atmospheric visibility estimation and image contrast calibration
+A method, referred to as contrast calibration, has been developed for transforming digital color photos of outdoor scenes from the atmospheric conditions, illumination and visibility, prevailing at the time of capturing the image to a corresponding image for other atmospheric conditions. A photo captured on a hazy day can, for instance, be converted to resemble a photo of the same scene for good visibility conditions
+
+## 0340 | 2016 | Chinese Control Conference (CCC) | conference-paper | cites 0
+Two-dimensional anisotropic Gaussian-Laplace filter design for visibility distance estimation under foggy weather
+In order to fully take advantage of structural information of an inflection point line (IPL), we heuristically present a new Two-dimensional anisotropic Gaussian-Laplace filter (AGLF) to detect the inflection point line. Based on the AGLF, a novel and real-time algorithm for calculating visibility distance under foggy weather is proposed. The performance of the proposed method is experimentally validated by using ten
+
+## 0342 | 2013 | InTech eBooks | book-chapter | cites 1
+Measurements and Observations of Meteorological Visibility at ITS Stations
+provides a high-technology solution every 1 4 mile along a 12-mile (20-km) portion of State Route 99. In addition to the safety problem, reduced visibility is the cause of delays and disruption in air, sea and ground transportation for passengers and freight. On freeways, massive pile-ups create exceptional traffic congestions which sometimes force the operator to momentarily close the road. Fog-related road closures
+
+## 0343 | 2016 | Laser & Optoelectronics Progress | article | cites 1
+Atmospheric Visibility Measurement Based on Dark Channel Prior
+Dark channel prior has a good effect on haze removing. A visibility measurement method based on dark channel prior is proposed, which can overcome the disadvantages of high cost and difficulty in building up of the meteorological visibility meter. The proper target region is selected by analyzing different regions of the image so as to estimate transmittance. A more accurate transmittance is obtained by haze removal 
+
+## 0354 | 2019 | 工程科学与技术 | article | cites 0
+Self-adaptive Defogging Algorithm for Vehicle Video with Automatic Estimation of Visibility
+In order to solve the problem of vehicle environment perception in foggy environment, aiming at the situation that the algorithm of vehicle visual distance defogging can not automatically acquire visibility, restored image color oversaturation, and loss of details seriously, etc, an improved non-linear dichotomy root-finding algorithm , which utilizes the spatial quality of no-BRISQUE revises the visibility in real t
+
+## 0363 | 2022 | IEEE Intelligent Transportation Systems Magazine | article | cites 8
+A New Cellular Vehicle-to-Everything Application: Daytime Visibility Detection and Prewarning on Expressways
+Driving on an expressway is dangerous on a foggy day due to drivers’ inability to obtain visibility information in time. In this research, a new daytime visibility-detection method based on pixel contrast implemented in a prewarning system is proposed. The new visibility-detection method considers various interference factors on low-visibility foggy days and is easy to implement. In addition, a new convenient and saf
+
+## 0374 | 2026 | International Conference Radioelektronika | conference-paper | cites 0
+Improving Multimodal Atmospheric Visibility Estimation Using Modern Image Feature Extractors and Attention-Based Fusion
+Atmospheric visibility estimation is important for transport safety, environmental monitoring, and other operational applications. A previously proposed multimodal model combined RGB camera images with meteorological variables and showed that the fusion of visual and tabular data can improve visibility estimation. This study investigates whether the performance of this model can be further improved by modifying two c
+
+## 0446 | 2022 | Lecture notes in computer science | conference-paper | cites 0
+Multi-scale Feature Based Densely Channel Attention Network for Vision-Based Haze Visibility Detection
+NO ABSTRACT
+
+## 0464 | 2023 | Research Square | preprint | cites 5
+FGS-Net: A Visibility Estimation Method Based on Statistical Feature Stream in Fog Area
+Low visibility always leads to serious traffic accidents worldwide, and it remains a tough problem despite the extensive work researched in the field of meteorology. Therefore, we propose a novel end-to-end network, FGS-Net, for visibility estimation, combining "engineered features" and "learned features" to achieve higher accuracy. Specifically, we propose a novel and effective fog region segmentation method, named 
+
+## 0469 | 2024 | Electronics | article | cites 11
+ATCNet: A Novel Approach for Predicting Highway Visibility Using Attention-Enhanced Transformer–Capsule Networks
+Meteorological disasters on highways can significantly reduce road traffic efficiency. Low visibility caused by dense fog is a severe meteorological disaster that greatly increases the incidence of traffic accidents on highways. Accurately predicting highway visibility and taking timely countermeasures can mitigate the impact of meteorological disasters and enhance traffic safety. This paper introduces the ATCNet mod
+
+## 0472 | 2025 | IEEE Sensors Journal | article | cites 1
+A Deep Learning Framework for Fine-Grained Sea Fog Visibility Classification Using Forward-Scattering Sensor Data
+The occurrence of sea fog leads to a sharp reduction in visibility, posing threats to maritime navigation and port operations. Existing visibility classification methods are predominantly developed for land scenarios, where the categorization of fog conditions remains coarse and is difficult to directly apply to the complex maritime environment. The scarcity of sea fog visibility datasets further exacerbates this cha
+
+## 0535 | 2026 | Research Square | preprint | cites 0
+A Deep Hybrid CNN–ViT Architecture Incorporating Advanced 3D Features for the Estimation of Visibility and Runway Visual Range
+Estimating visibility poses significant issues for transportation safety and operational decision-making, especially in severe weather circumstances where image-based evaluation becomes unreliable. Conventional deep learning (DL) models demonstrate limited feature extraction capabilities from compromised images, while physics-based methods require predefined parameters and exhibit inadequate generalization across div
+
+## 0536 | 2024 | Journal of Transportation Engineering Part A Systems | article | cites 4
+Enhancing Road Safety: Real-Time Classification of Low Visibility Foggy Weather Using ABNet Deep-Learning Model
+Frequent highway accidents occur in the Guizhou region, among which poor visibility due to fog is one of the main causative factors. In this region, traditional large-scale, high-computational-power fog monitoring systems are difficult to install and have high costs due to complex terrains, high altitudes, and winding roads, causing traffic management departments to fail to obtain fog information accurately and timel
+
+## 0557 | 2026 | Journal of the Korean Society for Aviation and Aeronautics | article | cites 0
+Performance Evaluation and Applicability Analysis of Deep Learning-Based Visibility-Reducing Weather Classification Models using CCTV Images for Helicopter Operational Decision Support
+Weather conditions are one of the most important factors affecting helicopter operations, particularly in low-altitude environments where localized weather changes occur frequently. This study evaluated the applicability of deep learning-based visibility-reducing weather classification models using CCTV images for helicopter operational decision support. A weather dataset was constructed from road CCTV images, compri
+
+## 0698 | 2014 | Journal of the Institute of Electronics and Information Engineers | article | cites 0
+No-Reference Visibility Prediction Model of Foggy Images Using Perceptual Fog-Aware Statistical Features
+본 논문에서는 자연 이미지가 갖는 통계적 일관성과 안개를 인식하는 시지각적 통계 특성을 이용하여 단일 안개 영상에서, 안개가 없는 참조 영상과의 비교 없이, 시지각적으로 안개 영상의 가시성을 예측한다. 제안하는 모델은 기존 안개 영상의 가시성 예측 방법들이 불가피하게 사용했던 추가 정보들, 예를 들면, 다수의 다양한 안개 영상, 차량 탑재 카메라의 지리적 위치 정보, 사람의 가시성 평가에 대한 학습 결과, 도로 선 혹은 교통 신호와 같이 안개 영상의 돋보이는 특정 물체 정보 등을 사용하지 않는다. 본 논문의 모델은 오직 테스트 안개 영상이 자연 현상에 의한 안개 영상 혹은 안개가 전혀 없는 영상에서 일관적으로 발견되는 통계적 특성으로부터 얼마나 떨어져 있는지 측정함으로써 안개 영상의 가시성을 예측한다. 시지각적으로 안개를 인식하여 일관된 통계
+
+## 0750 | 2015 | IEEE International Conference on Information and Automation (ICIA) | conference-paper | cites 10
+An algorithm of imaging simulation of fog with different visibility
+An algorithm of imaging simulation of fog with different visibility basing on single image input was proposed. It includes three steps: (1) the defocus map is obtained firstly from the single image input, and then converted to the depth map according to the theory of lens imaging; (2) the depth map is converted into a transmittance map by using a correlation equation; (3) the fog simulation image is generated through
+
+## 0759 | 2025 | IET Image Processing | article | cites 1
+HFGR: Hierarchical Fine‐Grained Regression for Visibility Estimation
+Accurate visibility estimation is crucial in enormous real‐world applications like transportation and autonomous driving. Recent image‐based solution has attracted more interests due to the low cost and promising performance. However, existing methods typically regards the visibility estimation as a simple regression problem, which often fails to capture the subtle variations of different visibility levels. To tackle
+
+## 0761 | 2022 | Authorea | preprint | cites 0
+Where can distinguishing features be extracted in an image for visibility estimate?
+Standard convolution is difficult to provide an effective fog feature for visibility estimate tasks due to the fixed grid kernel structure. In this paper, a multiscale deformable convolution model (MDCM) is proposed to extract features that make effectively sampling discriminating features from the atmospheric region in foggy image. Moreover, to enhance performance we use RGB-IR image pair as observations and design 
+
+## 0764 | 2015 | Human Biology | dissertation | cites 3
+Visibility And Confidence Estimation Of An Onboard-Camera Image For An Intelligent Vehicle
+More and more drivers nowadays enjoy the convenience brought by advanced driver assistances system (ADAS) including collision detection, lane keeping and ACC. However, many assistant functions are still constrained by weather and terrain. In the way towards automated driving, the need of an automatic condition detector is inevitable, since many solutions only work for certain conditions. When it comes to camera, whic
+
+## 0768 | 2010 | International Conference on Computational Intelligence and Natural Computing (CINC) | conference-paper | cites 1
+Visibility estimated in foggy road traffic based on atmospheric scattering model
+In road traffic, there exists foggy condition very often. The foggy affects traffic efficiency, even leads to traffic accidents. So it is important to measure the visibility in foggy road traffic. With this problem, two foggy estimated algorithms are proposed in this paper. In first algorithm, two iamges are used to estimate visibility togather with Atmospheric Scattering Model. The two image must be in same scene an
+
+## 0769 | 2015 | Journal of Image and Signal Processing | article | cites 3
+Research of Fog Driving Scenarios and Visibility Recognition Algorithm Based on Video
+Obtaining real-time, comprehensive and accurate road traffic information is the important pre-condition and basic guarantee to prevent traffic accidents, and also is the key to realize the urban traffic intelligent. For recognition of fog driving scenarios and visibility, the traditional algorithm has the problems of high complexity, poor robustness, and more using in fixed scene; it is difficult to apply to mobile d
+
+## 0771 | 2026 | EGU General Assembly Conference Abstracts | conference-abstract | cites 0
+Classification and Attribution of Low-Visibility Events Using Deep Learning
+The accurate detection of low-visibility events such as fog, haze, and fog-haze is a persistent challenge for satellite remote sensing, hindered by poor spatial generalization in existing models and unreliable aerosol retrievals. This study introduces a unified deep learning framework that integrates geostationary satellite data, meteorological reanalysis, and fine particulate matter (PM₂.₅) observations to identify 
+
+## 0779 | 2025 | Atmosphere | article | cites 2
+Joint Modeling of Pixel-Wise Visibility and Fog Structure for Real-World Scene Understanding
+Reduced visibility caused by foggy weather has a significant impact on transportation systems and driving safety, leading to increased accident risks and decreased operational efficiency. Traditional methods rely on expensive physical instruments, limiting their scalability. To address this challenge in a cost-effective manner, we propose a two-stage network for visibility estimation from stereo image inputs. The fir
+
+## 0783 | 2026 | International Conference on Computer Network, Electronic and Automation (ICCNEA) | conference-paper | cites 0
+Road-Scene Visibility Estimation Based on ResNet-18 Dual-Branch Enhanced Gated Fusion
+Road-scene visibility estimation is a critical task in intelligent transportation systems and autonomous driving perception. To address the spatially non-uniform degradation present in foggy images and the difficulty of single-scale features in simultaneously characterizing global atmospheric conditions and local object clarity, this study proposes a visibility regression network based on dual-branch feature extracti
+
+## 0788 | 2026 | Sustainability | article | cites 3
+Dynamic Visibility Recognition and Driving Risk Assessment Under Rain–Fog Conditions Using Monocular Surveillance Imagery
+This study addresses the limitations of conventional highway visibility monitoring under rain–fog conditions, where fixed stations and visibility sensors provide limited spatial coverage and unstable accuracy. Considering that drivers’ visual fields are jointly affected by global fog and local spray-induced mist, a dynamic visibility recognition and risk assessment framework is proposed using roadside monocular CCTV 
+
+## 0789 | 2026 | arXiv | preprint | cites 1
+How Murky Before a VLM Knows It Cannot See? Accuracy, Confidence and Abstention on a Physical Visibility Axis
+Robustness studies of vision-language models (VLMs) grade degradation on nominal severity scales ("level 1-5") that carry no physical units, and they rarely ask whether a model's confidence follows the loss of visibility. We measure accuracy, internal (token-probability) confidence, verbalized confidence and an explicit abstain option on a visibility axis in metres: fog follows the Koschmieder model, an underwater ar
+
+## 0791 | 2026 | SSRN Electronic Journal | preprint | cites 0
+IsoWeatherBench: An Iso-Severity Benchmark for Adverse-Weather Video Generators with a Physically-Calibrated Visibility Axis (Better, or Just Milder?)
+NO ABSTRACT
+
+## 0978 | 2010 | Aerosol and Air Quality Research | article | cites 18
+Using Sharpness Image with Haar Function for Urban Atmospheric Visibility Measurement
+Air quality affects human health, traffic safety and human life quality. The status of air quality can be indicated by the urban atmospheric visibility. The atmospheric visibility is traditionally the human-eye observed maximum distance at which outline of the selected target can be recognized. To replace the traditional measurement for the atmospheric visibility, digital image analysis techniques provide good visibi
+
+## 1036 | 2019 | European Journal of Science and Technology | article | cites 8
+Yapay Sinir Ağları ile Esenboğa Havaalanı için Sis Görüş Mesafesinin Tahmin Edilebilirliği
+Fog event affects air, land and sea transportation adversely by reducing visibility, thus causes economic loss. Besides, it has an important place in the planning of constructions. For this reason, it is very important to predict reducing visibility due to the fog event. In this study, visibility prediction was made with artificial neural networks and validations were made for Esenboğa Airport. Temperature, dew point
+

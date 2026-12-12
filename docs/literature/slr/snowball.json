@@ -1,0 +1,4405 @@
+{
+ "0060": {
+  "title": "Deep Learning-Based Atmospheric Visibility Detection",
+  "n_refs": 114,
+  "n_back": 114,
+  "n_fwd": 15,
+  "backward": [
+   {
+    "title": "Deep Residual Learning for Image Recognition",
+    "year": 2016,
+    "doi": "10.1109/cvpr.2016.90",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Long Short-Term Memory",
+    "year": 1997,
+    "doi": "10.1162/neco.1997.9.8.1735",
+    "venue": "Neural Computation",
+    "new": true
+   },
+   {
+    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+    "year": 2014,
+    "doi": "10.48550/arxiv.1409.1556",
+    "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+    "new": true
+   },
+   {
+    "title": "ImageNet classification with deep convolutional neural networks",
+    "year": 2017,
+    "doi": "10.1145/3065386",
+    "venue": "Communications of the ACM",
+    "new": true
+   },
+   {
+    "title": "Going deeper with convolutions",
+    "year": 2015,
+    "doi": "10.1109/cvpr.2015.7298594",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "year": 2021,
+    "doi": "10.1109/iccv48922.2021.00986",
+    "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+    "new": true
+   },
+   {
+    "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+    "year": 2014,
+    "doi": "10.3115/v1/d14-1179",
+    "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+    "new": true
+   },
+   {
+    "title": "Wasserstein Generative Adversarial Networks",
+    "year": 2017,
+    "doi": "",
+    "venue": "International Conference on Machine Learning",
+    "new": true
+   },
+   {
+    "title": "FD-GAN: Generative Adversarial Networks with Fusion-Discriminator for Single Image Dehazing",
+    "year": 2020,
+    "doi": "10.1609/aaai.v34i07.6701",
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "new": true
+   },
+   {
+    "title": "Automatic fog detection and estimation of visibility distance through use of an onboard camera",
+    "year": 2006,
+    "doi": "10.1007/s00138-005-0011-1",
+    "venue": "Machine Vision and Applications",
+    "new": true
+   },
+   {
+    "title": "DiracNets: Training Very Deep Neural Networks Without Skip-Connections",
+    "year": 2017,
+    "doi": "10.48550/arxiv.1706.00388",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Relative CNN-RNN: Learning Relative Atmospheric Visibility From Images",
+    "year": 2018,
+    "doi": "10.1109/tip.2018.2857219",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "VisNet: Deep Convolutional Neural Networks for Forecasting Atmospheric Visibility",
+    "year": 2019,
+    "doi": "10.3390/s19061343",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "Fusion of Heterogeneous Adversarial Networks for Single Image Dehazing",
+    "year": 2020,
+    "doi": "10.1109/tip.2020.2975986",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "RI-GAN: An End-To-End Network for Single Image Haze Removal",
+    "year": 2019,
+    "doi": "10.1109/cvprw.2019.00253",
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+    "new": true
+   },
+   {
+    "title": "Measurement of Visibility by Photographic Photometry",
+    "year": 1949,
+    "doi": "10.1021/ie50479a015",
+    "venue": "Industrial & Engineering Chemistry",
+    "new": true
+   },
+   {
+    "title": "A model-driven approach to estimate atmospheric visibility with ordinary cameras",
+    "year": 2011,
+    "doi": "10.1016/j.atmosenv.2011.06.053",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "Meteorological Visibility Evaluation on Webcam Weather Image Using Deep Learning Features",
+    "year": 2017,
+    "doi": "10.7763/ijcte.2017.v9.1186",
+    "venue": "International Journal of Computer Theory and Engineering",
+    "new": false
+   },
+   {
+    "title": "Single-Image Dehazing via Compositional Adversarial Network",
+    "year": 2019,
+    "doi": "10.1109/tcyb.2019.2955092",
+    "venue": "IEEE Transactions on Cybernetics",
+    "new": true
+   },
+   {
+    "title": "Considerations in the Measurement of Visibility",
+    "year": 1979,
+    "doi": "10.1080/00022470.1979.10470893",
+    "venue": "Journal of the Air Pollution Control Association",
+    "new": true
+   },
+   {
+    "title": "Estimating meteorological visibility range under foggy weather conditions: A deep learning approach",
+    "year": 2018,
+    "doi": "10.1016/j.procs.2018.10.139",
+    "venue": "Procedia Computer Science",
+    "new": true
+   },
+   {
+    "title": "Estimating Meteorological Visibility Using Cameras: A Probabilistic Model-Driven Approach",
+    "year": 2011,
+    "doi": "10.1007/978-3-642-19282-1_20",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Using visibility cameras to estimate atmospheric light extinction",
+    "year": 2011,
+    "doi": "10.1109/wacv.2011.5711556",
+    "venue": "Proceedings",
+    "new": true
+   },
+   {
+    "title": "Meteorology Visibility Estimation by Using Multi-Support Vector Regression Method",
+    "year": 2020,
+    "doi": "10.12720/jait.11.2.40-47",
+    "venue": "Journal of Advances in Information Technology",
+    "new": false
+   },
+   {
+    "title": "The comparison of visibility measurement between image-based visual range, human eye-based visual range, and meteorological optical range",
+    "year": 2018,
+    "doi": "10.1016/j.atmosenv.2018.07.020",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "Forecasting Atmospheric Visibility Using Auto Regressive Recurrent Neural Network",
+    "year": 2020,
+    "doi": "10.1109/iri49571.2020.00037",
+    "venue": "IEEE International Conference on Information Reuse and Integration (IRI)",
+    "new": true
+   },
+   {
+    "title": "A Transfer Learning Method for Meteorological Visibility Estimation Based on Feature Fusion Method",
+    "year": 2021,
+    "doi": "10.3390/app11030997",
+    "venue": "Applied Sciences",
+    "new": false
+   },
+   {
+    "title": "Visibility Forecast for Airport Operations by LSTM Neural Network",
+    "year": 2019,
+    "doi": "10.5220/0007308204660473",
+    "venue": "International Conference on Agents and Artificial Intelligence (ICAART)",
+    "new": true
+   },
+   {
+    "title": "AAGAN: Enhanced Single Image Dehazing With Attention-to-Attention Generative Adversarial Network",
+    "year": 2019,
+    "doi": "10.1109/access.2019.2957057",
+    "venue": "IEEE Access",
+    "new": false
+   },
+   {
+    "title": "A new visibility measurement system based on a black target and a comparative trial with visibility instruments",
+    "year": 2016,
+    "doi": "10.1016/j.atmosenv.2016.08.041",
+    "venue": "Atmospheric Environment",
+    "new": false
+   },
+   {
+    "title": "Single Image-Based Scene Visibility Estimation",
+    "year": 2019,
+    "doi": "10.1109/access.2019.2894658",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "A Method of Visibility Detection Based on the Transfer Learning",
+    "year": 2019,
+    "doi": "10.1175/jtech-d-19-0025.1",
+    "venue": "Journal of Atmospheric and Oceanic Technology",
+    "new": false
+   },
+   {
+    "title": "Nighttime Haze Removal with Glow Decomposition Using GAN",
+    "year": 2020,
+    "doi": "10.1007/978-3-030-41404-7_57",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Daytime visibility range monitoring through use of a roadside camera",
+    "year": 2008,
+    "doi": "10.1109/ivs.2008.4621200",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": true
+   },
+   {
+    "title": "DHCNN for Visibility Estimation in Foggy Weather Conditions",
+    "year": 2018,
+    "doi": "10.1109/scis-isis.2018.00050",
+    "venue": "Joint International Conference on Soft Computing and Intelligent Systems and International Symposium on Advanced Intelligent Systems (SCIS&ISIS)",
+    "new": false
+   },
+   {
+    "title": "Generative adversarial network-based atmospheric scattering model for image dehazing",
+    "year": 2020,
+    "doi": "10.1016/j.dcan.2020.08.003",
+    "venue": "Digital Communications and Networks",
+    "new": true
+   },
+   {
+    "title": "Quantification of atmospheric visibility with dual digital cameras during daytime and nighttime",
+    "year": 2013,
+    "doi": "10.5194/amt-6-2121-2013",
+    "venue": "Atmospheric measurement techniques",
+    "new": true
+   },
+   {
+    "title": "Estimation of optical attenuation in reduced visibility conditions in different environments across free space optics link",
+    "year": 2017,
+    "doi": "10.1049/iet-map.2016.0872",
+    "venue": "IET Microwaves Antennas & Propagation",
+    "new": true
+   },
+   {
+    "title": "Application of Offshore Visibility Forecast Based on Temporal Convolutional Network and Transfer Learning",
+    "year": 2020,
+    "doi": "10.1155/2020/8882279",
+    "venue": "Computational Intelligence and Neuroscience",
+    "new": false
+   },
+   {
+    "title": "Use of cameras for monitoring visibility impairment",
+    "year": 2017,
+    "doi": "10.1016/j.atmosenv.2017.12.005",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "A new model for daytime visibility index estimation fused average sobel gradient and dark channel ratio",
+    "year": 2013,
+    "doi": "10.1109/iccsnt.2013.6967074",
+    "venue": "International Conference on Computer Science and Network Technology (ICCSNT)",
+    "new": true
+   },
+   {
+    "title": "Learning Based Visibility Measuring with Images",
+    "year": 2011,
+    "doi": "10.1007/978-3-642-24965-5_80",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "The Visibility Measurement Based on Convolutional Neural Network",
+    "year": 2019,
+    "doi": "10.1109/icmo49322.2019.9026141",
+    "venue": "International Conference on Meteorology Observations (ICMO)",
+    "new": false
+   },
+   {
+    "title": "Error Analysis of Atmospheric Visibility Measurements Based on an Image Brightness Contrast Method",
+    "year": 2020,
+    "doi": "10.1109/access.2020.2978941",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "Visibility Loss Detection for Video Camera Using Deep Convolutional Neural Networks",
+    "year": 2018,
+    "doi": "10.1007/978-3-030-01818-4_43",
+    "venue": "Advances in intelligent systems and computing",
+    "new": true
+   },
+   {
+    "title": "Multi-step LSTM Prediction Model for Visibility Prediction",
+    "year": 2020,
+    "doi": "10.1109/ijcnn48605.2020.9206744",
+    "venue": "International Joint Conference on Neural Networks (IJCNN)",
+    "new": true
+   },
+   {
+    "title": "A field experiment on contrast reduction law",
+    "year": 1994,
+    "doi": "10.1016/1352-2310(94)90248-8",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "Research on Visibility Forecast Based on LSTM Neural Network",
+    "year": 2019,
+    "doi": "10.1007/978-981-13-7123-3_64",
+    "venue": "Lecture notes in electrical engineering",
+    "new": true
+   },
+   {
+    "title": "Daytime Visibility Measurement with Camera during Spring in Qingdao",
+    "year": 2013,
+    "doi": "10.4028/www.scientific.net/amm.321-324.656",
+    "venue": "Applied Mechanics and Materials",
+    "new": true
+   },
+   {
+    "title": "End-to-end image dehazing via dual principles of discriminativeness",
+    "year": 2019,
+    "doi": "10.1117/12.2539974",
+    "venue": "International Conference on Digital Image Processing",
+    "new": true
+   },
+   {
+    "title": "Generative Adversarial Networks",
+    "year": 2014,
+    "doi": "10.48550/arxiv.1406.2661",
+    "venue": "neural information processing systems",
+    "new": true
+   },
+   {
+    "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+    "year": 2022,
+    "doi": "10.1109/cvpr52688.2022.00564",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "DW-GAN: A Discrete Wavelet Transform GAN for NonHomogeneous Dehazing",
+    "year": 2021,
+    "doi": "10.1109/cvprw53098.2021.00029",
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+    "new": true
+   },
+   {
+    "title": "Frequency-Oriented Efficient Transformer for All-in-One Weather-Degraded Image Restoration",
+    "year": 2023,
+    "doi": "10.1109/tcsvt.2023.3299324",
+    "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+    "new": true
+   },
+   {
+    "title": "Visibility classification and influencing-factors analysis of airport: A deep learning approach",
+    "year": 2022,
+    "doi": "10.1016/j.atmosenv.2022.119085",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "TMS-GAN: A Twofold Multi-Scale Generative Adversarial Network for Single Image Dehazing",
+    "year": 2021,
+    "doi": "10.1109/tcsvt.2021.3097713",
+    "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+    "new": true
+   },
+   {
+    "title": "Let You See in Haze and Sandstorm: Two-in-One Low-Visibility Enhancement Network",
+    "year": 2023,
+    "doi": "10.1109/tim.2023.3304668",
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "new": false
+   },
+   {
+    "title": "A Highway Traffic Image Enhancement Algorithm Based on Improved GAN in Complex Weather Conditions",
+    "year": 2023,
+    "doi": "10.1109/tits.2023.3258063",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "new": true
+   },
+   {
+    "title": "FogNet: A multiscale 3D CNN with double-branch dense block and attention mechanism for fog prediction",
+    "year": 2021,
+    "doi": "10.1016/j.mlwa.2021.100038",
+    "venue": "Machine Learning with Applications",
+    "new": false
+   },
+   {
+    "title": "A Modified RNN-Based Deep Learning Method for Prediction of Atmospheric Visibility",
+    "year": 2023,
+    "doi": "10.3390/rs15030553",
+    "venue": "Remote Sensing",
+    "new": false
+   },
+   {
+    "title": "DMRVisNet: Deep Multihead Regression Network for Pixel-Wise Visibility Estimation Under Foggy Weather",
+    "year": 2022,
+    "doi": "10.1109/tits.2022.3180229",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "new": false
+   },
+   {
+    "title": "MSTFDN: Multi-scale transformer fusion dehazing network",
+    "year": 2022,
+    "doi": "10.1007/s10489-022-03674-2",
+    "venue": "Applied Intelligence",
+    "new": true
+   },
+   {
+    "title": "Atmospheric visibility estimation: a review of deep learning approach",
+    "year": 2023,
+    "doi": "10.1007/s11042-023-16855-z",
+    "venue": "Multimedia Tools and Applications",
+    "new": false
+   },
+   {
+    "title": "Unpaired Image Dehazing With Physical-Guided Restoration and Depth-Guided Refinement",
+    "year": 2022,
+    "doi": "10.1109/lsp.2022.3147434",
+    "venue": "IEEE Signal Processing Letters",
+    "new": true
+   },
+   {
+    "title": "A Novel Transformer-Based Attention Network for Image Dehazing",
+    "year": 2022,
+    "doi": "10.3390/s22093428",
+    "venue": "Sensors",
+    "new": true
+   },
+   {
+    "title": "An efficient image dahazing using Googlenet based convolution neural networks",
+    "year": 2022,
+    "doi": "10.1007/s11042-022-13222-2",
+    "venue": "Multimedia Tools and Applications",
+    "new": true
+   },
+   {
+    "title": "MACGAN: An All-in-One Image Restoration Under Adverse Conditions Using Multidomain Attention-Based Conditional GAN",
+    "year": 2023,
+    "doi": "10.1109/access.2023.3289591",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "A Method for Mining Granger Causality Relationship on Atmospheric Visibility",
+    "year": 2021,
+    "doi": "10.1145/3447681",
+    "venue": "ACM Transactions on Knowledge Discovery from Data",
+    "new": true
+   },
+   {
+    "title": "Toward visual quality enhancement of dehazing effect with improved Cycle-GAN",
+    "year": 2022,
+    "doi": "10.1007/s00521-022-07964-1",
+    "venue": "Neural Computing and Applications",
+    "new": true
+   },
+   {
+    "title": "STCN-Net: A Novel Multi-Feature Stream Fusion Visibility Estimation Approach",
+    "year": 2022,
+    "doi": "10.1109/access.2022.3218456",
+    "venue": "IEEE Access",
+    "new": false
+   },
+   {
+    "title": "Single Encoder and Decoder-Based Transformer Fusion with Deep Residual Attention for Restoration of Degraded Images and Clear Visualization in Adverse Weather Conditions",
+    "year": 2023,
+    "doi": "10.1007/s13369-023-08342-2",
+    "venue": "Arabian Journal for Science and Engineering",
+    "new": true
+   },
+   {
+    "title": "Adaptive Deep Learning Detection Model for Multi-Foggy Images.",
+    "year": 2022,
+    "doi": "10.9781/ijimai.2022.11.008",
+    "venue": "International Journal of Interactive Multimedia and Artificial Intelligence",
+    "new": true
+   },
+   {
+    "title": "Spatio-Temporal Network for Sea Fog Forecasting",
+    "year": 2022,
+    "doi": "10.3390/su142316163",
+    "venue": "Sustainability",
+    "new": true
+   },
+   {
+    "title": "Forecast Analysis of Visibility for Airport Operations with Deep Learning Techniques",
+    "year": 2023,
+    "doi": "10.1109/ccwc57344.2023.10099100",
+    "venue": "IEEE Annual Computing and Communication Workshop and Conference (CCWC)",
+    "new": true
+   },
+   {
+    "title": "An End-to-End Traffic Visibility Regression Algorithm",
+    "year": 2021,
+    "doi": "10.1109/access.2021.3101323",
+    "venue": "IEEE Access",
+    "new": false
+   },
+   {
+    "title": "Retrieval of Multiple Atmospheric Environmental Parameters From Images With Deep Learning",
+    "year": 2022,
+    "doi": "10.1109/lgrs.2022.3149045",
+    "venue": "IEEE Geoscience and Remote Sensing Letters",
+    "new": true
+   },
+   {
+    "title": "Development of Two-Dimensional Visibility Estimation Model Using Machine Learning: Preliminary Results for South Korea",
+    "year": 2022,
+    "doi": "10.3390/atmos13081233",
+    "venue": "Atmosphere",
+    "new": true
+   },
+   {
+    "title": "Aviation visibility forecasting by integrating Convolutional Neural Network and long short-term memory network",
+    "year": 2023,
+    "doi": "10.3233/jifs-230483",
+    "venue": "Journal of Intelligent & Fuzzy Systems",
+    "new": true
+   },
+   {
+    "title": "Visibility estimation via deep label distribution learning in cloud environment",
+    "year": 2021,
+    "doi": "10.1186/s13677-021-00261-7",
+    "venue": "Journal of Cloud Computing Advances Systems and Applications",
+    "new": false
+   },
+   {
+    "title": "Research on the usability of different machine learning methods in visibility forecasting",
+    "year": 2021,
+    "doi": "10.20937/atm.53053",
+    "venue": "Atmósfera",
+    "new": true
+   },
+   {
+    "title": "Estimating the visibility in foggy weather based on meteorological and video data: A Recurrent Neural Network approach",
+    "year": 2022,
+    "doi": "10.1049/sil2.12164",
+    "venue": "IET Signal Processing",
+    "new": false
+   },
+   {
+    "title": "FA-GAN: a feature attention GAN with fusion discriminator for non-homogeneous dehazing",
+    "year": 2022,
+    "doi": "10.1007/s11760-021-02075-1",
+    "venue": "Signal Image and Video Processing",
+    "new": true
+   },
+   {
+    "title": "Visibility Prediction of Plateau Airport Based on LSTM",
+    "year": 2021,
+    "doi": "10.1109/iaeac50856.2021.9391060",
+    "venue": "IEEE Advanced Information Technology, Electronic and Automation Control Conference (IAEAC)",
+    "new": true
+   },
+   {
+    "title": "A deep learning model to detect foggy images for vision enhancement",
+    "year": 2023,
+    "doi": "10.1080/13682199.2023.2185429",
+    "venue": "The Imaging Science Journal",
+    "new": false
+   },
+   {
+    "title": "Efficient Deep Learning Methods for Automated Visibility Estimation at Airports",
+    "year": 2022,
+    "doi": "10.1109/ki55792.2022.9925938",
+    "venue": "Cybernetics & Informatics (K&I)",
+    "new": false
+   },
+   {
+    "title": "Atmospheric Visibility Image-Based System for Instrument Meteorological Conditions Estimation: A Deep Learning Approach",
+    "year": 2022,
+    "doi": "10.1109/wincom55661.2022.9966454",
+    "venue": "International Conference on Wireless Networks and Mobile Communications (WINCOM)",
+    "new": false
+   },
+   {
+    "title": "FGS-Net: A Visibility Estimation Method Based on Statistical Feature Stream in Fog Area",
+    "year": 2023,
+    "doi": "10.21203/rs.3.rs-2284950/v1",
+    "venue": "Research Square",
+    "new": false
+   },
+   {
+    "title": "Dehazing optically haze images with AlexNet-FNN",
+    "year": 2023,
+    "doi": "10.1007/s12596-023-01156-3",
+    "venue": "Journal of Optics",
+    "new": false
+   },
+   {
+    "title": "Time-Frequency Domain Variation Analysis and LSTM Forecasting of Regional Visibility in the China Region Based on GSOD Station Data",
+    "year": 2023,
+    "doi": "10.3390/atmos14071072",
+    "venue": "Atmosphere",
+    "new": true
+   },
+   {
+    "title": "Attention based Long Short-Term Memory Network for Coastal Visibility Forecast",
+    "year": 2022,
+    "doi": "10.1109/ccis57298.2022.10016374",
+    "venue": "IEEE International Conference on Cloud Computing and Intelligence Systems (CCIS)",
+    "new": true
+   },
+   {
+    "title": "Efficient Resnet Model for Atmospheric Visibility Classification",
+    "year": 2021,
+    "doi": "10.1109/gcat52182.2021.9587701",
+    "venue": "IEEE Global Conference for Advancement in Technology (GCAT)",
+    "new": false
+   },
+   {
+    "title": "Ordinal Relation and Relative Learning for Foggy Image Visibility Detection",
+    "year": 2020,
+    "doi": "10.3724/sp.j.1089.2020.18250",
+    "venue": "Journal of Computer-Aided Design & Computer Graphics",
+    "new": false
+   },
+   {
+    "title": "LSTM-Based Visibility Detection for Airport Images in Time Series",
+    "year": 2021,
+    "doi": "10.23919/ccc52363.2021.9550626",
+    "venue": "Chinese Control Conference (CCC)",
+    "new": true
+   },
+   {
+    "title": "Inferring the level of visibility from hazy images",
+    "year": 2020,
+    "doi": "10.1504/ijbidm.2020.104739",
+    "venue": "International Journal of Business Intelligence and Data Mining",
+    "new": true
+   },
+   {
+    "title": "Research on Airport Target Recognition under Low-Visibility Condition Based on Transfer Learning",
+    "year": 2021,
+    "doi": "10.1155/2021/9979630",
+    "venue": "International Journal of Aerospace Engineering",
+    "new": false
+   },
+   {
+    "title": "Multi-Modal Visibility Improvement under Abnormal Weather Conditions using Contextual Conditional GAN",
+    "year": 2021,
+    "doi": "10.1109/icrai54018.2021.9651370",
+    "venue": "International Conference on Robotics and Automation in Industry (ICRAI)",
+    "new": true
+   },
+   {
+    "title": "Comparative Analysis of Instrumental and Manual Visibility Observations at Xiamen Airport and the Influence of Relative Humidity",
+    "year": 2023,
+    "doi": "10.3390/app13179514",
+    "venue": "Applied Sciences",
+    "new": true
+   },
+   {
+    "title": "Visibility Analysis Based on Deep Learning",
+    "year": 2022,
+    "doi": "10.5954/icarob.2022.os11-8",
+    "venue": "Proceedings of International Conference on Artificial Life and Robotics",
+    "new": true
+   },
+   {
+    "title": "DeepViss: For Camera Image-Based Visibility Estimation Using Atmospheric Chemical Sensor",
+    "year": 2023,
+    "doi": "10.1109/cai54212.2023.00049",
+    "venue": "IEEE Conference on Artificial Intelligence (CAI)",
+    "new": false
+   },
+   {
+    "title": "Air Visibility Detection Based on Convolutional Neural Networks",
+    "year": 2022,
+    "doi": "10.1109/icmsp55950.2022.9859125",
+    "venue": "International Conference on Intelligent Control, Measurement and Signal Processing (ICMSP)",
+    "new": false
+   },
+   {
+    "title": "NightHazeFormer: Single Nighttime Haze Removal Using Prior Query Transformer",
+    "year": 2023,
+    "doi": "10.1145/3581783.3611744",
+    "venue": "ACM International Conference on Multimedia (ACM MM)",
+    "new": true
+   },
+   {
+    "title": "Visibility forecast in Jiangsu province based on the GCN-GRU model",
+    "year": 2024,
+    "doi": "10.1038/s41598-024-61572-8",
+    "venue": "Scientific Reports",
+    "new": true
+   },
+   {
+    "title": "GAN-Based Controllable Image Data Augmentation in Low-Visibility Conditions for Improved Roadside Traffic Perception",
+    "year": 2024,
+    "doi": "10.1109/tce.2024.3387557",
+    "venue": "IEEE Transactions on Consumer Electronics",
+    "new": true
+   },
+   {
+    "title": "Efficient prediction of runway visual range by using a hybrid CNN-LSTM network architecture for aviation services",
+    "year": 2023,
+    "doi": "10.1007/s00704-023-04751-3",
+    "venue": "Theoretical and Applied Climatology",
+    "new": true
+   },
+   {
+    "title": "ABCNet: A comprehensive highway visibility prediction model based on attention, Bi-LSTM and CNN",
+    "year": 2024,
+    "doi": "10.3934/mbe.2024194",
+    "venue": "Mathematical Biosciences & Engineering",
+    "new": false
+   },
+   {
+    "title": "ATCNet: A Novel Approach for Predicting Highway Visibility Using Attention-Enhanced Transformer–Capsule Networks",
+    "year": 2024,
+    "doi": "10.3390/electronics13050920",
+    "venue": "Electronics",
+    "new": false
+   },
+   {
+    "title": "Classification and removal of hazy images based on a transmission fusion strategy using the Alexnet network",
+    "year": 2024,
+    "doi": "10.33640/2405-609x.3356",
+    "venue": "Karbala International Journal of Modern Science",
+    "new": true
+   },
+   {
+    "title": "DHFormer: A Vision Transformer-Based Attention Module for Image Dehazing",
+    "year": 2024,
+    "doi": "10.1007/978-3-031-58181-6_13",
+    "venue": "Communications in computer and information science",
+    "new": true
+   },
+   {
+    "title": "DC-GAN with feature attention for single image dehazing",
+    "year": 2023,
+    "doi": "10.1007/s11760-023-02877-5",
+    "venue": "Signal Image and Video Processing",
+    "new": true
+   },
+   {
+    "title": "Atmospheric Visibility and Cloud Ceiling Predictions With Hybrid IIS-LSTM Integrated Model: Case Studies for Fiji’s Aviation Industry",
+    "year": 2024,
+    "doi": "10.1109/access.2024.3401091",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "Artificial Intelligence-Based Detection of Light Points: An Aid for Night-Time Visibility Observations",
+    "year": 2024,
+    "doi": "10.3390/atmos15080890",
+    "venue": "Atmosphere",
+    "new": true
+   },
+   {
+    "title": "FogNet-v2.0: Explainable Physics-Informed Vision Transformer for Coastal Fog Forecasting",
+    "year": 2024,
+    "doi": "10.22541/essoar.172191653.32706065/v1",
+    "venue": "ESS Open Archive",
+    "new": false
+   },
+   {
+    "title": "Enhancing Multispectral Vision: A GAN-Based Dehazing Framework for Improved Image Clarity",
+    "year": 2024,
+    "doi": "10.1145/3665065.3665087",
+    "venue": "International Conference on Intelligent Systems, Metaheuristics & Swarm Intelligence (ISMSI)",
+    "new": true
+   },
+   {
+    "title": "Coastal Sea Fog Detection Based on Multi-channel Fusion Transformer",
+    "year": 2024,
+    "doi": "10.1109/piers62282.2024.10618208",
+    "venue": "Photonics & Electromagnetics Research Symposium (PIERS)",
+    "new": true
+   }
+  ],
+  "forward": [
+   {
+    "title": "DeepAQI: A Vision-Based EfficientNet Framework for Air Quality Index Prediction from Environmental Metadata",
+    "year": 2026,
+    "doi": "10.21203/rs.3.rs-9062054/v1",
+    "venue": "Research Square",
+    "new": true
+   },
+   {
+    "title": "Artificial Intelligence-Based Methods and Algorithms in Fog and Atmospheric Low-Visibility Forecasting",
+    "year": 2025,
+    "doi": "10.3390/atmos16091073",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "An image-based visibility detection method for haze and foggy weather based on dark channel prior",
+    "year": 2026,
+    "doi": "10.1117/12.3101561",
+    "venue": "International Conference on Frontiers of Traffic and Transportation Engineering (FTTE)",
+    "new": true
+   },
+   {
+    "title": "A hybrid deep learning framework for image-based visibility and runway visual range estimation for aviation services",
+    "year": 2026,
+    "doi": "10.1016/j.jastp.2026.106762",
+    "venue": "Journal of Atmospheric and Solar-Terrestrial Physics",
+    "new": false
+   },
+   {
+    "title": "Cost-effective and scalable urban air quality monitoring using image-based deep learning",
+    "year": 2026,
+    "doi": "10.1038/s41598-026-47424-7",
+    "venue": "Scientific Reports",
+    "new": true
+   },
+   {
+    "title": "Validation of a 10-meter wind in simulating a dust event in northwestern Iran mountains (October 28–31, 2017)",
+    "year": 2025,
+    "doi": "10.1016/j.aeolia.2025.101002",
+    "venue": "Aeolian Research",
+    "new": true
+   },
+   {
+    "title": "Scenario-Adaptive Visibility Level Retrieval via Multi-Source Synergy: Enhancing Physical Traceability and Scene Decoupling Within a Tree-Routed TabPFN Framework",
+    "year": 2026,
+    "doi": "10.3390/rs18091307",
+    "venue": "Remote Sensing",
+    "new": true
+   },
+   {
+    "title": "Hybrid Deep Learning and Bayesian Framework for Long-Term Fog Forecasting: A Case Study at Lucknow Airport in the Indo-Gangetic Plains",
+    "year": 2026,
+    "doi": "10.30564/jasr.v9i2.13144",
+    "venue": "Journal of Atmospheric Science Research",
+    "new": true
+   },
+   {
+    "title": "红外遥感与气象融合的低能见度跨时效概率预报",
+    "year": 2026,
+    "doi": "10.3788/lop260557",
+    "venue": "Laser & Optoelectronics Progress",
+    "new": false
+   },
+   {
+    "title": "Through the Fog: Unmasking Environmental, Safety, and Health Risks",
+    "year": 2026,
+    "doi": "10.1007/978-3-032-22834-5_24",
+    "venue": "Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",
+    "new": true
+   },
+   {
+    "title": "A visibility transmissometer based on light intensity monitoring",
+    "year": 2026,
+    "doi": "10.1063/5.0339961",
+    "venue": "Review of Scientific Instruments",
+    "new": true
+   },
+   {
+    "title": "Spatial Generalization of Cloud Base Height Prediction for Ceilometer-Limited Airports Using Clean LOSO, Feature-Only Semi-LOSO, and Local Learning",
+    "year": 2026,
+    "doi": "10.1109/aims71270.2026.11712716",
+    "venue": "IEEE International Conference on Artificial Intelligence and Mechatronics Systems (AIMS)",
+    "new": true
+   },
+   {
+    "title": "Road-Scene Visibility Estimation Based on ResNet-18 Dual-Branch Enhanced Gated Fusion",
+    "year": 2026,
+    "doi": "10.1109/iccnea70678.2026.11722302",
+    "venue": "International Conference on Computer Network, Electronic and Automation (ICCNEA)",
+    "new": false
+   },
+   {
+    "title": "Machine Learning–Based Intelligent Fog Detection and Adaptive Power Control in Free Space Optical Communication Systems",
+    "year": 2026,
+    "doi": "10.1109/jphot.2026.3749383",
+    "venue": "IEEE photonics journal",
+    "new": true
+   },
+   {
+    "title": "Edge-Deployable CNN for UAV Visibility Proxy Classification with Reliability Evaluation",
+    "year": 2026,
+    "doi": "10.1109/icact70625.2026.11748809",
+    "venue": null,
+    "new": false
+   }
+  ]
+ },
+ "0063": {
+  "title": "Atmospheric visibility estimation: a review of deep learning approach",
+  "n_refs": 59,
+  "n_back": 59,
+  "n_fwd": 25,
+  "backward": [
+   {
+    "title": "Deep Residual Learning for Image Recognition",
+    "year": 2016,
+    "doi": "10.1109/cvpr.2016.90",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Attention Is All You Need",
+    "year": 2017,
+    "doi": "10.48550/arxiv.1706.03762",
+    "venue": "neural information processing systems",
+    "new": true
+   },
+   {
+    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+    "year": 2014,
+    "doi": "10.48550/arxiv.1409.1556",
+    "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+    "new": true
+   },
+   {
+    "title": "ImageNet classification with deep convolutional neural networks",
+    "year": 2017,
+    "doi": "10.1145/3065386",
+    "venue": "Communications of the ACM",
+    "new": true
+   },
+   {
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "year": 2020,
+    "doi": "10.48550/arxiv.2010.11929",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Densely Connected Convolutional Networks",
+    "year": 2017,
+    "doi": "10.1109/cvpr.2017.243",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Preferred Reporting Items for Systematic Reviews and Meta-Analyses: The PRISMA Statement",
+    "year": 2009,
+    "doi": "10.7326/0003-4819-151-4-200908180-00135",
+    "venue": "Annals of Internal Medicine",
+    "new": true
+   },
+   {
+    "title": "DehazeNet: An End-to-End System for Single Image Haze Removal",
+    "year": 2016,
+    "doi": "10.1109/tip.2016.2598681",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "A survey of transformers",
+    "year": 2022,
+    "doi": "10.1016/j.aiopen.2022.10.001",
+    "venue": "AI Open",
+    "new": true
+   },
+   {
+    "title": "Deep Learning for Air Quality Forecasts: a Review",
+    "year": 2020,
+    "doi": "10.1007/s40726-020-00159-z",
+    "venue": "Current Pollution Reports",
+    "new": true
+   },
+   {
+    "title": "A short-term wind speed prediction method utilizing novel hybrid deep learning algorithms to correct numerical weather forecasting",
+    "year": 2022,
+    "doi": "10.1016/j.apenergy.2022.118777",
+    "venue": "Applied Energy",
+    "new": true
+   },
+   {
+    "title": "Deep Learning for Improving Numerical Weather Prediction of Heavy Rainfall",
+    "year": 2022,
+    "doi": "10.1029/2021ms002765",
+    "venue": "Journal of Advances in Modeling Earth Systems",
+    "new": true
+   },
+   {
+    "title": "Improved visibility of road scene images under heterogeneous fog",
+    "year": 2010,
+    "doi": "10.1109/ivs.2010.5548128",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": true
+   },
+   {
+    "title": "Visibility classification and influencing-factors analysis of airport: A deep learning approach",
+    "year": 2022,
+    "doi": "10.1016/j.atmosenv.2022.119085",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "Relative CNN-RNN: Learning Relative Atmospheric Visibility From Images",
+    "year": 2018,
+    "doi": "10.1109/tip.2018.2857219",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "VisNet: Deep Convolutional Neural Networks for Forecasting Atmospheric Visibility",
+    "year": 2019,
+    "doi": "10.3390/s19061343",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "The Application of Deep Learning in Airport Visibility Forecast",
+    "year": 2017,
+    "doi": "10.4236/acs.2017.73023",
+    "venue": "Atmospheric and Climate Sciences",
+    "new": true
+   },
+   {
+    "title": "Visibility as a proxy for air quality in East Africa",
+    "year": 2020,
+    "doi": "10.1088/1748-9326/ab8b12",
+    "venue": "Environmental Research Letters",
+    "new": true
+   },
+   {
+    "title": "A Neural network approach to visibility range estimation under foggy weather conditions",
+    "year": 2017,
+    "doi": "10.1016/j.procs.2017.08.304",
+    "venue": "Procedia Computer Science",
+    "new": false
+   },
+   {
+    "title": "A model-driven approach to estimate atmospheric visibility with ordinary cameras",
+    "year": 2011,
+    "doi": "10.1016/j.atmosenv.2011.06.053",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "Meteorological Visibility Evaluation on Webcam Weather Image Using Deep Learning Features",
+    "year": 2017,
+    "doi": "10.7763/ijcte.2017.v9.1186",
+    "venue": "International Journal of Computer Theory and Engineering",
+    "new": false
+   },
+   {
+    "title": "Estimating meteorological visibility range under foggy weather conditions: A deep learning approach",
+    "year": 2018,
+    "doi": "10.1016/j.procs.2018.10.139",
+    "venue": "Procedia Computer Science",
+    "new": true
+   },
+   {
+    "title": "Visibility Prediction over South Korea Based on Random Forest",
+    "year": 2021,
+    "doi": "10.3390/atmos12050552",
+    "venue": "Atmosphere",
+    "new": true
+   },
+   {
+    "title": "DMRVisNet: Deep Multihead Regression Network for Pixel-Wise Visibility Estimation Under Foggy Weather",
+    "year": 2022,
+    "doi": "10.1109/tits.2022.3180229",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "new": false
+   },
+   {
+    "title": "Impact of reduced visibility from fog on traffic sign detection",
+    "year": 2014,
+    "doi": "10.1109/ivs.2014.6856535",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": false
+   },
+   {
+    "title": "Machine learning based visibility estimation to ensure safer navigation in strait of Istanbul",
+    "year": 2021,
+    "doi": "10.1016/j.apor.2021.102693",
+    "venue": "Applied Ocean Research",
+    "new": true
+   },
+   {
+    "title": "Meteorology Visibility Estimation by Using Multi-Support Vector Regression Method",
+    "year": 2020,
+    "doi": "10.12720/jait.11.2.40-47",
+    "venue": "Journal of Advances in Information Technology",
+    "new": false
+   },
+   {
+    "title": "Estimating ambient visibility in the presence of fog: a deep convolutional neural network approach",
+    "year": 2019,
+    "doi": "10.1007/s00779-019-01334-w",
+    "venue": "Personal and Ubiquitous Computing",
+    "new": true
+   },
+   {
+    "title": "Application of convolutional neural networks for visibility estimation of CCTV images",
+    "year": 2018,
+    "doi": "10.1109/icoin.2018.8343247",
+    "venue": "International Conference on Information Networking",
+    "new": false
+   },
+   {
+    "title": "Forecasting Atmospheric Visibility Using Auto Regressive Recurrent Neural Network",
+    "year": 2020,
+    "doi": "10.1109/iri49571.2020.00037",
+    "venue": "IEEE International Conference on Information Reuse and Integration (IRI)",
+    "new": true
+   },
+   {
+    "title": "A Transfer Learning Method for Meteorological Visibility Estimation Based on Feature Fusion Method",
+    "year": 2021,
+    "doi": "10.3390/app11030997",
+    "venue": "Applied Sciences",
+    "new": false
+   },
+   {
+    "title": "A Pre-Trained Vs Fine-Tuning Methodology in Transfer Learning",
+    "year": 2021,
+    "doi": "10.1088/1742-6596/1947/1/012028",
+    "venue": "Journal of Physics Conference Series",
+    "new": true
+   },
+   {
+    "title": "Visibility Forecast for Airport Operations by LSTM Neural Network",
+    "year": 2019,
+    "doi": "10.5220/0007308204660473",
+    "venue": "International Conference on Agents and Artificial Intelligence (ICAART)",
+    "new": true
+   },
+   {
+    "title": "Single Image-Based Scene Visibility Estimation",
+    "year": 2019,
+    "doi": "10.1109/access.2019.2894658",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "A Method of Visibility Detection Based on the Transfer Learning",
+    "year": 2019,
+    "doi": "10.1175/jtech-d-19-0025.1",
+    "venue": "Journal of Atmospheric and Oceanic Technology",
+    "new": false
+   },
+   {
+    "title": "DHCNN for Visibility Estimation in Foggy Weather Conditions",
+    "year": 2018,
+    "doi": "10.1109/scis-isis.2018.00050",
+    "venue": "Joint International Conference on Soft Computing and Intelligent Systems and International Symposium on Advanced Intelligent Systems (SCIS&ISIS)",
+    "new": false
+   },
+   {
+    "title": "Multimodal Deep Fusion Network for Visibility Assessment With a Small Training Dataset",
+    "year": 2020,
+    "doi": "10.1109/access.2020.3031283",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "An End-to-End Traffic Visibility Regression Algorithm",
+    "year": 2021,
+    "doi": "10.1109/access.2021.3101323",
+    "venue": "IEEE Access",
+    "new": false
+   },
+   {
+    "title": "Real-time fog visibility range estimation for autonomous driving applications",
+    "year": 2020,
+    "doi": "10.1109/itsc45102.2020.9294740",
+    "venue": "IEEE International Conference on Intelligent Transportation Systems (ITSC)",
+    "new": false
+   },
+   {
+    "title": "Visibility estimation via deep label distribution learning in cloud environment",
+    "year": 2021,
+    "doi": "10.1186/s13677-021-00261-7",
+    "venue": "Journal of Cloud Computing Advances Systems and Applications",
+    "new": false
+   },
+   {
+    "title": "Experimental Evaluation of PSO Based Transfer Learning Method for Meteorological Visibility Estimation",
+    "year": 2021,
+    "doi": "10.3390/atmos12070828",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Automatic Sea Fog Detection and Estimation of Visibility Distance on CCTV",
+    "year": 2018,
+    "doi": "10.2112/si85-177.1",
+    "venue": "Journal of Coastal Research",
+    "new": false
+   },
+   {
+    "title": "Air Visibility Prediction Based on Multiple Models",
+    "year": 2018,
+    "doi": "10.1109/cyber.2018.8688062",
+    "venue": "IEEE International Conference on Cyber Technology in Automation, Control, and Intelligent Systems",
+    "new": true
+   },
+   {
+    "title": "An Atmospheric Visibility Grading Method Based on Ensemble Learning and Stochastic Weight Average",
+    "year": 2021,
+    "doi": "10.3390/atmos12070869",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Comparison of Visual Features for Image-Based Visibility Detection",
+    "year": 2022,
+    "doi": "10.1175/jtech-d-21-0170.1",
+    "venue": "Journal of Atmospheric and Oceanic Technology",
+    "new": false
+   },
+   {
+    "title": "The Visibility Measurement Based on Convolutional Neural Network",
+    "year": 2019,
+    "doi": "10.1109/icmo49322.2019.9026141",
+    "venue": "International Conference on Meteorology Observations (ICMO)",
+    "new": false
+   },
+   {
+    "title": "Using Atmospheric Visibility to Assess the Effects of Air Pollution on Hospital Admissions for Respiratory Diseases",
+    "year": 2016,
+    "doi": "10.4209/aaqr.2016.03.0111",
+    "venue": "Aerosol and Air Quality Research",
+    "new": true
+   },
+   {
+    "title": "Comparison of Different Machine and Deep Learning Techniques to Predict Air Quality Index: A Case of Kocaeli Province",
+    "year": 2021,
+    "doi": "10.1109/siu53274.2021.9477936",
+    "venue": "Signal Processing and Communications Applications Conference (SIU)",
+    "new": true
+   },
+   {
+    "title": "Efficient Resnet Model for Atmospheric Visibility Classification",
+    "year": 2021,
+    "doi": "10.1109/gcat52182.2021.9587701",
+    "venue": "IEEE Global Conference for Advancement in Technology (GCAT)",
+    "new": false
+   },
+   {
+    "title": "Visibility detection of single image in foggy days based on Fourier transform and convolutional neural network",
+    "year": 2022,
+    "doi": "10.1117/12.2638782",
+    "venue": "International Conference on Applied Mathematics, Modelling and Intelligent Computing (CAMMIC)",
+    "new": false
+   },
+   {
+    "title": "Deep learning models for visibility forecasting using climatological data",
+    "year": 2022,
+    "doi": "10.1016/j.ijforecast.2022.03.009",
+    "venue": "International Journal of Forecasting",
+    "new": true
+   },
+   {
+    "title": "Estimation of the Visibility in Seoul, South Korea, Based on Particulate Matter and Weather Data, Using Machine-learning Algorithm",
+    "year": 2022,
+    "doi": "10.4209/aaqr.220125",
+    "venue": "Aerosol and Air Quality Research",
+    "new": true
+   },
+   {
+    "title": "STCN-Net: A Novel Multi-Feature Stream Fusion Visibility Estimation Approach",
+    "year": 2022,
+    "doi": "10.1109/access.2022.3218456",
+    "venue": "IEEE Access",
+    "new": false
+   },
+   {
+    "title": "Forecast Analysis of Visibility for Airport Operations with Deep Learning Techniques",
+    "year": 2023,
+    "doi": "10.1109/ccwc57344.2023.10099100",
+    "venue": "IEEE Annual Computing and Communication Workshop and Conference (CCWC)",
+    "new": true
+   },
+   {
+    "title": "VISOR-NET: Visibility Estimation Based on Deep Ordinal Relative Learning under Discrete-Level Labels",
+    "year": 2022,
+    "doi": "10.3390/s22166227",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "Estimating the visibility in foggy weather based on meteorological and video data: A Recurrent Neural Network approach",
+    "year": 2022,
+    "doi": "10.1049/sil2.12164",
+    "venue": "IET Signal Processing",
+    "new": false
+   },
+   {
+    "title": "Deep Quantified Visibility Estimation for Traffic Image",
+    "year": 2022,
+    "doi": "10.3390/atmos14010061",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Atmospheric Visibility Image-Based System for Instrument Meteorological Conditions Estimation: A Deep Learning Approach",
+    "year": 2022,
+    "doi": "10.1109/wincom55661.2022.9966454",
+    "venue": "International Conference on Wireless Networks and Mobile Communications (WINCOM)",
+    "new": false
+   },
+   {
+    "title": "FGS-Net: A Visibility Estimation Method Based on Statistical Feature Stream in Fog Area",
+    "year": 2023,
+    "doi": "10.21203/rs.3.rs-2284950/v1",
+    "venue": "Research Square",
+    "new": false
+   }
+  ],
+  "forward": [
+   {
+    "title": "DeepAQI: A Vision-Based EfficientNet Framework for Air Quality Index Prediction from Environmental Metadata",
+    "year": 2026,
+    "doi": "10.21203/rs.3.rs-9062054/v1",
+    "venue": "Research Square",
+    "new": true
+   },
+   {
+    "title": "KCS-YOLO: An Improved Algorithm for Traffic Light Detection under Low Visibility Conditions",
+    "year": 2024,
+    "doi": "10.3390/machines12080557",
+    "venue": "Machines",
+    "new": false
+   },
+   {
+    "title": "Challenges and prospects of artificial intelligence in aviation: a bibliometric study",
+    "year": 2024,
+    "doi": "10.1016/j.dsm.2024.11.001",
+    "venue": "Data Science and Management",
+    "new": true
+   },
+   {
+    "title": "Artificial Intelligence-Based Methods and Algorithms in Fog and Atmospheric Low-Visibility Forecasting",
+    "year": 2025,
+    "doi": "10.3390/atmos16091073",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Estimation of atmospheric visibility by deep learning model using multimodal dataset",
+    "year": 2025,
+    "doi": "10.1016/j.knosys.2025.114732",
+    "venue": "Knowledge-Based Systems",
+    "new": false
+   },
+   {
+    "title": "A hybrid deep learning framework for image-based visibility and runway visual range estimation for aviation services",
+    "year": 2026,
+    "doi": "10.1016/j.jastp.2026.106762",
+    "venue": "Journal of Atmospheric and Solar-Terrestrial Physics",
+    "new": false
+   },
+   {
+    "title": "Seasonality of dust haze over Northern Africa and its predictability in multi-model ensemble forecasts",
+    "year": 2026,
+    "doi": "10.1007/s11869-026-01943-4",
+    "venue": "Air Quality Atmosphere & Health",
+    "new": true
+   },
+   {
+    "title": "Seeing through the veil: blue-light filtering and peak contrast sensitivity in pseudophakic patients",
+    "year": 2026,
+    "doi": "10.1007/s00417-026-07171-x",
+    "venue": "Graefe s Archive for Clinical and Experimental Ophthalmology",
+    "new": true
+   },
+   {
+    "title": "A Range-Aware Attention Framework for Meteorological Visibility Estimation",
+    "year": 2026,
+    "doi": "10.3390/s26061893",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "LSTM‐Based Hybrid Deep Learning Models for Visibility Prediction: A Data‐Driven Approach",
+    "year": 2026,
+    "doi": "10.1155/adme/3091260",
+    "venue": "Advances in Meteorology",
+    "new": true
+   },
+   {
+    "title": "Deep Learning-Based Atmospheric Visibility Detection",
+    "year": 2024,
+    "doi": "10.3390/atmos15111394",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Advancing Aviation Meteorology: Airport Visibility Prediction Using Random Forest Regressor On Integrated Metar Parameters",
+    "year": 2025,
+    "doi": "10.24198/jiif.v9i2.65464",
+    "venue": "Jurnal Ilmu dan Inovasi Fisika",
+    "new": true
+   },
+   {
+    "title": "Artificial Intelligence-Based Detection of Light Points: An Aid for Night-Time Visibility Observations",
+    "year": 2024,
+    "doi": "10.3390/atmos15080890",
+    "venue": "Atmosphere",
+    "new": true
+   },
+   {
+    "title": "Joint Modeling of Pixel-Wise Visibility and Fog Structure for Real-World Scene Understanding",
+    "year": 2025,
+    "doi": "10.3390/atmos16101161",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Nighttime agglomerate fog event detection considering car light glare based on video",
+    "year": 2024,
+    "doi": "10.1016/j.ijtst.2024.08.006",
+    "venue": "International Journal of Transportation Science and Technology",
+    "new": true
+   },
+   {
+    "title": "Analysis of Feature Extraction on U-Net Wavelet and Clarify Net in Image Defogging",
+    "year": 2025,
+    "doi": "10.1007/978-3-031-78918-2_23",
+    "venue": "Studies in computational intelligence",
+    "new": true
+   },
+   {
+    "title": "Airport Visibility Classification Based on Multimodal Fusion of Image-Tabular Data",
+    "year": 2024,
+    "doi": "10.1109/access.2024.3482969",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "Enhanced Deep Learning Approach for Robust Image Dehazing in Varied Atmospheric Conditions",
+    "year": 2024,
+    "doi": "10.1109/icpeev63032.2024.10931985",
+    "venue": "International Conference on Cyber Physical Systems, Power Electronics and Electric Vehicles (ICPEEV)",
+    "new": true
+   },
+   {
+    "title": "Advancing Security in SCADA Systems: Enhanced Intrusion Detection Using Optimized Support Vector Machines and Strategic Data Management",
+    "year": 2024,
+    "doi": "10.1109/icpeev63032.2024.10931981",
+    "venue": "International Conference on Cyber Physical Systems, Power Electronics and Electric Vehicles (ICPEEV)",
+    "new": true
+   },
+   {
+    "title": "A refined traffic light detection method for challenging low visibility scenarios with CS-YOLOv10 algorithm",
+    "year": 2025,
+    "doi": "10.82417/04gr-gr50",
+    "venue": "Espace ÉTS (ETS)",
+    "new": false
+   },
+   {
+    "title": "VisHKO: A new weather image dataset for deep learning-based atmospheric visibility estimation",
+    "year": 2026,
+    "doi": "10.1007/s11760-026-05113-y",
+    "venue": "Signal Image and Video Processing",
+    "new": false
+   },
+   {
+    "title": "Hybrid Deep Learning and Bayesian Framework for Long-Term Fog Forecasting: A Case Study at Lucknow Airport in the Indo-Gangetic Plains",
+    "year": 2026,
+    "doi": "10.30564/jasr.v9i2.13144",
+    "venue": "Journal of Atmospheric Science Research",
+    "new": true
+   },
+   {
+    "title": "Convective cloud identification in all-sky ground-based and satellite-based images using vision transformers",
+    "year": 2026,
+    "doi": "10.1007/s00703-026-01191-2",
+    "venue": "Meteorology and Atmospheric Physics",
+    "new": true
+   },
+   {
+    "title": "An Intelligent Ensemble Learning Framework for Visibility and CAVOK Prediction to Support Logistics Operations",
+    "year": 2026,
+    "doi": "10.14569/ijacsa.2026.0170801",
+    "venue": "International Journal of Advanced Computer Science and Applications",
+    "new": true
+   },
+   {
+    "title": "Spatial Generalization of Cloud Base Height Prediction for Ceilometer-Limited Airports Using Clean LOSO, Feature-Only Semi-LOSO, and Local Learning",
+    "year": 2026,
+    "doi": "10.1109/aims71270.2026.11712716",
+    "venue": "IEEE International Conference on Artificial Intelligence and Mechatronics Systems (AIMS)",
+    "new": true
+   }
+  ]
+ },
+ "0088": {
+  "title": "Multi visual feature fusion based fog visibility estimation for expressway surveillance using deep learning network",
+  "n_refs": 31,
+  "n_back": 31,
+  "n_fwd": 29,
+  "backward": [
+   {
+    "title": "Deep Residual Learning for Image Recognition",
+    "year": 2016,
+    "doi": "10.1109/cvpr.2016.90",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+    "year": 2014,
+    "doi": "10.48550/arxiv.1409.1556",
+    "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+    "new": true
+   },
+   {
+    "title": "ImageNet classification with deep convolutional neural networks",
+    "year": 2017,
+    "doi": "10.1145/3065386",
+    "venue": "Communications of the ACM",
+    "new": true
+   },
+   {
+    "title": "ImageNet: A large-scale hierarchical image database",
+    "year": 2009,
+    "doi": "10.1109/cvpr.2009.5206848",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Gradient-based learning applied to document recognition",
+    "year": 1998,
+    "doi": "10.1109/5.726791",
+    "venue": "Proceedings of the IEEE",
+    "new": true
+   },
+   {
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "year": 2020,
+    "doi": "10.48550/arxiv.2010.11929",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Microsoft COCO: Common Objects in Context",
+    "year": 2014,
+    "doi": "10.1007/978-3-319-10602-1_48",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Rethinking Atrous Convolution for Semantic Image Segmentation",
+    "year": 2017,
+    "doi": "10.48550/arxiv.1706.05587",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Single Image Haze Removal Using Dark Channel Prior",
+    "year": 2010,
+    "doi": "10.1109/tpami.2010.168",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "new": true
+   },
+   {
+    "title": "Fast and Accurate Deep Network Learning by Exponential Linear Units (ELUs)",
+    "year": 2015,
+    "doi": "10.48550/arxiv.1511.07289",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "From few to many: illumination cone models for face recognition under variable lighting and pose",
+    "year": 2001,
+    "doi": "10.1109/34.927464",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "new": true
+   },
+   {
+    "title": "Caltech-256 Object Category Dataset",
+    "year": 2007,
+    "doi": "",
+    "venue": "CaltechAUTHORS (California Institute of Technology)",
+    "new": true
+   },
+   {
+    "title": "Instance-Aware Semantic Segmentation via Multi-task Network Cascades",
+    "year": 2016,
+    "doi": "10.1109/cvpr.2016.343",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Multi-Task Learning with Deep Neural Networks: A Survey",
+    "year": 2020,
+    "doi": "10.48550/arxiv.2009.09796",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "MultiNet: Real-time Joint Semantic Reasoning for Autonomous Driving",
+    "year": 2018,
+    "doi": "10.1109/ivs.2018.8500504",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": true
+   },
+   {
+    "title": "MURA: Large Dataset for Abnormality Detection in Musculoskeletal Radiographs",
+    "year": 2017,
+    "doi": "10.48550/arxiv.1712.06957",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Vision Enhancement in Homogeneous and Heterogeneous Fog",
+    "year": 2012,
+    "doi": "10.1109/mits.2012.2189969",
+    "venue": "IEEE Intelligent Transportation Systems Magazine",
+    "new": true
+   },
+   {
+    "title": "How convolutional neural networks see the world --- A survey of convolutional neural network visualization methods",
+    "year": 2018,
+    "doi": "10.3934/mfc.2018008",
+    "venue": "Mathematical Foundations of Computing",
+    "new": true
+   },
+   {
+    "title": "Automatic fog detection and estimation of visibility distance through use of an onboard camera",
+    "year": 2006,
+    "doi": "10.1007/s00138-005-0011-1",
+    "venue": "Machine Vision and Applications",
+    "new": true
+   },
+   {
+    "title": "Improved visibility of road scene images under heterogeneous fog",
+    "year": 2010,
+    "doi": "10.1109/ivs.2010.5548128",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": true
+   },
+   {
+    "title": "Relative CNN-RNN: Learning Relative Atmospheric Visibility From Images",
+    "year": 2018,
+    "doi": "10.1109/tip.2018.2857219",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "VisNet: Deep Convolutional Neural Networks for Forecasting Atmospheric Visibility",
+    "year": 2019,
+    "doi": "10.3390/s19061343",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "Fog detection system based on computer vision techniques",
+    "year": 2009,
+    "doi": "10.1109/itsc.2009.5309842",
+    "venue": "IEEE International Conference on Intelligent Transportation Systems (ITSC)",
+    "new": true
+   },
+   {
+    "title": "Image based fog detection in vehicles",
+    "year": 2012,
+    "doi": "10.1109/ivs.2012.6232256",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": true
+   },
+   {
+    "title": "DMRVisNet: Deep Multihead Regression Network for Pixel-Wise Visibility Estimation Under Foggy Weather",
+    "year": 2022,
+    "doi": "10.1109/tits.2022.3180229",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "new": false
+   },
+   {
+    "title": "Impact of reduced visibility from fog on traffic sign detection",
+    "year": 2014,
+    "doi": "10.1109/ivs.2014.6856535",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": false
+   },
+   {
+    "title": "Fog detection using GLCM based features and SVM",
+    "year": 2016,
+    "doi": "10.1109/casp.2016.7746140",
+    "venue": "Conference on Advances in Signal Processing (CASP)",
+    "new": true
+   },
+   {
+    "title": "A CNN-based multi-task framework for weather recognition with multi-scale weather cues",
+    "year": 2022,
+    "doi": "10.1016/j.eswa.2022.116689",
+    "venue": "Expert Systems with Applications",
+    "new": true
+   },
+   {
+    "title": "Novel Lidar algorithm for horizontal visibility measurement and sea fog monitoring",
+    "year": 2018,
+    "doi": "10.1364/oe.26.034853",
+    "venue": "Optics Express",
+    "new": true
+   },
+   {
+    "title": "Measurement method for slant visibility with slant path scattered radiance correction by lidar and the SBDART model",
+    "year": 2021,
+    "doi": "10.1364/oe.409309",
+    "venue": "Optics Express",
+    "new": false
+   },
+   {
+    "title": "A Fog Level Detection Method Based on Grayscale Features",
+    "year": 2014,
+    "doi": "10.1109/iscid.2014.198",
+    "venue": "International Symposium on Computational Intelligence and Design",
+    "new": true
+   }
+  ],
+  "forward": [
+   {
+    "title": "Impact of tunnel lighting on driver perception and safety in foggy conditions",
+    "year": 2025,
+    "doi": "10.1016/j.buildenv.2025.113540",
+    "venue": "Building and Environment",
+    "new": true
+   },
+   {
+    "title": "SCI-VIS: Lightweight Visibility Tagging for Coastal Camera Monitoring",
+    "year": 2026,
+    "doi": "10.31223/x5fn5w",
+    "venue": "EarthArXiv (California Digital Library)",
+    "new": true
+   },
+   {
+    "title": "Multi-path parallel enhancement of low-light images based on multiscale spatially aware Retinex decomposition",
+    "year": 2024,
+    "doi": "10.1016/j.eswa.2024.124301",
+    "venue": "Expert Systems with Applications",
+    "new": true
+   },
+   {
+    "title": "Learning-based haze visibility ranking score for real-world traffic surveillance images",
+    "year": 2026,
+    "doi": "10.1016/j.jvcir.2026.104770",
+    "venue": "Journal of Visual Communication and Image Representation",
+    "new": true
+   },
+   {
+    "title": "Integrating MAMBA-Based UNET for Adaptive Scene Clarity in Fog-Affected Driving Environments",
+    "year": 2026,
+    "doi": "10.1109/icvadv67766.2026.11469911",
+    "venue": "International Conference on Visual Analytics and Data Visualization (ICVADV)",
+    "new": false
+   },
+   {
+    "title": "Road Visibility Estimation Based on Multimodal Fusion of Time-Series Images and Meteorological Data",
+    "year": 2025,
+    "doi": "10.1061/jccee5.cpeng-7075",
+    "venue": "Journal of Computing in Civil Engineering",
+    "new": false
+   },
+   {
+    "title": "AIR-VIEW: The Aviation Image Repository for Visibility Estimation of Weather, A Dataset and Benchmark",
+    "year": 2025,
+    "doi": "10.48550/arxiv.2506.20939",
+    "venue": "arXiv",
+    "new": false
+   },
+   {
+    "title": "Single image defogging via multi-exposure image fusion and detail enhancement",
+    "year": 2023,
+    "doi": "10.1016/j.jnlssr.2023.11.003",
+    "venue": "Journal of Safety Science and Resilience",
+    "new": true
+   },
+   {
+    "title": "Improvement in the Forecasting of Low Visibility over Guizhou, China, Based on a Multi-Variable Deep Learning Model",
+    "year": 2024,
+    "doi": "10.3390/atmos15070752",
+    "venue": "Atmosphere",
+    "new": true
+   },
+   {
+    "title": "An Improved Random Forest Approach on GAN-Based Dataset Augmentation for Fog Observation",
+    "year": 2024,
+    "doi": "10.3390/app14219657",
+    "venue": "Applied Sciences",
+    "new": true
+   },
+   {
+    "title": "Himawari-8 satellite detection of morning terrain fog in a subtropical region",
+    "year": 2025,
+    "doi": "10.1016/j.cliser.2025.100551",
+    "venue": "Climate Services",
+    "new": true
+   },
+   {
+    "title": "Image based fog density estimation",
+    "year": 2025,
+    "doi": "10.1371/journal.pone.0323536",
+    "venue": "PLoS ONE",
+    "new": true
+   },
+   {
+    "title": "Identification of Visibility Level for Enhanced Road Safety under Different Visibility Conditions: A Hierarchical Clustering-Based Learning Model",
+    "year": 2025,
+    "doi": "10.32604/cmc.2025.067145",
+    "venue": "Computers, materials & continua/Computers, materials & continua (Print)",
+    "new": false
+   },
+   {
+    "title": "Nighttime agglomerate fog event detection considering car light glare based on video",
+    "year": 2024,
+    "doi": "10.1016/j.ijtst.2024.08.006",
+    "venue": "International Journal of Transportation Science and Technology",
+    "new": true
+   },
+   {
+    "title": "Fog Density Analysis Based on the Alignment of an Airport Video and Visibility Data",
+    "year": 2024,
+    "doi": "10.3390/s24185930",
+    "venue": "Sensors",
+    "new": true
+   },
+   {
+    "title": "Adaptive enhancement of spatial information in adverse weather",
+    "year": 2024,
+    "doi": "10.1007/s41324-024-00577-x",
+    "venue": "Spatial Information Research",
+    "new": false
+   },
+   {
+    "title": "Enhancing low-light images with performer attention: a retinex-based approach",
+    "year": 2025,
+    "doi": "10.1007/s00500-025-10899-z",
+    "venue": "Soft Computing",
+    "new": true
+   },
+   {
+    "title": "VisHKO: A new weather image dataset for deep learning-based atmospheric visibility estimation",
+    "year": 2026,
+    "doi": "10.1007/s11760-026-05113-y",
+    "venue": "Signal Image and Video Processing",
+    "new": false
+   },
+   {
+    "title": "Data-Driven Estimation of Vessel Port Stay Time Using Conditional Multimodal Information",
+    "year": 2026,
+    "doi": "10.3390/jmse14131151",
+    "venue": "Journal of Marine Science and Engineering",
+    "new": true
+   },
+   {
+    "title": "Detection-as-strategy for SAR–visible image fusion: Reliability-constrained aggregation and prior-guided modulation",
+    "year": 2026,
+    "doi": "10.1016/j.eswa.2026.133550",
+    "venue": "Expert Systems with Applications",
+    "new": true
+   },
+   {
+    "title": "Visibility Prediction Model Based on Recursive Feature Elimination and iTransformer Framework",
+    "year": 2026,
+    "doi": "10.1109/cvidl70130.2026.11637635",
+    "venue": "International Conference on Computer Vision, Image and Deep Learning (CVIDL)",
+    "new": true
+   },
+   {
+    "title": "Through the Fog: Unmasking Environmental, Safety, and Health Risks",
+    "year": 2026,
+    "doi": "10.1007/978-3-032-22834-5_24",
+    "venue": "Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",
+    "new": true
+   },
+   {
+    "title": "An Adaptive Vision-based Framework for Enhancing Windshield Visibility in Adverse Weather Conditions",
+    "year": 2026,
+    "doi": "10.1109/icesc70182.2026.11686979",
+    "venue": "International Conference on Electronics and Sustainable Communication Systems (ICESC)",
+    "new": true
+   },
+   {
+    "title": "Expressway Visibility Prediction in Complex Terrain Based on LSTM-Attention Mechanism",
+    "year": 2026,
+    "doi": "10.1145/3829441.3829520",
+    "venue": "International Conference on Machine Learning and Intelligent Computing",
+    "new": false
+   },
+   {
+    "title": "Road-Scene Visibility Estimation Based on ResNet-18 Dual-Branch Enhanced Gated Fusion",
+    "year": 2026,
+    "doi": "10.1109/iccnea70678.2026.11722302",
+    "venue": "International Conference on Computer Network, Electronic and Automation (ICCNEA)",
+    "new": false
+   },
+   {
+    "title": "Physics-informed video-based measurement for multi-horizon highway visibility estimation in fog conditions",
+    "year": 2026,
+    "doi": "10.1016/j.measurement.2026.123390",
+    "venue": "Measurement",
+    "new": false
+   },
+   {
+    "title": "基于双分支协同融合的道路能见度检测方法",
+    "year": 2026,
+    "doi": "10.3788/lop260896",
+    "venue": "Laser & Optoelectronics Progress",
+    "new": false
+   },
+   {
+    "title": "TrafficSyn: A Domain-Specific Large Model for Unified Modeling of Multisource Heterogeneous Traffic Information",
+    "year": 2026,
+    "doi": "10.1109/icecai72248.2026.11809313",
+    "venue": "International Conference on Electronic Communication and Artificial Intelligence (ICECAI)",
+    "new": true
+   },
+   {
+    "title": "Multimodal Ordinal Learning for Atmospheric Visibility Recognition Using Visual and Meteorological Data",
+    "year": 2026,
+    "doi": "10.3390/s26237748",
+    "venue": "Sensors",
+    "new": false
+   }
+  ]
+ },
+ "0079": {
+  "title": "A Method of Visibility Detection Based on the Transfer Learning",
+  "n_refs": 29,
+  "n_back": 29,
+  "n_fwd": 24,
+  "backward": [
+   {
+    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+    "year": 2014,
+    "doi": "10.48550/arxiv.1409.1556",
+    "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+    "new": true
+   },
+   {
+    "title": "A tutorial on support vector regression",
+    "year": 2004,
+    "doi": "10.1023/b:stco.0000035301.49549.88",
+    "venue": "Statistics and Computing",
+    "new": true
+   },
+   {
+    "title": "A survey of transfer learning",
+    "year": 2016,
+    "doi": "10.1186/s40537-016-0043-6",
+    "venue": "Journal Of Big Data",
+    "new": true
+   },
+   {
+    "title": "Support Vector Regression Machines",
+    "year": 1996,
+    "doi": "",
+    "venue": "neural information processing systems",
+    "new": true
+   },
+   {
+    "title": "Deep Neural Networks for No-Reference and Full-Reference Image Quality Assessment",
+    "year": 2017,
+    "doi": "10.1109/tip.2017.2760518",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "On the use of deep learning for blind image quality assessment",
+    "year": 2017,
+    "doi": "10.1007/s11760-017-1166-8",
+    "venue": "Signal Image and Video Processing",
+    "new": true
+   },
+   {
+    "title": "Reduced- and No-Reference Image Quality Assessment",
+    "year": 2011,
+    "doi": "10.1109/msp.2011.942471",
+    "venue": "IEEE Signal Processing Magazine",
+    "new": true
+   },
+   {
+    "title": "Deep Convolutional Neural Models for Picture-Quality Prediction: Challenges and Solutions to Data-Driven Image Quality Assessment",
+    "year": 2017,
+    "doi": "10.1109/msp.2017.2736018",
+    "venue": "IEEE Signal Processing Magazine",
+    "new": true
+   },
+   {
+    "title": "A Probabilistic Framework for SVM Regression and Error Bar Estimation",
+    "year": 2002,
+    "doi": "10.1023/a:1012494009640",
+    "venue": "Machine Learning",
+    "new": true
+   },
+   {
+    "title": "Image Quality Assessment by Comparing CNN Features between Images",
+    "year": 2016,
+    "doi": "10.2352/j.imagingsci.technol.2016.60.6.060410",
+    "venue": "Journal of Imaging Science and Technology",
+    "new": true
+   },
+   {
+    "title": "A Neural network approach to visibility range estimation under foggy weather conditions",
+    "year": 2017,
+    "doi": "10.1016/j.procs.2017.08.304",
+    "venue": "Procedia Computer Science",
+    "new": false
+   },
+   {
+    "title": "A model-driven approach to estimate atmospheric visibility with ordinary cameras",
+    "year": 2011,
+    "doi": "10.1016/j.atmosenv.2011.06.053",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "Estimating Meteorological Visibility Using Cameras: A Probabilistic Model-Driven Approach",
+    "year": 2011,
+    "doi": "10.1007/978-3-642-19282-1_20",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Using visibility cameras to estimate atmospheric light extinction",
+    "year": 2011,
+    "doi": "10.1109/wacv.2011.5711556",
+    "venue": "Proceedings",
+    "new": true
+   },
+   {
+    "title": "Estimation of the Visibility Distance by Stereovision: A Generic Approach",
+    "year": 2006,
+    "doi": "10.1093/ietisy/e89-d.7.2084",
+    "venue": "IEICE Transactions on Information and Systems",
+    "new": true
+   },
+   {
+    "title": "Estimating Atmospheric Visibility Using General-Purpose Cameras",
+    "year": 2008,
+    "doi": "10.1007/978-3-540-89646-3_35",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Investigation of urban atmospheric visibility by high-frequency extraction: Model development and field test",
+    "year": 2005,
+    "doi": "10.1016/j.atmosenv.2005.01.023",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "A variational approach to atmospheric visibility estimation in the weather of fog and haze",
+    "year": 2018,
+    "doi": "10.1016/j.scs.2018.02.001",
+    "venue": "Sustainable Cities and Society",
+    "new": false
+   },
+   {
+    "title": "Single Image-Based Scene Visibility Estimation",
+    "year": 2019,
+    "doi": "10.1109/access.2019.2894658",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "Atmospheric Visibility Monitoring Using Digital Image Analysis Techniques",
+    "year": 2009,
+    "doi": "10.1007/978-3-642-03767-2_146",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Visibility Detection in Foggy Environment",
+    "year": 2015,
+    "doi": "10.1109/cscs.2015.56",
+    "venue": "International Conference on Control Systems and Computer Science",
+    "new": true
+   },
+   {
+    "title": "Computer vision for the remote sensing of atmospheric visibility",
+    "year": 2011,
+    "doi": "10.1109/iccvw.2011.6130246",
+    "venue": "IEEE International Conference on Computer Vision Workshops",
+    "new": true
+   },
+   {
+    "title": "Use of cameras for monitoring visibility impairment",
+    "year": 2017,
+    "doi": "10.1016/j.atmosenv.2017.12.005",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "A new model for daytime visibility index estimation fused average sobel gradient and dark channel ratio",
+    "year": 2013,
+    "doi": "10.1109/iccsnt.2013.6967074",
+    "venue": "International Conference on Computer Science and Network Technology (ICCSNT)",
+    "new": true
+   },
+   {
+    "title": "Learning Based Visibility Measuring with Images",
+    "year": 2011,
+    "doi": "10.1007/978-3-642-24965-5_80",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Algorithm Development of a Visibility Monitoring Technique Using Digital Image Analysis",
+    "year": 2011,
+    "doi": "10.5572/ajae.2011.5.1.008",
+    "venue": "Asian Journal of Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "Insights into the Geometry of the Gaussian Kernel and an Application in Geometric Modeling",
+    "year": 2006,
+    "doi": "",
+    "venue": null,
+    "new": true
+   },
+   {
+    "title": "Fog detection and visibility enhancement under partial machine learning approach",
+    "year": 2017,
+    "doi": "10.1109/icpcsi.2017.8391898",
+    "venue": "IEEE International Conference on Power, Control, Signals and Instrumentation Engineering (ICPCSI)",
+    "new": true
+   },
+   {
+    "title": "No-Reference Utility Estimation with a Convolutional Neural Network",
+    "year": 2018,
+    "doi": "10.2352/issn.2470-1173.2018.09.iriacv-202",
+    "venue": "Electronic Imaging",
+    "new": true
+   }
+  ],
+  "forward": [
+   {
+    "title": "DMRVisNet: Deep Multihead Regression Network for Pixel-Wise Visibility Estimation Under Foggy Weather",
+    "year": 2022,
+    "doi": "10.1109/tits.2022.3180229",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "new": false
+   },
+   {
+    "title": "Visibility estimation via near-infrared bispectral real-time imaging in bad weather",
+    "year": 2023,
+    "doi": "10.1016/j.infrared.2023.105008",
+    "venue": "Infrared Physics & Technology",
+    "new": true
+   },
+   {
+    "title": "Transfer Learning and Analogical Inference: A Critical Comparison of Algorithms, Methods, and Applications",
+    "year": 2023,
+    "doi": "10.3390/a16030146",
+    "venue": "Algorithms",
+    "new": true
+   },
+   {
+    "title": "Atmospheric visibility estimation: a review of deep learning approach",
+    "year": 2023,
+    "doi": "10.1007/s11042-023-16855-z",
+    "venue": "Multimedia Tools and Applications",
+    "new": false
+   },
+   {
+    "title": "A hybrid deep learning framework for image-based visibility and runway visual range estimation for aviation services",
+    "year": 2026,
+    "doi": "10.1016/j.jastp.2026.106762",
+    "venue": "Journal of Atmospheric and Solar-Terrestrial Physics",
+    "new": false
+   },
+   {
+    "title": "Developing a Data-Driven Transfer Learning Model to Locate Tropical Cyclone Centers on Satellite Infrared Imagery",
+    "year": 2023,
+    "doi": "10.1175/jtech-d-23-0026.1",
+    "venue": "Journal of Atmospheric and Oceanic Technology",
+    "new": true
+   },
+   {
+    "title": "Deep Learning-Based Atmospheric Visibility Detection",
+    "year": 2024,
+    "doi": "10.3390/atmos15111394",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "A Transfer Learning Method for Meteorological Visibility Estimation Based on Feature Fusion Method",
+    "year": 2021,
+    "doi": "10.3390/app11030997",
+    "venue": "Applied Sciences",
+    "new": false
+   },
+   {
+    "title": "Effect of image degradation on performance of Convolutional Neural Networks",
+    "year": 2022,
+    "doi": "10.17762/ijcnis.v13i2.4946",
+    "venue": "International Journal of Communication Networks and Information Security (IJCNIS)",
+    "new": true
+   },
+   {
+    "title": "Meteorological Visibility Estimation Using Landmark Object Extraction and the ANN Method",
+    "year": 2025,
+    "doi": "10.3390/s25030951",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "Transfer Learning in Weather Prediction: Why, How, and What Should",
+    "year": 2024,
+    "doi": "10.47852/bonviewjcce42022817",
+    "venue": "Journal of Computational and Cognitive Engineering",
+    "new": false
+   },
+   {
+    "title": "Road Visibility Estimation Based on Multimodal Fusion of Time-Series Images and Meteorological Data",
+    "year": 2025,
+    "doi": "10.1061/jccee5.cpeng-7075",
+    "venue": "Journal of Computing in Civil Engineering",
+    "new": false
+   },
+   {
+    "title": "Experimental Evaluation of PSO Based Transfer Learning Method for Meteorological Visibility Estimation",
+    "year": 2021,
+    "doi": "10.3390/atmos12070828",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "An Improved Random Forest Approach on GAN-Based Dataset Augmentation for Fog Observation",
+    "year": 2024,
+    "doi": "10.3390/app14219657",
+    "venue": "Applied Sciences",
+    "new": true
+   },
+   {
+    "title": "Full-day MOR measurement system based on multi-modal fusion",
+    "year": 2025,
+    "doi": "10.1016/j.atmosenv.2025.121278",
+    "venue": "Atmospheric Environment",
+    "new": false
+   },
+   {
+    "title": "Comparison of Visual Features for Image-Based Visibility Detection",
+    "year": 2022,
+    "doi": "10.1175/jtech-d-21-0170.1",
+    "venue": "Journal of Atmospheric and Oceanic Technology",
+    "new": false
+   },
+   {
+    "title": "Atmospheric Visibility Image-Based System for Instrument Meteorological Conditions Estimation: A Deep Learning Approach",
+    "year": 2022,
+    "doi": "10.1109/wincom55661.2022.9966454",
+    "venue": "International Conference on Wireless Networks and Mobile Communications (WINCOM)",
+    "new": false
+   },
+   {
+    "title": "Analysis of temporal and spatial variation of visibility in Beijing, China, from 2015 to 2020",
+    "year": 2023,
+    "doi": "10.1016/j.nhres.2023.03.007",
+    "venue": "Natural Hazards Research",
+    "new": true
+   },
+   {
+    "title": "Visibility Detection Methods in Road Traffic Scene-A Survey",
+    "year": 2023,
+    "doi": "10.1109/prml59573.2023.10348221",
+    "venue": "IEEE International Conference on Pattern Recognition and Machine Learning (PRML)",
+    "new": false
+   },
+   {
+    "title": "LSTM-Based Visibility Detection for Airport Images in Time Series",
+    "year": 2021,
+    "doi": "10.23919/ccc52363.2021.9550626",
+    "venue": "Chinese Control Conference (CCC)",
+    "new": true
+   },
+   {
+    "title": "Dark Channel Based Visibility Measuring from Daytime Scene Videos",
+    "year": 2022,
+    "doi": "10.53106/160792642022052303017",
+    "venue": "網際網路技術學刊",
+    "new": false
+   },
+   {
+    "title": "Prediction of laser far-field intensity distribution through passive imaging",
+    "year": 2025,
+    "doi": "10.1117/12.3057322",
+    "venue": "International Conference on Optical and Photonic Engineering (icOPEN)",
+    "new": true
+   },
+   {
+    "title": "An Intelligent Visibility Retrieval Framework Combining Meteorological Factors and Image Features",
+    "year": 2025,
+    "doi": "10.3724/j.1006-8775.2025.033",
+    "venue": "Journal of Tropical Meteorology",
+    "new": true
+   },
+   {
+    "title": "Research on visibility detection method based on pitch Angle compensation",
+    "year": 2025,
+    "doi": "10.1109/bdai66031.2025.11325371",
+    "venue": "IEEE International Conference on Big Data and Artificial Intelligence (BDAI)",
+    "new": false
+   }
+  ]
+ },
+ "0109": {
+  "title": "Visibility Estimation Based on Weakly Supervised Learning under Discrete Label Distribution",
+  "n_refs": 40,
+  "n_back": 40,
+  "n_fwd": 3,
+  "backward": [
+   {
+    "title": "Deep Residual Learning for Image Recognition",
+    "year": 2016,
+    "doi": "10.1109/cvpr.2016.90",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+    "year": 2014,
+    "doi": "10.48550/arxiv.1409.1556",
+    "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+    "new": true
+   },
+   {
+    "title": "ImageNet classification with deep convolutional neural networks",
+    "year": 2017,
+    "doi": "10.1145/3065386",
+    "venue": "Communications of the ACM",
+    "new": true
+   },
+   {
+    "title": "Going deeper with convolutions",
+    "year": 2015,
+    "doi": "10.1109/cvpr.2015.7298594",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Squeeze-and-Excitation Networks",
+    "year": 2018,
+    "doi": "10.1109/cvpr.2018.00745",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Rethinking the Inception Architecture for Computer Vision",
+    "year": 2016,
+    "doi": "10.1109/cvpr.2016.308",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "CBAM: Convolutional Block Attention Module",
+    "year": 2018,
+    "doi": "10.1007/978-3-030-01234-2_1",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Inception-v4, Inception-ResNet and the Impact of Residual Connections on Learning",
+    "year": 2017,
+    "doi": "10.1609/aaai.v31i1.11231",
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "new": true
+   },
+   {
+    "title": "Improved Regularization of Convolutional Neural Networks with Cutout",
+    "year": 2017,
+    "doi": "10.48550/arxiv.1708.04552",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Bilinear CNN Models for Fine-Grained Visual Recognition",
+    "year": 2015,
+    "doi": "10.1109/iccv.2015.170",
+    "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+    "new": true
+   },
+   {
+    "title": "Visibility in bad weather from a single image",
+    "year": 2008,
+    "doi": "10.1109/cvpr.2008.4587643",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Contrast restoration of weather degraded images",
+    "year": 2003,
+    "doi": "10.1109/tpami.2003.1201821",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "new": true
+   },
+   {
+    "title": "Semantic Foggy Scene Understanding with Synthetic Data",
+    "year": 2018,
+    "doi": "10.1007/s11263-018-1072-8",
+    "venue": "International Journal of Computer Vision",
+    "new": true
+   },
+   {
+    "title": "Hide-and-Seek: Forcing a Network to be Meticulous for Weakly-Supervised Object and Action Localization",
+    "year": 2017,
+    "doi": "10.1109/iccv.2017.381",
+    "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+    "new": true
+   },
+   {
+    "title": "Label Distribution Learning",
+    "year": 2016,
+    "doi": "10.1109/tkde.2016.2545658",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "new": true
+   },
+   {
+    "title": "Deep Label Distribution Learning With Label Ambiguity",
+    "year": 2017,
+    "doi": "10.1109/tip.2017.2689998",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "Efficient Image Super-Resolution Using Pixel Attention",
+    "year": 2020,
+    "doi": "10.1007/978-3-030-67070-2_3",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Vision Enhancement in Homogeneous and Heterogeneous Fog",
+    "year": 2012,
+    "doi": "10.1109/mits.2012.2189969",
+    "venue": "IEEE Intelligent Transportation Systems Magazine",
+    "new": true
+   },
+   {
+    "title": "See Better Before Looking Closer: Weakly Supervised Data Augmentation Network for Fine-Grained Visual Classification",
+    "year": 2019,
+    "doi": "10.48550/arxiv.1901.09891",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Using Ranking-CNN for Age Estimation",
+    "year": 2017,
+    "doi": "10.1109/cvpr.2017.86",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Analysis on the Dropout Effect in Convolutional Neural Networks",
+    "year": 2017,
+    "doi": "10.1007/978-3-319-54184-6_12",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Label Enhancement for Label Distribution Learning",
+    "year": 2019,
+    "doi": "10.1109/tkde.2019.2947040",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "new": true
+   },
+   {
+    "title": "Improved visibility of road scene images under heterogeneous fog",
+    "year": 2010,
+    "doi": "10.1109/ivs.2010.5548128",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": true
+   },
+   {
+    "title": "Visibility classification and influencing-factors analysis of airport: A deep learning approach",
+    "year": 2022,
+    "doi": "10.1016/j.atmosenv.2022.119085",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "Relative CNN-RNN: Learning Relative Atmospheric Visibility From Images",
+    "year": 2018,
+    "doi": "10.1109/tip.2018.2857219",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "VisNet: Deep Convolutional Neural Networks for Forecasting Atmospheric Visibility",
+    "year": 2019,
+    "doi": "10.3390/s19061343",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "Using user generated online photos to estimate and monitor air pollution in major cities",
+    "year": 2015,
+    "doi": "10.1145/2808492.2808564",
+    "venue": "International Conference on Internet Multimedia Computing and Service",
+    "new": true
+   },
+   {
+    "title": "Meteorological Visibility Evaluation on Webcam Weather Image Using Deep Learning Features",
+    "year": 2017,
+    "doi": "10.7763/ijcte.2017.v9.1186",
+    "venue": "International Journal of Computer Theory and Engineering",
+    "new": false
+   },
+   {
+    "title": "Meteorology Visibility Estimation by Using Multi-Support Vector Regression Method",
+    "year": 2020,
+    "doi": "10.12720/jait.11.2.40-47",
+    "venue": "Journal of Advances in Information Technology",
+    "new": false
+   },
+   {
+    "title": "Application of convolutional neural networks for visibility estimation of CCTV images",
+    "year": 2018,
+    "doi": "10.1109/icoin.2018.8343247",
+    "venue": "International Conference on Information Networking",
+    "new": false
+   },
+   {
+    "title": "Deterministic Model Fitting by Local-Neighbor Preservation and Global-Residual Optimization",
+    "year": 2020,
+    "doi": "10.1109/tip.2020.3023576",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "A Transfer Learning Method for Meteorological Visibility Estimation Based on Feature Fusion Method",
+    "year": 2021,
+    "doi": "10.3390/app11030997",
+    "venue": "Applied Sciences",
+    "new": false
+   },
+   {
+    "title": "Learning Expectation of Label Distribution for Facial Age and Attractiveness Estimation",
+    "year": 2020,
+    "doi": "10.48550/arxiv.2007.01771",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "VISOR-NET: Visibility Estimation Based on Deep Ordinal Relative Learning under Discrete-Level Labels",
+    "year": 2022,
+    "doi": "10.3390/s22166227",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "Robust Feature Matching for Remote Sensing Image Registration via Guided Hyperplane Fitting",
+    "year": 2020,
+    "doi": "10.1109/tgrs.2020.3041270",
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+    "new": true
+   },
+   {
+    "title": "An End-to-End Traffic Visibility Regression Algorithm",
+    "year": 2021,
+    "doi": "10.1109/access.2021.3101323",
+    "venue": "IEEE Access",
+    "new": false
+   },
+   {
+    "title": "Experimental Evaluation of PSO Based Transfer Learning Method for Meteorological Visibility Estimation",
+    "year": 2021,
+    "doi": "10.3390/atmos12070828",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Strategic Decision-Making Learning from Label Distributions: An Approach for Facial Age Estimation",
+    "year": 2016,
+    "doi": "10.3390/s16070994",
+    "venue": "Sensors",
+    "new": true
+   },
+   {
+    "title": "An Atmospheric Visibility Grading Method Based on Ensemble Learning and Stochastic Weight Average",
+    "year": 2021,
+    "doi": "10.3390/atmos12070869",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Fog Prediction with Deep Neural Networks",
+    "year": 2017,
+    "doi": "10.3929/ethz-b-000250658",
+    "venue": "Repository for Publications and Research Data (ETH Zurich)",
+    "new": false
+   }
+  ],
+  "forward": [
+   {
+    "title": "VISR-CNN: A Dual-Stream Framework for Meteorological Visibility Estimation via Multi-Scale Transmission Attention and Spectral Gating",
+    "year": 2026,
+    "doi": "10.3390/a19060434",
+    "venue": "Algorithms",
+    "new": true
+   },
+   {
+    "title": "In situ 3-dimensional measurement of ice shape based on binocular vision",
+    "year": 2025,
+    "doi": "10.1016/j.measurement.2025.119033",
+    "venue": "Measurement",
+    "new": true
+   },
+   {
+    "title": "Meteorological Visibility Estimation Through Multi-Modal Feature Fusion with Convolutional and Frequency Domain Representations",
+    "year": 2025,
+    "doi": "10.1109/iccc68654.2025.11437622",
+    "venue": "IEEE International Conference on Computer and Communications (ICCC)",
+    "new": false
+   }
+  ]
+ },
+ "0054": {
+  "title": "VisNet: Deep Convolutional Neural Networks for Forecasting Atmospheric Visibility",
+  "n_refs": 95,
+  "n_back": 92,
+  "n_fwd": 99,
+  "backward": [
+   {
+    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+    "year": 2014,
+    "doi": "10.48550/arxiv.1409.1556",
+    "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+    "new": true
+   },
+   {
+    "title": "Adam: A Method for Stochastic Optimization",
+    "year": 2014,
+    "doi": "10.48550/arxiv.1412.6980",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Gradient-based learning applied to document recognition",
+    "year": 1998,
+    "doi": "10.1109/5.726791",
+    "venue": "Proceedings of the IEEE",
+    "new": true
+   },
+   {
+    "title": "Dropout: a simple way to prevent neural networks from overfitting",
+    "year": 2014,
+    "doi": "",
+    "venue": "Journal of Machine Learning Research",
+    "new": true
+   },
+   {
+    "title": "Rectified Linear Units Improve Restricted Boltzmann Machines",
+    "year": 2010,
+    "doi": "",
+    "venue": "International Conference on Machine Learning",
+    "new": true
+   },
+   {
+    "title": "An Algorithm for the Machine Calculation of Complex Fourier Series",
+    "year": 1965,
+    "doi": "10.1090/s0025-5718-1965-0178586-1",
+    "venue": "Mathematics of Computation",
+    "new": true
+   },
+   {
+    "title": "Support vector machines",
+    "year": 1998,
+    "doi": "10.1109/5254.708428",
+    "venue": "IEEE Intelligent Systems and their Applications",
+    "new": true
+   },
+   {
+    "title": "Artificial neural networks (the multilayer perceptron)—a review of applications in the atmospheric sciences",
+    "year": 1998,
+    "doi": "10.1016/s1352-2310(97)00447-0",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "An Introduction to Logistic Regression Analysis and Reporting",
+    "year": 2002,
+    "doi": "10.1080/00220670209598786",
+    "venue": "The Journal of Educational Research",
+    "new": true
+   },
+   {
+    "title": "Visibility in bad weather from a single image",
+    "year": 2008,
+    "doi": "10.1109/cvpr.2008.4587643",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Contrast restoration of weather degraded images",
+    "year": 2003,
+    "doi": "10.1109/tpami.2003.1201821",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "new": true
+   },
+   {
+    "title": "Information Visualization: Perception for Design",
+    "year": 2000,
+    "doi": "",
+    "venue": null,
+    "new": true
+   },
+   {
+    "title": "Off-the-shelf convolutional neural network features for pulmonary nodule detection in computed tomography scans",
+    "year": 2015,
+    "doi": "10.1109/isbi.2015.7163869",
+    "venue": "IEEE International Symposium on Biomedical Imaging (ISBI)",
+    "new": true
+   },
+   {
+    "title": "The ROC Curve and the Area under It as Performance Measures",
+    "year": 2004,
+    "doi": "10.1175/825.1",
+    "venue": "Weather and Forecasting",
+    "new": true
+   },
+   {
+    "title": "Automatic fog detection and estimation of visibility distance through use of an onboard camera",
+    "year": 2006,
+    "doi": "10.1007/s00138-005-0011-1",
+    "venue": "Machine Vision and Applications",
+    "new": true
+   },
+   {
+    "title": "Improved visibility of road scene images under heterogeneous fog",
+    "year": 2010,
+    "doi": "10.1109/ivs.2010.5548128",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": true
+   },
+   {
+    "title": "Interleaved text/image Deep Mining on a large-scale radiology database",
+    "year": 2015,
+    "doi": "10.1109/cvpr.2015.7298712",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Combining Multiple Dynamic Models and Deep Learning Architectures for Tracking the Left Ventricle Endocardium in Ultrasound Data",
+    "year": 2013,
+    "doi": "10.1109/tpami.2013.96",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "new": true
+   },
+   {
+    "title": "Precipitation Forecasting Using a Neural Network",
+    "year": 1999,
+    "doi": "10.1175/1520-0434(1999)014<0338:pfuann>2.0.co;2",
+    "venue": "Weather and Forecasting",
+    "new": true
+   },
+   {
+    "title": "A Neural Network for Tornado Prediction Based on Doppler Radar-Derived Attributes",
+    "year": 1996,
+    "doi": "10.1175/1520-0450(1996)035<0617:annftp>2.0.co;2",
+    "venue": "Journal of applied meteorology",
+    "new": true
+   },
+   {
+    "title": "Application of neural networks for the prediction of hourly mean surface temperatures in Saudi Arabia",
+    "year": 2002,
+    "doi": "10.1016/s0960-1481(01)00082-9",
+    "venue": "Renewable Energy",
+    "new": true
+   },
+   {
+    "title": "Application of Artificial Neural Network Forecasts to Predict Fog at Canberra International Airport",
+    "year": 2007,
+    "doi": "10.1175/waf980.1",
+    "venue": "Weather and Forecasting",
+    "new": true
+   },
+   {
+    "title": "Ceiling and Visibility Forecasts via Neural Networks",
+    "year": 2007,
+    "doi": "10.1175/waf994.1",
+    "venue": "Weather and Forecasting",
+    "new": true
+   },
+   {
+    "title": "Unsupervised Pre-training Across Image Domains Improves Lung Tissue Classification",
+    "year": 2014,
+    "doi": "10.1007/978-3-319-13972-2_8",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Nighttime Visibility Analysis and Estimation Method in the Presence of Dense Fog",
+    "year": 2014,
+    "doi": "10.1109/tits.2014.2331177",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "new": true
+   },
+   {
+    "title": "Visibility estimation from a moving vehicle using the RALPH vision system",
+    "year": 2002,
+    "doi": "10.1109/itsc.1997.660594",
+    "venue": "IEEE International Conference on Intelligent Transportation Systems (ITSC)",
+    "new": true
+   },
+   {
+    "title": "Distance Perception of Vehicle Rear Lights in Fog",
+    "year": 2001,
+    "doi": "10.1518/001872001775898197",
+    "venue": "Human Factors The Journal of the Human Factors and Ergonomics Society",
+    "new": true
+   },
+   {
+    "title": "An innovative artificial fog production device improved in the European project “FOG”",
+    "year": 2007,
+    "doi": "10.1016/j.atmosres.2007.11.021",
+    "venue": "Atmospheric Research",
+    "new": true
+   },
+   {
+    "title": "Application of Artificial Neural Networks for Fog Forecast",
+    "year": 2015,
+    "doi": "10.5028/jatm.v7i2.446",
+    "venue": "Journal of Aerospace Technology and Management",
+    "new": true
+   },
+   {
+    "title": "Hidden Highways: Fog and Traffic Crashes on America’s Roads",
+    "year": 2014,
+    "doi": "",
+    "venue": "AAA Foundation for Traffic Safety.",
+    "new": true
+   },
+   {
+    "title": "Implementation of a 2-D fast Fourier transform on an FPGA-based custom computing machine",
+    "year": 1995,
+    "doi": "10.1007/3-540-60294-1_122",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Atmospheric Visibility Measurements Using Video Cameras: Relative Visibility",
+    "year": 2004,
+    "doi": "",
+    "venue": "University of Minnesota Digital Conservancy (University of Minnesota)",
+    "new": true
+   },
+   {
+    "title": "Experimental Validation of Dedicated Methods to In-Vehicle Estimation of Atmospheric Visibility Distance",
+    "year": 2008,
+    "doi": "10.1109/tim.2008.922096",
+    "venue": "IEEE Transactions on Instrumentation and Measurement",
+    "new": true
+   },
+   {
+    "title": "Short-range visibility forecast by means of neural-network modelling: a case-study",
+    "year": 1995,
+    "doi": "10.1007/bf02506781",
+    "venue": "Il Nuovo Cimento C",
+    "new": true
+   },
+   {
+    "title": "Temporal and spatial characteristics of fog occurrence over the Korean Peninsula",
+    "year": 2010,
+    "doi": "10.1029/2009jd012284",
+    "venue": "Journal of Geophysical Research Atmospheres",
+    "new": true
+   },
+   {
+    "title": "Visible Entropy: A Measure for Image Visibility",
+    "year": 2010,
+    "doi": "10.1109/icpr.2010.1080",
+    "venue": "Proceedings - International Conference on Pattern Recognition/Proceedings/International Conference on Pattern Recognition",
+    "new": true
+   },
+   {
+    "title": "Visibility Detection in Foggy Environment",
+    "year": 2015,
+    "doi": "10.1109/cscs.2015.56",
+    "venue": "International Conference on Control Systems and Computer Science",
+    "new": true
+   },
+   {
+    "title": "Pseudo-color image fusion based on intensity-hue-saturation color space",
+    "year": 2008,
+    "doi": "10.1109/mfi.2008.4648093",
+    "venue": "IEEE International Conference on Multisensor Fusion and Integration for Intelligent Systems (MFI)",
+    "new": true
+   },
+   {
+    "title": "Visibility detection based on traffic camera imagery",
+    "year": 2010,
+    "doi": "10.1109/icicis.2010.5534795",
+    "venue": "International Conference on Information Sciences and Interaction Sciences",
+    "new": false
+   },
+   {
+    "title": "Visibility distance estimation based on structure from motion",
+    "year": 2010,
+    "doi": "10.1109/icarcv.2010.5707416",
+    "venue": "International Conference on Control, Automation, Robotics and Vision (ICARCV)",
+    "new": false
+   },
+   {
+    "title": "Novel algorithms for 2-D FFT and its inverse for image compression",
+    "year": 2013,
+    "doi": "10.1109/icsipr.2013.6497959",
+    "venue": "International Conference on Signal Processing, Image Processing and Pattern Recognition (ICSIPR)",
+    "new": true
+   },
+   {
+    "title": "Vehicle dynamics estimation for camera-based visibility distance estimation",
+    "year": 2008,
+    "doi": "10.1109/iros.2008.4650756",
+    "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+    "new": true
+   },
+   {
+    "title": "A new model for daytime visibility index estimation fused average sobel gradient and dark channel ratio",
+    "year": 2013,
+    "doi": "10.1109/iccsnt.2013.6967074",
+    "venue": "International Conference on Computer Science and Network Technology (ICCSNT)",
+    "new": true
+   },
+   {
+    "title": "Visibility measurement using multi-angle forward scattering by liquid droplets",
+    "year": 2012,
+    "doi": "10.1088/0957-0233/23/10/105802",
+    "venue": "Measurement Science and Technology",
+    "new": true
+   },
+   {
+    "title": "The Risk Neural Network Based Visibility Forecast",
+    "year": 2009,
+    "doi": "10.1109/icnc.2009.152",
+    "venue": "International Conference on Natural Computation (ICNC)",
+    "new": true
+   },
+   {
+    "title": "Calculating the n-dimensional fast Fourier transform",
+    "year": 2013,
+    "doi": "10.1134/s1054661813030140",
+    "venue": "Pattern Recognition and Image Analysis",
+    "new": true
+   },
+   {
+    "title": "Algorithm Development of a Visibility Monitoring Technique Using Digital Image Analysis",
+    "year": 2011,
+    "doi": "10.5572/ajae.2011.5.1.008",
+    "venue": "Asian Journal of Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "An Automatic Visibility Measurement System Based on Video Cameras",
+    "year": 1998,
+    "doi": "",
+    "venue": "University of Minnesota Digital Conservancy (University of Minnesota)",
+    "new": true
+   },
+   {
+    "title": "Development of system for measuring visibility along the free space optical link using digital camera",
+    "year": 2014,
+    "doi": "10.1109/radioelek.2014.6828458",
+    "venue": "International Conference Radioelektronika",
+    "new": true
+   },
+   {
+    "title": "Implementation of cellular neural networks for heteroassociative and autoassociative memories",
+    "year": 2002,
+    "doi": "10.1109/cnna.1996.566492",
+    "venue": "IEEE International Workshop on Cellular Neural Networks and their Applications",
+    "new": true
+   },
+   {
+    "title": "Deep Residual Learning for Image Recognition",
+    "year": 2016,
+    "doi": "10.1109/cvpr.2016.90",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "ImageNet classification with deep convolutional neural networks",
+    "year": 2017,
+    "doi": "10.1145/3065386",
+    "venue": "Communications of the ACM",
+    "new": true
+   },
+   {
+    "title": "ImageNet Large Scale Visual Recognition Challenge",
+    "year": 2015,
+    "doi": "10.1007/s11263-015-0816-y",
+    "venue": "International Journal of Computer Vision",
+    "new": true
+   },
+   {
+    "title": "Identity Mappings in Deep Residual Networks",
+    "year": 2016,
+    "doi": "10.1007/978-3-319-46493-0_38",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Deep Convolutional Neural Networks for Computer-Aided Detection: CNN Architectures, Dataset Characteristics and Transfer Learning",
+    "year": 2016,
+    "doi": "10.1109/tmi.2016.2528162",
+    "venue": "IEEE Transactions on Medical Imaging",
+    "new": true
+   },
+   {
+    "title": "Benchmarking Single-Image Dehazing and Beyond",
+    "year": 2018,
+    "doi": "10.1109/tip.2018.2867951",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "Semantic Foggy Scene Understanding with Synthetic Data",
+    "year": 2018,
+    "doi": "10.1007/s11263-018-1072-8",
+    "venue": "International Journal of Computer Vision",
+    "new": true
+   },
+   {
+    "title": "Remote Sensing Image Fusion With Deep Convolutional Neural Network",
+    "year": 2018,
+    "doi": "10.1109/jstars.2018.2805923",
+    "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+    "new": true
+   },
+   {
+    "title": "A review on dark channel prior based image dehazing algorithms",
+    "year": 2016,
+    "doi": "10.1186/s13640-016-0104-y",
+    "venue": "EURASIP Journal on Image and Video Processing",
+    "new": true
+   },
+   {
+    "title": "Deep Convolutional Neural Network for Complex Wetland Classification Using Optical Remote Sensing Imagery",
+    "year": 2018,
+    "doi": "10.1109/jstars.2018.2846178",
+    "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+    "new": true
+   },
+   {
+    "title": "Good Colour Maps: How to Design Them",
+    "year": 2015,
+    "doi": "10.48550/arxiv.1509.03700",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Relative CNN-RNN: Learning Relative Atmospheric Visibility From Images",
+    "year": 2018,
+    "doi": "10.1109/tip.2018.2857219",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "Convolutional Neural Network-Based Human Detection in Nighttime Images Using Visible Light Camera Sensors",
+    "year": 2017,
+    "doi": "10.3390/s17051065",
+    "venue": "Sensors",
+    "new": true
+   },
+   {
+    "title": "Why We Use Bad Color Maps and What You Can Do About It",
+    "year": 2016,
+    "doi": "10.2352/issn.2470-1173.2016.16.hvei-133",
+    "venue": "Electronic Imaging",
+    "new": true
+   },
+   {
+    "title": "Camera as weather sensor: Estimating weather information from single images",
+    "year": 2017,
+    "doi": "10.1016/j.jvcir.2017.04.002",
+    "venue": "Journal of Visual Communication and Image Representation",
+    "new": true
+   },
+   {
+    "title": "The Application of Deep Learning in Airport Visibility Forecast",
+    "year": 2017,
+    "doi": "10.4236/acs.2017.73023",
+    "venue": "Atmospheric and Climate Sciences",
+    "new": true
+   },
+   {
+    "title": "A Neural network approach to visibility range estimation under foggy weather conditions",
+    "year": 2017,
+    "doi": "10.1016/j.procs.2017.08.304",
+    "venue": "Procedia Computer Science",
+    "new": false
+   },
+   {
+    "title": "A model-driven approach to estimate atmospheric visibility with ordinary cameras",
+    "year": 2011,
+    "doi": "10.1016/j.atmosenv.2011.06.053",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "Meteorological Visibility Evaluation on Webcam Weather Image Using Deep Learning Features",
+    "year": 2017,
+    "doi": "10.7763/ijcte.2017.v9.1186",
+    "venue": "International Journal of Computer Theory and Engineering",
+    "new": false
+   },
+   {
+    "title": "Towards night fog detection through use of in-vehicle multipurpose cameras",
+    "year": 2011,
+    "doi": "10.1109/ivs.2011.5940486",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": true
+   },
+   {
+    "title": "Impact of reduced visibility from fog on traffic sign detection",
+    "year": 2014,
+    "doi": "10.1109/ivs.2014.6856535",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": false
+   },
+   {
+    "title": "Estimation of the Visibility Distance by Stereovision: A Generic Approach",
+    "year": 2006,
+    "doi": "10.1093/ietisy/e89-d.7.2084",
+    "venue": "IEICE Transactions on Information and Systems",
+    "new": true
+   },
+   {
+    "title": "2D Discrete Fourier Transform with simultaneous edge artifact removal for real-time applications",
+    "year": 2015,
+    "doi": "10.1109/fpt.2015.7393157",
+    "venue": "International Conference on Field-Programmable Technology (FPT)",
+    "new": true
+   },
+   {
+    "title": "Impacts of Fog Characteristics, Forward Illumination, and Warning Beacon Intensity Distribution on Roadway Hazard Visibility",
+    "year": 2016,
+    "doi": "10.1155/2016/4687816",
+    "venue": "The Scientific World JOURNAL",
+    "new": true
+   },
+   {
+    "title": "Comprehensive Visibility Indicator Algorithm for Adaptable Speed Limit Control in Intelligent Transportation Systems",
+    "year": 2018,
+    "doi": "",
+    "venue": "The Atrium (University of Guelph)",
+    "new": true
+   },
+   {
+    "title": "Visibility detection approach to road scene foggy images",
+    "year": 2016,
+    "doi": "10.3837/tiis.2016.09.022",
+    "venue": "KSII Transactions on Internet and Information Systems",
+    "new": false
+   },
+   {
+    "title": "VISIBILITY.",
+    "year": 1921,
+    "doi": "10.1175/1520-0477-2.6.75",
+    "venue": "Bulletin of the American Meteorological Society",
+    "new": true
+   },
+   {
+    "title": "Rendering planar cuts through quadratic and cubic finite elements",
+    "year": 2005,
+    "doi": "10.1109/visual.2004.91",
+    "venue": "Visualization",
+    "new": true
+   },
+   {
+    "title": "Automated Extraction of Weather Variables from Camera Imagery",
+    "year": 2005,
+    "doi": "",
+    "venue": "The 2005 Mid-Continent Transportation Research SymposiumIowa Department of TransportationIowa State University, AmesMidwest Transportation Consortium",
+    "new": true
+   },
+   {
+    "title": "Joint Defogging and Demosaicking",
+    "year": 2016,
+    "doi": "10.1109/tip.2016.2631880",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "The Discrete Fourier Transform and the Fast Fourier Transform",
+    "year": 1998,
+    "doi": "10.1007/978-1-4612-0637-8_6",
+    "venue": "Birkhäuser Boston eBooks",
+    "new": true
+   },
+   {
+    "title": "A neural network approach to cloud detection in AVHRR images",
+    "year": 2002,
+    "doi": "10.1109/ijcnn.1991.155190",
+    "venue": "International Joint Conference on Neural Networks (IJCNN)",
+    "new": true
+   },
+   {
+    "title": "Expressway visibility estimation based on image entropy and piecewise stationary time series analysis",
+    "year": 2018,
+    "doi": "10.48550/arxiv.1804.04601",
+    "venue": "arXiv",
+    "new": false
+   },
+   {
+    "title": "Comparison between optical and computer vision estimates of visibility in daytime fog",
+    "year": 2015,
+    "doi": "",
+    "venue": "HAL",
+    "new": false
+   },
+   {
+    "title": "VISIBILITY ESTIMATES FROM ATMOSPHERIC AND RADIOMETRIC VARIABLES USING ARTIFICIAL NEURAL NETWORKS",
+    "year": 2017,
+    "doi": "10.2495/air170131",
+    "venue": "WIT transactions on ecology and the environment",
+    "new": true
+   },
+   {
+    "title": "Fog Prediction with Deep Neural Networks",
+    "year": 2017,
+    "doi": "10.3929/ethz-b-000250658",
+    "venue": "Repository for Publications and Research Data (ETH Zurich)",
+    "new": false
+   },
+   {
+    "title": "Fog detection from camera images",
+    "year": 2016,
+    "doi": "",
+    "venue": "TU/e Research Portal",
+    "new": false
+   },
+   {
+    "title": "Active weighted mapping-based residual convolutional neural network for image classification",
+    "year": 2020,
+    "doi": "10.1007/s11042-020-09808-3",
+    "venue": "Multimedia Tools and Applications",
+    "new": true
+   },
+   {
+    "title": "A Hybrid Defogging Technique based on Anisotropic Diffusion and IDCP using Guided Filter",
+    "year": 2015,
+    "doi": "10.14257/ijsip.2015.8.7.12",
+    "venue": "International Journal of Signal Processing Image Processing and Pattern Recognition",
+    "new": true
+   },
+   {
+    "title": "A New Pseudo-color Technique Based on Intensity Information Protection for Passive Sensor Imagery",
+    "year": 2017,
+    "doi": "10.48550/arxiv.1704.02455",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Effect of patch size and haziness factor on visibility using DCP",
+    "year": 2017,
+    "doi": "10.1109/i2ct.2017.8226121",
+    "venue": "IEEE International Conference for Convergence in Technology (I2CT)",
+    "new": true
+   },
+   {
+    "title": "Phenomenology of Tensor Modulation in Elementary Kinetic Automata",
+    "year": 2016,
+    "doi": "10.25088/complexsystems.25.3.195",
+    "venue": "Complex Systems",
+    "new": true
+   }
+  ],
+  "forward": [
+   {
+    "title": "Visibility classification and influencing-factors analysis of airport: A deep learning approach",
+    "year": 2022,
+    "doi": "10.1016/j.atmosenv.2022.119085",
+    "venue": "Atmospheric Environment",
+    "new": true
+   },
+   {
+    "title": "Deep learning models for visibility forecasting using climatological data",
+    "year": 2022,
+    "doi": "10.1016/j.ijforecast.2022.03.009",
+    "venue": "International Journal of Forecasting",
+    "new": true
+   },
+   {
+    "title": "Single Image Defogging using Deep Learning Techniques: Past, Present and Future",
+    "year": 2021,
+    "doi": "10.1007/s11831-021-09541-6",
+    "venue": "Archives of Computational Methods in Engineering",
+    "new": true
+   },
+   {
+    "title": "AMSA: Adaptive Multimodal Learning for Sentiment Analysis",
+    "year": 2023,
+    "doi": "10.1145/3572915",
+    "venue": "ACM Transactions on Multimedia Computing Communications and Applications",
+    "new": true
+   },
+   {
+    "title": "Deep learning ensembles for accurate fog-related low-visibility events forecasting",
+    "year": 2023,
+    "doi": "10.1016/j.neucom.2023.126435",
+    "venue": "Neurocomputing",
+    "new": true
+   },
+   {
+    "title": "Graph neural network guided design of novel deep-ultraviolet optical materials with high birefringence",
+    "year": 2024,
+    "doi": "10.1007/s40843-024-3114-4",
+    "venue": "Science China Materials",
+    "new": true
+   },
+   {
+    "title": "Efficient prediction of fog-related low-visibility events with Machine Learning and evolutionary algorithms",
+    "year": 2023,
+    "doi": "10.1016/j.atmosres.2023.106991",
+    "venue": "Atmospheric Research",
+    "new": true
+   },
+   {
+    "title": "Efficient Weather Classification Using DenseNet and EfficientNet",
+    "year": 2024,
+    "doi": "10.30591/jpit.v9i2.7539",
+    "venue": "Jurnal Informatika Jurnal Pengembangan IT",
+    "new": true
+   },
+   {
+    "title": "Rapid and Precise Geometric Measurement of Injection‐Molded Axial Fans Using Convolutional Neural Network Regression",
+    "year": 2025,
+    "doi": "10.1002/aisy.202500364",
+    "venue": "Advanced Intelligent Systems",
+    "new": true
+   },
+   {
+    "title": "Time Series Forecasting of Air Quality: A Case Study of Sofia City",
+    "year": 2022,
+    "doi": "10.3390/atmos13050788",
+    "venue": "Atmosphere",
+    "new": true
+   },
+   {
+    "title": "DMRVisNet: Deep Multihead Regression Network for Pixel-Wise Visibility Estimation Under Foggy Weather",
+    "year": 2022,
+    "doi": "10.1109/tits.2022.3180229",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "new": false
+   },
+   {
+    "title": "Multi visual feature fusion based fog visibility estimation for expressway surveillance using deep learning network",
+    "year": 2023,
+    "doi": "10.1016/j.eswa.2023.121151",
+    "venue": "Expert Systems with Applications",
+    "new": false
+   },
+   {
+    "title": "Atmospheric visibility estimation: a review of deep learning approach",
+    "year": 2023,
+    "doi": "10.1007/s11042-023-16855-z",
+    "venue": "Multimedia Tools and Applications",
+    "new": false
+   },
+   {
+    "title": "A hybrid deep learning framework for image-based visibility and runway visual range estimation for aviation services",
+    "year": 2026,
+    "doi": "10.1016/j.jastp.2026.106762",
+    "venue": "Journal of Atmospheric and Solar-Terrestrial Physics",
+    "new": false
+   },
+   {
+    "title": "A Range-Aware Attention Framework for Meteorological Visibility Estimation",
+    "year": 2026,
+    "doi": "10.3390/s26061893",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "Nonreferenced Approach for Atmospheric Visibility Estimation Using Public Data and Machine Learning",
+    "year": 2026,
+    "doi": "10.2514/1.d0516",
+    "venue": "Journal of Air Transportation",
+    "new": true
+   },
+   {
+    "title": "VISR-CNN: A Dual-Stream Framework for Meteorological Visibility Estimation via Multi-Scale Transmission Attention and Spectral Gating",
+    "year": 2026,
+    "doi": "10.3390/a19060434",
+    "venue": "Algorithms",
+    "new": true
+   },
+   {
+    "title": "A modular Vedic multiplier architecture for model-based design and deployment on FPGA platforms",
+    "year": 2020,
+    "doi": "10.1016/j.micpro.2020.103106",
+    "venue": "Microprocessors and Microsystems",
+    "new": true
+   },
+   {
+    "title": "Meteorology Visibility Estimation by Using Multi-Support Vector Regression Method",
+    "year": 2020,
+    "doi": "10.12720/jait.11.2.40-47",
+    "venue": "Journal of Advances in Information Technology",
+    "new": false
+   },
+   {
+    "title": "A Systematic Review on Foggy Datasets: Applications and Challenges",
+    "year": 2021,
+    "doi": "10.1007/s11831-021-09637-z",
+    "venue": "Archives of Computational Methods in Engineering",
+    "new": false
+   },
+   {
+    "title": "Applying and Comparing LSTM and ARIMA to Predict CO Levels for a Time-Series Measurements in a Port Area",
+    "year": 2022,
+    "doi": "10.3390/signals3020015",
+    "venue": "Signals",
+    "new": true
+   },
+   {
+    "title": "Deep Learning-Based Atmospheric Visibility Detection",
+    "year": 2024,
+    "doi": "10.3390/atmos15111394",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "A Multi-Faceted Approach to Air Quality: Visibility Prediction and Public Health Risk Assessment Using Machine Learning and Dust Monitoring Data",
+    "year": 2025,
+    "doi": "10.3390/su17146581",
+    "venue": "Sustainability",
+    "new": true
+   },
+   {
+    "title": "Forecasting Atmospheric Visibility Using Auto Regressive Recurrent Neural Network",
+    "year": 2020,
+    "doi": "10.1109/iri49571.2020.00037",
+    "venue": "IEEE International Conference on Information Reuse and Integration (IRI)",
+    "new": true
+   },
+   {
+    "title": "A Transfer Learning Method for Meteorological Visibility Estimation Based on Feature Fusion Method",
+    "year": 2021,
+    "doi": "10.3390/app11030997",
+    "venue": "Applied Sciences",
+    "new": false
+   },
+   {
+    "title": "STCN-Net: A Novel Multi-Feature Stream Fusion Visibility Estimation Approach",
+    "year": 2022,
+    "doi": "10.1109/access.2022.3218456",
+    "venue": "IEEE Access",
+    "new": false
+   },
+   {
+    "title": "Extreme Low-Visibility Events Prediction Based on Inductive and Evolutionary Decision Rules: An Explicability-Based Approach",
+    "year": 2023,
+    "doi": "10.3390/atmos14030542",
+    "venue": "Atmosphere",
+    "new": true
+   },
+   {
+    "title": "Improving classification‐based nowcasting of radiation fog with machine learning based on filtered and preprocessed temporal data",
+    "year": 2023,
+    "doi": "10.1002/qj.4619",
+    "venue": "Quarterly Journal of the Royal Meteorological Society",
+    "new": true
+   },
+   {
+    "title": "Meteorological Visibility Estimation Using Landmark Object Extraction and the ANN Method",
+    "year": 2025,
+    "doi": "10.3390/s25030951",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "VISOR-NET: Visibility Estimation Based on Deep Ordinal Relative Learning under Discrete-Level Labels",
+    "year": 2022,
+    "doi": "10.3390/s22166227",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "IOT-INTEGRATED DEEP NEURAL PREDICTIVE MAINTENANCE SYSTEM WITH VIBRATION-SIGNAL DIAGNOSTICS IN SMART FACTORIES",
+    "year": 2022,
+    "doi": "10.63125/6jjq1p95",
+    "venue": null,
+    "new": true
+   },
+   {
+    "title": "RDCP: A Real Time Sea Fog Intensity and Visibility Estimation Algorithm",
+    "year": 2023,
+    "doi": "10.3390/jmse12010053",
+    "venue": "Journal of Marine Science and Engineering",
+    "new": true
+   },
+   {
+    "title": "Multimodal Deep Fusion Network for Visibility Assessment With a Small Training Dataset",
+    "year": 2020,
+    "doi": "10.1109/access.2020.3031283",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "Highway Visibility Estimation in Foggy Weather via Multi-Scale Fusion Network",
+    "year": 2023,
+    "doi": "10.3390/s23249739",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "An End-to-End Traffic Visibility Regression Algorithm",
+    "year": 2021,
+    "doi": "10.1109/access.2021.3101323",
+    "venue": "IEEE Access",
+    "new": false
+   },
+   {
+    "title": "Development of Two-Dimensional Visibility Estimation Model Using Machine Learning: Preliminary Results for South Korea",
+    "year": 2022,
+    "doi": "10.3390/atmos13081233",
+    "venue": "Atmosphere",
+    "new": true
+   },
+   {
+    "title": "AIR-VIEW: The Aviation Image Repository for Visibility Estimation of Weather, A Dataset and Benchmark",
+    "year": 2025,
+    "doi": "10.48550/arxiv.2506.20939",
+    "venue": "arXiv",
+    "new": false
+   },
+   {
+    "title": "Real-time fog visibility range estimation for autonomous driving applications",
+    "year": 2020,
+    "doi": "10.1109/itsc45102.2020.9294740",
+    "venue": "IEEE International Conference on Intelligent Transportation Systems (ITSC)",
+    "new": false
+   },
+   {
+    "title": "Visibility estimation via deep label distribution learning in cloud environment",
+    "year": 2021,
+    "doi": "10.1186/s13677-021-00261-7",
+    "venue": "Journal of Cloud Computing Advances Systems and Applications",
+    "new": false
+   },
+   {
+    "title": "Study on the Classification Perception and Visibility Enhancement of Ship Navigation Environments in Foggy Conditions",
+    "year": 2023,
+    "doi": "10.3390/jmse11071298",
+    "venue": "Journal of Marine Science and Engineering",
+    "new": false
+   },
+   {
+    "title": "Experimental Evaluation of PSO Based Transfer Learning Method for Meteorological Visibility Estimation",
+    "year": 2021,
+    "doi": "10.3390/atmos12070828",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Current Training and Validation Weaknesses in Classification-Based Radiation Fog Nowcast Using Machine Learning Algorithms",
+    "year": 2022,
+    "doi": "10.1175/aies-d-21-0006.1",
+    "venue": "Artificial Intelligence for the Earth Systems",
+    "new": true
+   },
+   {
+    "title": "Deep Quantified Visibility Estimation for Traffic Image",
+    "year": 2022,
+    "doi": "10.3390/atmos14010061",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Multimodal Visibility Deep Learning Model Based on Visible-Infrared Image Pair",
+    "year": 2021,
+    "doi": "10.3724/sp.j.1089.2021.18420",
+    "venue": "Journal of Computer-Aided Design & Computer Graphics",
+    "new": true
+   },
+   {
+    "title": "Evaluating Multimodal Techniques for Predicting Visibility in the Atmosphere Using Satellite Images and Environmental Data",
+    "year": 2024,
+    "doi": "10.3390/electronics13132585",
+    "venue": "Electronics",
+    "new": false
+   },
+   {
+    "title": "Synthetic Imagery in the Use of Training Visibility Estimators",
+    "year": 2025,
+    "doi": "10.2514/6.2025-2325",
+    "venue": "AIAA SciTech Forum",
+    "new": false
+   },
+   {
+    "title": "Joint Modeling of Pixel-Wise Visibility and Fog Structure for Real-World Scene Understanding",
+    "year": 2025,
+    "doi": "10.3390/atmos16101161",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Understanding the Visibility Supply Chain",
+    "year": 2025,
+    "doi": "10.2514/1.d0517",
+    "venue": "Journal of Air Transportation",
+    "new": true
+   },
+   {
+    "title": "DSSAE-BBOA: deep learning-based weather big data analysis and visualization",
+    "year": 2021,
+    "doi": "10.1007/s11042-021-11059-9",
+    "venue": "Multimedia Tools and Applications",
+    "new": true
+   },
+   {
+    "title": "Leveraging Artificial Intelligence and Fleet Sensor Data towards a Higher Resolution Road Weather Model",
+    "year": 2022,
+    "doi": "10.3390/s22072732",
+    "venue": "Sensors",
+    "new": true
+   },
+   {
+    "title": "Visibility Detection Based on the Recognition of the Preceding Vehicle’s Taillight Signals",
+    "year": 2020,
+    "doi": "10.1109/access.2020.3037692",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "Efficient Deep Learning Methods for Automated Visibility Estimation at Airports",
+    "year": 2022,
+    "doi": "10.1109/ki55792.2022.9925938",
+    "venue": "Cybernetics & Informatics (K&I)",
+    "new": false
+   },
+   {
+    "title": "Towards a Low Cost Distributed AWOS: Machine Learning for Cost Effective Visibility Estimation",
+    "year": 2024,
+    "doi": "10.2514/6.2024-2355",
+    "venue": "AIAA SciTech Forum",
+    "new": true
+   },
+   {
+    "title": "Highway Visibility Level Prediction Using Geometric and Visual Features Driven Dual-Branch Fusion Network",
+    "year": 2024,
+    "doi": "10.1109/tits.2024.3362905",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "new": false
+   },
+   {
+    "title": "An Atmospheric Visibility Grading Method Based on Ensemble Learning and Stochastic Weight Average",
+    "year": 2021,
+    "doi": "10.3390/atmos12070869",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Atmospheric Visibility Image-Based System for Instrument Meteorological Conditions Estimation: A Deep Learning Approach",
+    "year": 2022,
+    "doi": "10.1109/wincom55661.2022.9966454",
+    "venue": "International Conference on Wireless Networks and Mobile Communications (WINCOM)",
+    "new": false
+   },
+   {
+    "title": "FGS-Net: A Visibility Estimation Method Based on Statistical Feature Stream in Fog Area",
+    "year": 2023,
+    "doi": "10.21203/rs.3.rs-2284950/v1",
+    "venue": "Research Square",
+    "new": false
+   },
+   {
+    "title": "Enhancing Road Safety: Real-Time Classification of Low Visibility Foggy Weather Using ABNet Deep-Learning Model",
+    "year": 2024,
+    "doi": "10.1061/jtepbs.teeng-8492",
+    "venue": "Journal of Transportation Engineering Part A Systems",
+    "new": false
+   },
+   {
+    "title": "Weather Prediction Based on the Cloud Images Using Machine and Deep Learning Algorithms",
+    "year": 2025,
+    "doi": "10.1109/incip64058.2025.11020379",
+    "venue": "International Conference on Next Generation Communication & Information Processing (INCIP)",
+    "new": true
+   },
+   {
+    "title": "HFGR: Hierarchical Fine‐Grained Regression for Visibility Estimation",
+    "year": 2025,
+    "doi": "10.1049/ipr2.70191",
+    "venue": "IET Image Processing",
+    "new": false
+   },
+   {
+    "title": "Multi-step LSTM Prediction Model for Visibility Prediction",
+    "year": 2020,
+    "doi": "10.1109/ijcnn48605.2020.9206744",
+    "venue": "International Joint Conference on Neural Networks (IJCNN)",
+    "new": true
+   },
+   {
+    "title": "The Acceptance Status of Traditional Moral Culture in Colleges and Universities Using Convolutional Neural Network",
+    "year": 2022,
+    "doi": "10.1155/2022/7868591",
+    "venue": "Scientific Programming",
+    "new": true
+   },
+   {
+    "title": "Visual Weather Property Prediction by Multi-Task Learning and Two-Dimensional RNNs",
+    "year": 2021,
+    "doi": "10.3390/atmos12050584",
+    "venue": "Atmosphere",
+    "new": true
+   },
+   {
+    "title": "Efficient Resnet Model for Atmospheric Visibility Classification",
+    "year": 2021,
+    "doi": "10.1109/gcat52182.2021.9587701",
+    "venue": "IEEE Global Conference for Advancement in Technology (GCAT)",
+    "new": false
+   },
+   {
+    "title": "Weather Visibility Sensor Network: Platform Characterization",
+    "year": 2023,
+    "doi": "10.1109/coins57856.2023.10189260",
+    "venue": "IEEE International Conference on Omni-layer Intelligent Systems (COINS)",
+    "new": true
+   },
+   {
+    "title": "Application of K-Nearest Neighbor Classification for Static Webcams Visibility Observation",
+    "year": 2023,
+    "doi": "10.1155/2023/6285569",
+    "venue": "Advances in Meteorology",
+    "new": true
+   },
+   {
+    "title": "Visibility Estimation Based on Weakly Supervised Learning under Discrete Label Distribution",
+    "year": 2023,
+    "doi": "10.3390/s23239390",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "Multi‐site collaborative forecasting of regional visibility based on spatiotemporal convolutional network",
+    "year": 2024,
+    "doi": "10.1002/met.2206",
+    "venue": "Meteorological Applications",
+    "new": true
+   },
+   {
+    "title": "Airport Visibility Classification Based on Multimodal Fusion of Image-Tabular Data",
+    "year": 2024,
+    "doi": "10.1109/access.2024.3482969",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "A Visibility Level Evaluation and Prediction Algorithm for Airports Based on Multimodal Information",
+    "year": 2024,
+    "doi": "10.1109/eiecs63941.2024.10800538",
+    "venue": "International Conference on Electronic Information Engineering and Computer Science (EIECS)",
+    "new": false
+   },
+   {
+    "title": "A Contribution to the Prevailing Visibility Prediction Based on Neural Network Approach",
+    "year": 2024,
+    "doi": "10.23919/ntsp61680.2024.10726309",
+    "venue": "New Trends in Signal Processing (NTSP)",
+    "new": false
+   },
+   {
+    "title": "Low-light enhancement network for nighttime highway visibility estimation in foggy weather",
+    "year": 2024,
+    "doi": "10.1117/1.jei.33.5.053021",
+    "venue": "Journal of Electronic Imaging",
+    "new": false
+   },
+   {
+    "title": "Neuroscientific insights about computer vision models: a concise review",
+    "year": 2024,
+    "doi": "10.1007/s00422-024-00998-9",
+    "venue": "Biological Cybernetics",
+    "new": true
+   },
+   {
+    "title": "Deep Learning Models for Visibility Forecasting",
+    "year": 2019,
+    "doi": "",
+    "venue": null,
+    "new": true
+   },
+   {
+    "title": "P‐76: Adaptive Phase‐Correction Scheme for Enhancing the Sensing Image Quality of an Ultrasonic Fingerprint‐Sensor Integrated OLED System",
+    "year": 2021,
+    "doi": "10.1002/sdtp.14958",
+    "venue": "SID Symposium Digest of Technical Papers",
+    "new": true
+   },
+   {
+    "title": "Estimation and prediction of fog day-based visibility based on convolutional neural network",
+    "year": 2021,
+    "doi": "10.1117/12.2611940",
+    "venue": "International Conference on Image Processing and Intelligent Control (IPIC)",
+    "new": false
+   },
+   {
+    "title": "The ODeLIndA Dataset for Field-of-View Obstruction Detection Using Transfer Learning for Real-Time Industrial Applications",
+    "year": 2022,
+    "doi": "10.1007/978-3-031-21441-7_14",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Photographic Visualization of Weather Forecasts with Generative Adversarial Networks",
+    "year": 2023,
+    "doi": "10.1175/aies-d-22-0028.1",
+    "venue": "Artificial Intelligence for the Earth Systems",
+    "new": true
+   },
+   {
+    "title": "Multiscale deformable convolution for RGB-FIR multimodal visibility estimation",
+    "year": 2023,
+    "doi": "10.1007/s11042-023-17047-5",
+    "venue": "Multimedia Tools and Applications",
+    "new": false
+   },
+   {
+    "title": "Video visibility prediction method for foggy weather based on spatio-temporal variation features",
+    "year": 2024,
+    "doi": "10.1117/12.3021344",
+    "venue": "International Conference on Computer Vision and Data Mining (ICCVDM)",
+    "new": false
+   },
+   {
+    "title": "A Study on the Algorithm for Measuring Sea Fog Intensity Using Real Sea Images and Its Performance Verification",
+    "year": 2024,
+    "doi": "10.1109/oceans51537.2024.10752613",
+    "venue": "MTS/IEEE OCEANS Conference (OCEANS)",
+    "new": true
+   },
+   {
+    "title": "The recognition of wire icing risk levels based on deep learning",
+    "year": 2025,
+    "doi": "10.48130/emst-0025-0006",
+    "venue": "Emergency Management Science and Technology",
+    "new": true
+   },
+   {
+    "title": "An Intelligent Visibility Retrieval Framework Combining Meteorological Factors and Image Features",
+    "year": 2025,
+    "doi": "10.3724/j.1006-8775.2025.033",
+    "venue": "Journal of Tropical Meteorology",
+    "new": true
+   },
+   {
+    "title": "Physics-Based Explainable AI for ECG Segmentation: A Lightweight Model",
+    "year": 2025,
+    "doi": "10.48550/arxiv.2508.15872",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Forecasting Visibility with Attention-based LSTM-GRU Network at NSCBI Airport, Kolkata",
+    "year": 2025,
+    "doi": "10.1109/earthsense66084.2025.11297229",
+    "venue": "IEEE International Conference on Next-Gen Technologies of Artificial Intelligence and Geoscience Remote Sensing (EarthSense)",
+    "new": false
+   },
+   {
+    "title": "Atmospheric Visibility Estimation From Photographs via Large Language Models, or Can ChatGPT Tell the Weather?",
+    "year": 2026,
+    "doi": "10.2514/6.2026-2262",
+    "venue": "AIAA SciTech Forum",
+    "new": true
+   },
+   {
+    "title": "VisHKO: A new weather image dataset for deep learning-based atmospheric visibility estimation",
+    "year": 2026,
+    "doi": "10.1007/s11760-026-05113-y",
+    "venue": "Signal Image and Video Processing",
+    "new": false
+   },
+   {
+    "title": "A Deep Hybrid CNN–ViT Architecture Incorporating Advanced 3D Features for the Estimation of Visibility and Runway Visual Range",
+    "year": 2026,
+    "doi": "10.21203/rs.3.rs-8678337/v1",
+    "venue": "Research Square",
+    "new": false
+   },
+   {
+    "title": "Hybrid Deep Learning and Bayesian Framework for Long-Term Fog Forecasting: A Case Study at Lucknow Airport in the Indo-Gangetic Plains",
+    "year": 2026,
+    "doi": "10.30564/jasr.v9i2.13144",
+    "venue": "Journal of Atmospheric Science Research",
+    "new": true
+   },
+   {
+    "title": "The Power of the Convolutional Neural Network in Forecasting the Olympic Medals",
+    "year": 2026,
+    "doi": "10.1007/978-3-032-17918-0_11",
+    "venue": "Sustainable civil infrastructures",
+    "new": true
+   },
+   {
+    "title": "Forecasting of ozone along with its contributing pollutants using multivariate time series analysis",
+    "year": 2026,
+    "doi": "10.1063/5.0329864",
+    "venue": "AIP conference proceedings",
+    "new": true
+   },
+   {
+    "title": "Visibility Prediction and Diagnostic Interpretation Based on Comparative Modelling for Sustainable Urban Environmental Management: A Chengdu Study from November 2021 to October 2024",
+    "year": 2026,
+    "doi": "10.3390/atmos17080765",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Research on inland waterway visibility detection based on residual networks",
+    "year": 2026,
+    "doi": "10.1117/12.3122755",
+    "venue": "International Conference on Electromechanical Control Technology and Transportation (ICECTT)",
+    "new": true
+   },
+   {
+    "title": "Forecasting farmland dew intensity using deep learning models optimized via an improved snow goose algorithm",
+    "year": 2026,
+    "doi": "10.1016/j.compag.2026.112516",
+    "venue": "Computers and Electronics in Agriculture",
+    "new": true
+   },
+   {
+    "title": "Application-Driven Perspective on Benchmark Datasets for Single Image Dehazing",
+    "year": 2026,
+    "doi": "10.32604/cmc.2026.088839",
+    "venue": "Computers, materials & continua/Computers, materials & continua (Print)",
+    "new": false
+   },
+   {
+    "title": "Different Timescales, Different Signals: Multimodal Landmark-Visibility Prediction in a Long-Term Webcam Network",
+    "year": 2026,
+    "doi": "10.48550/arxiv.2611.18707",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Small Data in Long-Term Environmental Vision: Annotation Noise, Gamification, and Label-Budget Scaling",
+    "year": 2026,
+    "doi": "10.48550/arxiv.2611.18706",
+    "venue": "arXiv",
+    "new": true
+   },
+   {
+    "title": "Validating AI Atmospheric Visibility Estimators Using Human Observers",
+    "year": 2026,
+    "doi": "10.1109/dasc70579.2026.11788026",
+    "venue": "IEEE/AIAA Digital Avionics Systems Conference (DASC)",
+    "new": true
+   },
+   {
+    "title": "Development of new data-driven frameworks based on feature selection, ensemble learning and eXplainable Artificial Intelligence for improving and understanding extreme meteorological events predictions.",
+    "year": 2025,
+    "doi": "",
+    "venue": "e_Buah",
+    "new": true
+   }
+  ]
+ },
+ "0087": {
+  "title": "VISOR-NET: Visibility Estimation Based on Deep Ordinal Relative Learning under Discrete-Level Labels",
+  "n_refs": 41,
+  "n_back": 41,
+  "n_fwd": 18,
+  "backward": [
+   {
+    "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+    "year": 2014,
+    "doi": "10.48550/arxiv.1409.1556",
+    "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+    "new": true
+   },
+   {
+    "title": "ImageNet classification with deep convolutional neural networks",
+    "year": 2017,
+    "doi": "10.1145/3065386",
+    "venue": "Communications of the ACM",
+    "new": true
+   },
+   {
+    "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+    "year": 2015,
+    "doi": "10.48550/arxiv.1502.03167",
+    "venue": "International Conference on Machine Learning",
+    "new": true
+   },
+   {
+    "title": "FaceNet: A unified embedding for face recognition and clustering",
+    "year": 2015,
+    "doi": "10.1109/cvpr.2015.7298682",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Single Image Haze Removal Using Dark Channel Prior",
+    "year": 2010,
+    "doi": "10.1109/tpami.2010.168",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "new": true
+   },
+   {
+    "title": "Indoor Segmentation and Support Inference from RGBD Images",
+    "year": 2012,
+    "doi": "10.1007/978-3-642-33715-4_54",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Benchmarking Single-Image Dehazing and Beyond",
+    "year": 2018,
+    "doi": "10.1109/tip.2018.2867951",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "Visibility in bad weather from a single image",
+    "year": 2008,
+    "doi": "10.1109/cvpr.2008.4587643",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Deep Ordinal Regression Network for Monocular Depth Estimation",
+    "year": 2018,
+    "doi": "10.1109/cvpr.2018.00214",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Vision and the Atmosphere",
+    "year": 2002,
+    "doi": "10.1023/a:1016328200723",
+    "venue": "International Journal of Computer Vision",
+    "new": true
+   },
+   {
+    "title": "Fast visibility restoration from a single color or gray level image",
+    "year": 2009,
+    "doi": "10.1109/iccv.2009.5459251",
+    "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+    "new": true
+   },
+   {
+    "title": "Relative attributes",
+    "year": 2011,
+    "doi": "10.1109/iccv.2011.6126281",
+    "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+    "new": true
+   },
+   {
+    "title": "Deep Relative Distance Learning: Tell the Difference between Similar Vehicles",
+    "year": 2016,
+    "doi": "10.1109/cvpr.2016.238",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Ordinal Regression with Multiple Output CNN for Age Estimation",
+    "year": 2016,
+    "doi": "10.1109/cvpr.2016.532",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "A Simple Approach to Ordinal Classification",
+    "year": 2001,
+    "doi": "10.1007/3-540-44795-4_13",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Ordinal Regression Methods: Survey and Experimental Study",
+    "year": 2015,
+    "doi": "10.1109/tkde.2015.2457911",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "new": true
+   },
+   {
+    "title": "Kernel Discriminant Learning for Ordinal Regression",
+    "year": 2009,
+    "doi": "10.1109/tkde.2009.170",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "new": true
+   },
+   {
+    "title": "Reduction from Cost-Sensitive Ordinal Ranking to Weighted Binary Classification",
+    "year": 2012,
+    "doi": "10.1162/neco_a_00265",
+    "venue": "Neural Computation",
+    "new": true
+   },
+   {
+    "title": "Relative CNN-RNN: Learning Relative Atmospheric Visibility From Images",
+    "year": 2018,
+    "doi": "10.1109/tip.2018.2857219",
+    "venue": "IEEE Transactions on Image Processing",
+    "new": true
+   },
+   {
+    "title": "VisNet: Deep Convolutional Neural Networks for Forecasting Atmospheric Visibility",
+    "year": 2019,
+    "doi": "10.3390/s19061343",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "A Constrained Deep Neural Network for Ordinal Regression",
+    "year": 2018,
+    "doi": "10.1109/cvpr.2018.00093",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Using user generated online photos to estimate and monitor air pollution in major cities",
+    "year": 2015,
+    "doi": "10.1145/2808492.2808564",
+    "venue": "International Conference on Internet Multimedia Computing and Service",
+    "new": true
+   },
+   {
+    "title": "Visibility monitoring using conventional roadside cameras – Emerging applications",
+    "year": 2011,
+    "doi": "10.1016/j.trc.2011.11.012",
+    "venue": "Transportation Research Part C Emerging Technologies",
+    "new": true
+   },
+   {
+    "title": "Visibility: How Applicable is the Century-Old Koschmieder Model?",
+    "year": 2016,
+    "doi": "10.1175/jas-d-16-0102.1",
+    "venue": "Journal of the Atmospheric Sciences",
+    "new": false
+   },
+   {
+    "title": "A Neural network approach to visibility range estimation under foggy weather conditions",
+    "year": 2017,
+    "doi": "10.1016/j.procs.2017.08.304",
+    "venue": "Procedia Computer Science",
+    "new": false
+   },
+   {
+    "title": "Meteorological Visibility Evaluation on Webcam Weather Image Using Deep Learning Features",
+    "year": 2017,
+    "doi": "10.7763/ijcte.2017.v9.1186",
+    "venue": "International Journal of Computer Theory and Engineering",
+    "new": false
+   },
+   {
+    "title": "Image-Based Visibility Estimation Algorithm for Intelligent Transportation Systems",
+    "year": 2018,
+    "doi": "10.1109/access.2018.2884225",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "Deep Relative Attributes",
+    "year": 2017,
+    "doi": "10.1007/978-3-319-54193-8_8",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Prediction of Ordinal Classes Using Regression Trees",
+    "year": 2000,
+    "doi": "10.1007/3-540-39963-1_45",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Relative Parts: Distinctive Parts for Learning Relative Attributes",
+    "year": 2014,
+    "doi": "10.1109/cvpr.2014.462",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "new": true
+   },
+   {
+    "title": "Impact of reduced visibility from fog on traffic sign detection",
+    "year": 2014,
+    "doi": "10.1109/ivs.2014.6856535",
+    "venue": "IEEE Intelligent Vehicles Symposium",
+    "new": false
+   },
+   {
+    "title": "Application of convolutional neural networks for visibility estimation of CCTV images",
+    "year": 2018,
+    "doi": "10.1109/icoin.2018.8343247",
+    "venue": "International Conference on Information Networking",
+    "new": false
+   },
+   {
+    "title": "An Ensemble Of Weighted Support Vector Machines For Ordinal Regression",
+    "year": 2007,
+    "doi": "10.5281/zenodo.1329451",
+    "venue": "Ghent University Academic Bibliography (Ghent University)",
+    "new": true
+   },
+   {
+    "title": "Relative Forest for Attribute Prediction",
+    "year": 2013,
+    "doi": "10.1007/978-3-642-37331-2_24",
+    "venue": "Lecture notes in computer science",
+    "new": true
+   },
+   {
+    "title": "Short-range visibility forecast by means of neural-network modelling: a case-study",
+    "year": 1995,
+    "doi": "10.1007/bf02506781",
+    "venue": "Il Nuovo Cimento C",
+    "new": true
+   },
+   {
+    "title": "Single Image-Based Scene Visibility Estimation",
+    "year": 2019,
+    "doi": "10.1109/access.2019.2894658",
+    "venue": "IEEE Access",
+    "new": true
+   },
+   {
+    "title": "Adaptive Metric Learning Vector Quantization for Ordinal Classification",
+    "year": 2012,
+    "doi": "10.1162/neco_a_00358",
+    "venue": "Neural Computation",
+    "new": true
+   },
+   {
+    "title": "Visibility Detection in Foggy Environment",
+    "year": 2015,
+    "doi": "10.1109/cscs.2015.56",
+    "venue": "International Conference on Control Systems and Computer Science",
+    "new": true
+   },
+   {
+    "title": "Fog – boon or bane?",
+    "year": 2011,
+    "doi": "10.3112/erdkunde.2011.03.01",
+    "venue": "Erdkunde",
+    "new": true
+   },
+   {
+    "title": "VISIBILITY ESTIMATES FROM ATMOSPHERIC AND RADIOMETRIC VARIABLES USING ARTIFICIAL NEURAL NETWORKS",
+    "year": 2017,
+    "doi": "10.2495/air170131",
+    "venue": "WIT transactions on ecology and the environment",
+    "new": true
+   },
+   {
+    "title": "Visibility distance estimation in foggy situations and single image dehazing based on transmission computation model",
+    "year": 2018,
+    "doi": "10.1049/iet-ipr.2017.0323",
+    "venue": "IET Image Processing",
+    "new": false
+   }
+  ],
+  "forward": [
+   {
+    "title": "Deep Learning-Based Dynamic Region of Interest Autofocus Method for Grayscale Image",
+    "year": 2024,
+    "doi": "10.3390/s24134336",
+    "venue": "Sensors",
+    "new": true
+   },
+   {
+    "title": "Atmospheric visibility estimation: a review of deep learning approach",
+    "year": 2023,
+    "doi": "10.1007/s11042-023-16855-z",
+    "venue": "Multimedia Tools and Applications",
+    "new": false
+   },
+   {
+    "title": "A hybrid deep learning framework for image-based visibility and runway visual range estimation for aviation services",
+    "year": 2026,
+    "doi": "10.1016/j.jastp.2026.106762",
+    "venue": "Journal of Atmospheric and Solar-Terrestrial Physics",
+    "new": false
+   },
+   {
+    "title": "A Range-Aware Attention Framework for Meteorological Visibility Estimation",
+    "year": 2026,
+    "doi": "10.3390/s26061893",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "Driving in the Rain: A Survey toward Visibility Estimation through Windshields",
+    "year": 2023,
+    "doi": "10.1155/2023/9939174",
+    "venue": "International Journal of Intelligent Systems",
+    "new": false
+   },
+   {
+    "title": "Deep Quantified Visibility Estimation for Traffic Image",
+    "year": 2022,
+    "doi": "10.3390/atmos14010061",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "Joint Modeling of Pixel-Wise Visibility and Fog Structure for Real-World Scene Understanding",
+    "year": 2025,
+    "doi": "10.3390/atmos16101161",
+    "venue": "Atmosphere",
+    "new": false
+   },
+   {
+    "title": "HFGR: Hierarchical Fine‐Grained Regression for Visibility Estimation",
+    "year": 2025,
+    "doi": "10.1049/ipr2.70191",
+    "venue": "IET Image Processing",
+    "new": false
+   },
+   {
+    "title": "UAV Based Weed Pressure Detection Through Relative Labelling",
+    "year": 2025,
+    "doi": "10.3390/rs17203434",
+    "venue": "Remote Sensing",
+    "new": true
+   },
+   {
+    "title": "Visibility Estimation Based on Weakly Supervised Learning under Discrete Label Distribution",
+    "year": 2023,
+    "doi": "10.3390/s23239390",
+    "venue": "Sensors",
+    "new": false
+   },
+   {
+    "title": "Estimating visibility via differential regression network",
+    "year": 2024,
+    "doi": "10.1007/s00530-024-01556-w",
+    "venue": "Multimedia Systems",
+    "new": true
+   },
+   {
+    "title": "Multiscale deformable convolution for RGB-FIR multimodal visibility estimation",
+    "year": 2023,
+    "doi": "10.1007/s11042-023-17047-5",
+    "venue": "Multimedia Tools and Applications",
+    "new": false
+   },
+   {
+    "title": "An Intelligent Visibility Retrieval Framework Combining Meteorological Factors and Image Features",
+    "year": 2025,
+    "doi": "10.3724/j.1006-8775.2025.033",
+    "venue": "Journal of Tropical Meteorology",
+    "new": true
+   },
+   {
+    "title": "VisHKO: A new weather image dataset for deep learning-based atmospheric visibility estimation",
+    "year": 2026,
+    "doi": "10.1007/s11760-026-05113-y",
+    "venue": "Signal Image and Video Processing",
+    "new": false
+   },
+   {
+    "title": "A Deep Hybrid CNN–ViT Architecture Incorporating Advanced 3D Features for the Estimation of Visibility and Runway Visual Range",
+    "year": 2026,
+    "doi": "10.21203/rs.3.rs-8678337/v1",
+    "venue": "Research Square",
+    "new": false
+   },
+   {
+    "title": "Risk assessment of older drivers' takeover in low visibility conditions considering different pre-takeover task states",
+    "year": 2026,
+    "doi": "10.1016/j.ergon.2026.104038",
+    "venue": "International Journal of Industrial Ergonomics",
+    "new": true
+   },
+   {
+    "title": "Visual Visibility Estimation with Physics-Aware Ordinal Prompt Learning",
+    "year": 2026,
+    "doi": "10.1109/icme66108.2026.11791641",
+    "venue": "IEEE International Conference on Multimedia and Expo (ICME)",
+    "new": false
+   },
+   {
+    "title": "Multimodal Ordinal Learning for Atmospheric Visibility Recognition Using Visual and Meteorological Data",
+    "year": 2026,
+    "doi": "10.3390/s26237748",
+    "venue": "Sensors",
+    "new": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+[
+ {"id":"S1","theme":"Görüntü tabanlı görüş tahmini + derin öğrenme","query":"(\"visibility estimation\" OR \"visibility detection\" OR \"visibility prediction\" OR \"visibility measurement\" OR \"visibility recognition\") AND (image OR images OR camera OR video) AND (deep OR CNN OR convolutional OR \"neural network\")"},
+ {"id":"S2","theme":"Sis/pus + meteorolojik görüş + kamera","query":"(fog OR foggy OR haze OR hazy) AND (\"visibility distance\" OR \"meteorological visibility\" OR \"meteorological optical range\" OR \"atmospheric visibility\") AND (camera OR image OR images OR video)"},
+ {"id":"S3","theme":"Transfer öğrenme","query":"visibility AND (fog OR haze OR weather OR atmospheric) AND (\"transfer learning\" OR \"pre-trained\" OR pretrained OR \"fine-tuning\")"},
+ {"id":"S4","theme":"Attention mekanizmaları","query":"visibility AND (fog OR haze OR atmospheric) AND (\"attention mechanism\" OR \"channel attention\" OR \"spatial attention\" OR \"coordinate attention\" OR \"squeeze-and-excitation\" OR CBAM OR transformer)"},
+ {"id":"S5","theme":"Sentetik sis verisi ve alan uyarlama","query":"(\"synthetic fog\" OR \"fog simulation\" OR \"foggy images\" OR \"simulated fog\" OR \"Koschmieder\") AND (visibility OR \"domain adaptation\" OR \"domain gap\" OR \"synthetic-to-real\")"},
+ {"id":"S6","theme":"Derleme çalışmaları","query":"(visibility OR fog) AND (\"atmospheric visibility\" OR \"visibility estimation\" OR \"fog detection\") AND (review OR survey OR overview)"},
+ {"id":"S7","theme":"Türkçe kaynaklar","query":"(\"görüş mesafesi\" OR \"görüş uzaklığı\" OR \"görüş mesafesinin\") AND (sis OR görüntü OR \"derin öğrenme\")"}
+]

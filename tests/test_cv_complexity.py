@@ -73,3 +73,36 @@ def test_summarise_and_analyze():
     assert set(result["pareto_time"]) == {"A", "B"}
     assert result["recommendation"]["candidate"] == "A"
     assert table.loc[table["candidate"] == "B", "oof_mae_mor_m"].item() == pytest.approx(40 * 0.7658)
+
+
+# --- supplementary stability measurement (Section 13 row 12.12.2026) ---
+
+def test_round_orders_are_permutations_and_reproducible():
+    ids = ["A", "B", "C", "D", "E"]
+    orders = c.round_orders(ids, rounds=3, seed=42)
+    assert len(orders) == 3 and all(sorted(o) == ids for o in orders)
+    assert orders == c.round_orders(ids, rounds=3, seed=42)
+    assert len({tuple(o) for o in orders}) > 1
+
+
+def test_analyze_supplementary():
+    inter = pd.DataFrame({
+        "candidate": ["B-VGG11"] * 4 + ["B-R18"] * 4, "round": [1, 1, 2, 2] * 2,
+        "position": 0, "call": [0, 1] * 4,
+        "ms": [7.0, 7.0, 7.2, 7.2, 6.0, 6.0, 12.0, 12.0],
+    })
+    tp = pd.DataFrame({
+        "candidate": ["B-VGG11"] * 2 + ["B-R18"] * 2, "round": [1, 2, 1, 2], "batch_index": 0,
+        "batch_ms": [100.0, 100.0, np.nan, np.nan], "images_per_s": [320.0, 336.0, np.nan, np.nan],
+        "measured": [True, True, False, False],
+    })
+    primary = pd.DataFrame({"candidate": ["B-VGG11", "B-R18"], "gpu_mean_ms": [7.0, 8.0],
+                            "round_difference_pct": [4.0, -47.0]})
+    result, table = c.analyze_supplementary(inter, tp, primary)
+    t = table.set_index("candidate")
+    assert t.loc["B-VGG11", "b1_stable"] and not t.loc["B-R18", "b1_stable"]
+    assert t.loc["B-VGG11", "family"] == "VGG" and t.loc["B-R18", "family"] == "resnet18"
+    assert t.loc["B-VGG11", "b32_round_difference_pct"] == pytest.approx(5.0)
+    assert result["b32_not_measured"] == ["B-R18"]
+    assert result["stable_total"] == 1
+    assert c.family("P7") == "P5-P7"

@@ -23,6 +23,8 @@ Usage
 python -m src.evaluation.cv_complexity time
 python -m src.evaluation.cv_complexity analyze
 python -m src.evaluation.cv_complexity plot      # figure only, from saved outputs
+python -m src.evaluation.cv_complexity supp-time      # supplementary stability (row 12.12.2026)
+python -m src.evaluation.cv_complexity supp-analyze
 
 Outputs: results/cv/complexity/{timing.csv, complexity.csv, analysis.json},
 figures/cv_complexity_pareto.png (no dataset images; all committed).
@@ -299,6 +301,166 @@ def run_analyze() -> None:
                                              "pareto_time", "recommendation")}, indent=2))
 
 
+# =============================================================================
+# Supplementary stability measurement (Section 13 row 12.12.2026)
+# =============================================================================
+
+SUPP_DIR = OUTPUT_DIR / "supplementary"
+SUPP_ROUNDS = 5
+SUPP_WARMUP = 20
+SUPP_TIMED = 100
+SUPP_SEED = 42
+STABLE_CV = 0.10
+BATCH = 32
+BATCH_ROUNDS = 2
+BATCH_WARMUP = 5
+BATCH_TIMED = 30
+
+
+def round_orders(candidates: list[str], rounds: int = SUPP_ROUNDS, seed: int = SUPP_SEED) -> list[list[str]]:
+    """One random permutation per round from a single generator."""
+
+    rng = np.random.default_rng(seed)
+    return [[candidates[i] for i in rng.permutation(len(candidates))] for _ in range(rounds)]
+
+
+def run_supplementary() -> None:
+    import torch
+
+    from src.models.cv_candidates import ALL_CANDIDATES, CandidateModel
+
+    if (SUPP_DIR / "interleaved.csv").exists():
+        raise FileExistsError(f"{SUPP_DIR} already holds results; the measurement is run once.")
+    if not torch.cuda.is_available():
+        raise RuntimeError("The supplementary timing must run on the GPU.")
+    device = torch.device("cuda")
+    torch.backends.cudnn.benchmark = False
+    sync = torch.cuda.synchronize
+    single = fixed_input().to(device)
+    batch = single.repeat(BATCH, 1, 1, 1)
+    by_id = {c.candidate_id: c for c in ALL_CANDIDATES}
+    order = list(by_id)
+
+    def build(cid):
+        return CandidateModel(by_id[cid], pretrained=True).eval().to(device)
+
+    def release(model):
+        model.to("cpu")
+        del model
+        torch.cuda.empty_cache()
+
+    started = time.perf_counter()
+    orders = round_orders(order)
+    rows = []
+    for round_index, sequence in enumerate(orders, start=1):
+        for position, cid in enumerate(sequence):
+            model = build(cid)
+            times = time_model(model, single, SUPP_WARMUP, SUPP_TIMED, sync)
+            release(model)
+            rows.append(pd.DataFrame({"candidate": cid, "round": round_index, "position": position,
+                                      "call": np.arange(SUPP_TIMED), "ms": times * 1000.0}))
+        print(f"  batch 1, round {round_index}/{SUPP_ROUNDS} done "
+              f"({(time.perf_counter() - started) / 60:.1f} min)", flush=True)
+    interleaved = pd.concat(rows, ignore_index=True)
+
+    rows = []
+    for round_index in range(1, BATCH_ROUNDS + 1):
+        sequence = order if round_index == 1 else order[::-1]
+        for cid in sequence:
+            model = build(cid)
+            try:
+                times = time_model(model, batch, BATCH_WARMUP, BATCH_TIMED, sync)
+                rows.append(pd.DataFrame({"candidate": cid, "round": round_index, "batch_index": np.arange(BATCH_TIMED),
+                                          "batch_ms": times * 1000.0, "images_per_s": BATCH / times,
+                                          "measured": True}))
+            except torch.cuda.OutOfMemoryError:
+                rows.append(pd.DataFrame({"candidate": [cid], "round": [round_index], "batch_index": [np.nan],
+                                          "batch_ms": [np.nan], "images_per_s": [np.nan], "measured": [False]}))
+            release(model)
+        print(f"  batch {BATCH}, round {round_index}/{BATCH_ROUNDS} done "
+              f"({(time.perf_counter() - started) / 60:.1f} min)", flush=True)
+    throughput = pd.concat(rows, ignore_index=True)
+
+    SUPP_DIR.mkdir(parents=True, exist_ok=True)
+    interleaved.to_csv(SUPP_DIR / "interleaved.csv", index=False)
+    throughput.to_csv(SUPP_DIR / "throughput.csv", index=False)
+    (SUPP_DIR / "round_orders.json").write_text(json.dumps(orders, indent=1), encoding="utf-8")
+    meta = {"gpu": torch.cuda.get_device_name(0), "torch": torch.__version__, "cudnn_benchmark": False,
+            "rounds_batch1": SUPP_ROUNDS, "warmup_batch1": SUPP_WARMUP, "timed_batch1": SUPP_TIMED,
+            "order_seed": SUPP_SEED, "batch": BATCH, "rounds_batch": BATCH_ROUNDS,
+            "warmup_batch": BATCH_WARMUP, "timed_batch": BATCH_TIMED,
+            "seconds": time.perf_counter() - started, "created": date.today().isoformat()}
+    (SUPP_DIR / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"Supplementary timing written in {meta['seconds'] / 60:.1f} min. Next: supp-analyze.")
+
+
+def family(cid: str) -> str:
+    from src.models.cv_candidates import get_candidate
+
+    if cid in ("P5", "P6", "P7"):
+        return "P5-P7"
+    backbone = get_candidate(cid).backbone
+    return "VGG" if backbone.startswith("vgg") else backbone
+
+
+def analyze_supplementary(interleaved: pd.DataFrame, throughput: pd.DataFrame,
+                          primary: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
+    rows = []
+    for cid, part in interleaved.groupby("candidate", sort=False):
+        means = part.groupby("round")["ms"].mean()
+        tp = throughput[throughput["candidate"] == cid]
+        measured = bool(tp["measured"].all())
+        r_med = tp[tp["measured"]].groupby("round")["images_per_s"].median()
+        rows.append({
+            "candidate": cid, "family": family(cid),
+            "b1_median_ms": part["ms"].median(),
+            "b1_round_mean_median_ms": means.median(), "b1_round_mean_min_ms": means.min(),
+            "b1_round_mean_max_ms": means.max(),
+            "b1_round_cv": float(means.std(ddof=1) / means.mean()),
+            "b32_measured": measured,
+            "b32_images_per_s": float(tp.loc[tp["measured"], "images_per_s"].median()) if measured else np.nan,
+            "b32_round_difference_pct": float(100 * (r_med.get(2) - r_med.get(1)) / r_med.get(1)) if measured else np.nan,
+        })
+    table = pd.DataFrame(rows)
+    table["b1_stable"] = table["b1_round_cv"] <= STABLE_CV
+    table = table.merge(primary[["candidate", "gpu_mean_ms", "round_difference_pct"]].rename(
+        columns={"gpu_mean_ms": "primary_mean_ms", "round_difference_pct": "primary_round_difference_pct"}),
+        on="candidate", how="left", validate="one_to_one")
+    table["b1_median_vs_primary_pct"] = 100 * (table["b1_median_ms"] - table["primary_mean_ms"]) / table["primary_mean_ms"]
+    table["b32_rank"] = table["b32_images_per_s"].rank(ascending=False, method="min")
+
+    by_family = {}
+    for fam, part in table.groupby("family"):
+        by_family[fam] = {"n": int(len(part)), "stable": int(part["b1_stable"].sum()),
+                          "median_round_cv": float(part["b1_round_cv"].median()),
+                          "median_b32_images_per_s": float(part["b32_images_per_s"].median())}
+    result = {
+        "protocol": "Section 9.4 supplementary (Section 13 row 12.12.2026); descriptive, changes no primary result",
+        "n_candidates": int(len(table)),
+        "stable_threshold_cv": STABLE_CV,
+        "stable_total": int(table["b1_stable"].sum()),
+        "by_family": by_family,
+        "b32_not_measured": table.loc[~table["b32_measured"], "candidate"].tolist(),
+        "b32_round_difference_pct": {"median_abs": float(table["b32_round_difference_pct"].abs().median()),
+                                     "max_abs": float(table["b32_round_difference_pct"].abs().max())},
+        "created": date.today().isoformat(),
+    }
+    return result, table
+
+
+def run_supp_analyze() -> None:
+    path = SUPP_DIR / "analysis.json"
+    if path.exists():
+        raise FileExistsError(f"{path} already exists.")
+    interleaved = pd.read_csv(SUPP_DIR / "interleaved.csv")
+    throughput = pd.read_csv(SUPP_DIR / "throughput.csv")
+    primary = pd.read_csv(OUTPUT_DIR / "complexity.csv")
+    result, table = analyze_supplementary(interleaved, throughput, primary)
+    table.to_csv(SUPP_DIR / "stability.csv", index=False)
+    path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    print(json.dumps(result, indent=2))
+
+
 def run_plot() -> None:
     """Re-render the figure from the saved table and analysis (no new computation)."""
 
@@ -309,9 +471,10 @@ def run_plot() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Section 9.4: complexity and GPU timing.")
-    parser.add_argument("command", choices=["time", "analyze", "plot"])
+    parser.add_argument("command", choices=["time", "analyze", "plot", "supp-time", "supp-analyze"])
     args = parser.parse_args()
-    {"time": run_time, "analyze": run_analyze, "plot": run_plot}[args.command]()
+    {"time": run_time, "analyze": run_analyze, "plot": run_plot,
+     "supp-time": run_supplementary, "supp-analyze": run_supp_analyze}[args.command]()
 
 
 if __name__ == "__main__":

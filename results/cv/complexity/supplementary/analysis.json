@@ -1,0 +1,50 @@
+{
+  "protocol": "Section 9.4 supplementary (Section 13 row 12.12.2026); descriptive, changes no primary result",
+  "n_candidates": 47,
+  "stable_threshold_cv": 0.1,
+  "stable_total": 26,
+  "by_family": {
+    "P5-P7": {
+      "n": 3,
+      "stable": 0,
+      "median_round_cv": 0.2487456511619554,
+      "median_b32_images_per_s": 198.6790327831111
+    },
+    "VGG": {
+      "n": 24,
+      "stable": 23,
+      "median_round_cv": 0.03195373927166737,
+      "median_b32_images_per_s": 119.66350385836628
+    },
+    "resnet101": {
+      "n": 4,
+      "stable": 0,
+      "median_round_cv": 0.12668218629053715,
+      "median_b32_images_per_s": 127.09307508537566
+    },
+    "resnet18": {
+      "n": 4,
+      "stable": 0,
+      "median_round_cv": 0.29965786061167554,
+      "median_b32_images_per_s": 711.5941622670002
+    },
+    "resnet34": {
+      "n": 4,
+      "stable": 1,
+      "median_round_cv": 0.15239967917441777,
+      "median_b32_images_per_s": 393.3805320365134
+    },
+    "resnet50": {
+      "n": 8,
+      "stable": 2,
+      "median_round_cv": 0.16494247185684235,
+      "median_b32_images_per_s": 221.72092618886225
+    }
+  },
+  "b32_not_measured": [],
+  "b32_round_difference_pct": {
+    "median_abs": 1.7269017311211838,
+    "max_abs": 7.858629795515881
+  },
+  "created": "2026-12-12"
+}

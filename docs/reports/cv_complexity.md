@@ -100,6 +100,110 @@ Kalın yazılanlar, en iyiler kümesindeki 14 adaydır. Pareto sütununda P, par
 - **Önerinin sağlamlığı:** Öneri bu belirsizlikten etkilenmiyor. Yalnızca 1. tur veya yalnızca 2. tur kullanılsa da, en iyiler kümesinde en hızlı dört aday B-VGG11 ailesidir. En hızlı ResNet adayı, 2. turda bile bu ailenin en yavaşından %26 daha yavaş (B-R50v1+SE@L 9.25 ms'ye karşı B-VGG11 7.32 ms). Bu ek denetim betimleyicidir; öneri kuralı iki turun ortalamasıyla uygulandı.
 - Ölçüm protokol gereği bir kez yapıldı ve tekrarlanmadı.
 
+## Ek kararlılık ölçümü (§13, 12.12.2026)
+
+Bu bölüm, birincil ölçümdeki ResNet kararsızlığı görüldükten sonra eklendi. Kural ölçümden önce sabitlendi (bdbee7d), kod 672488b. **Betimleyicidir:** Birincil ölçüm, Pareto cepheleri ve B-VGG11 önerisi değişmez.
+
+- **Batch 1, karışık sıra:** 5 tur; her turda adaylar rastgele sıraya konuldu (seed 42). Her turda her aday için 20 ısınma ve 100 ölçüm yapıldı.
+  - "Kararlı" etiketi: tur ortalamalarının değişim katsayısı ≤ %10.
+- **Batch 32 verimi:** 2 tur (düz ve ters sıra); her turda 5 ısınma ve 30 batch. 47 adayın hepsi belleğe sığdı.
+- Süre: 26.6 dk; ayarlar birincil ölçümle aynı.
+
+| Aile | Aday | Kararlı | Değişim katsayısı, medyan [aralık] | Batch 32 medyan (görüntü/s) |
+|---|---:|---:|---|---:|
+| VGG tabanlı (P1–P4 dahil) | 24 | 23 | %3.2 [1.0, 10.7] | 120 |
+| P5–P7 | 3 | 0 | %24.9 [18.4, 27.5] | 199 |
+| B-R18 ailesi | 4 | 0 | %30.0 [16.1, 35.2] | 712 |
+| B-R34 ailesi | 4 | 1 | %15.2 [5.4, 21.6] | 393 |
+| B-R50v1/v2 aileleri | 8 | 2 | %16.5 [5.3, 42.6] | 222 |
+| B-R101 ailesi | 4 | 0 | %12.7 [11.3, 14.4] | 127 |
+
+Aday bazında (batch 32 verimine göre sıralı):
+
+| Aday | Batch 1 medyan (ms) | Tur ortalamaları [en küçük, en büyük] (ms) | Değişim katsayısı | Kararlı | Birincil ortalama (ms) | Batch 32 (görüntü/s) | Batch 32 tur farkı (%) |
+|---|---:|---|---:|---|---:|---:|---:|
+| B-R18 | 6.25 | [4.22, 8.83] | 33.0% | hayır | 6.13 | 716.1 | -2.4 |
+| B-R18+SE@L | 7.34 | [4.04, 10.90] | 35.2% | hayır | 6.16 | 712.6 | -1.7 |
+| B-R18+CA@L | 8.82 | [5.24, 11.46] | 26.9% | hayır | 6.54 | 710.6 | -1.7 |
+| B-R18+CBAM@L | 8.04 | [6.77, 10.30] | 16.1% | hayır | 6.76 | 706.6 | -1.5 |
+| B-R34+CA@L | 14.05 | [13.70, 18.22] | 11.3% | hayır | 10.95 | 394.6 | -1.5 |
+| B-R34+SE@L | 12.79 | [13.74, 15.64] | 5.4% | evet | 9.79 | 394.0 | -1.9 |
+| B-R34+CBAM@L | 14.16 | [13.01, 22.04] | 21.6% | hayır | 10.25 | 392.7 | -2.0 |
+| B-R34 | 10.52 | [7.97, 14.04] | 19.2% | hayır | 10.00 | 390.6 | -2.7 |
+| B-VGG11 | 6.97 | [6.97, 7.54] | 3.2% | evet | 7.15 | 238.7 | -0.2 |
+| B-VGG11+SE@L | 7.00 | [7.18, 9.08] | 10.7% | hayır | 7.28 | 235.1 | -2.5 |
+| B-VGG11+CA@L | 7.22 | [7.21, 7.60] | 2.1% | evet | 7.13 | 233.3 | -1.7 |
+| B-VGG11+CBAM@L | 7.32 | [7.12, 7.95] | 4.6% | evet | 7.24 | 232.6 | -1.9 |
+| B-R50v2+SE@L | 19.62 | [18.23, 23.10] | 9.8% | evet | 13.94 | 223.2 | -1.9 |
+| B-R50v2 | 19.05 | [19.16, 22.12] | 5.3% | evet | 15.10 | 222.8 | -2.4 |
+| B-R50v1+SE@L | 17.23 | [12.92, 21.76] | 20.1% | hayır | 13.39 | 222.8 | -2.1 |
+| B-R50v1 | 16.52 | [11.12, 23.62] | 24.7% | hayır | 13.30 | 222.2 | -2.9 |
+| B-R50v1+CA@L | 17.14 | [15.05, 20.94] | 12.9% | hayır | 14.51 | 221.3 | -2.1 |
+| B-R50v1+CBAM@L | 18.13 | [17.87, 22.85] | 10.2% | hayır | 14.56 | 220.6 | -1.7 |
+| B-R50v2+CBAM@L | 18.50 | [9.12, 22.87] | 29.9% | hayır | 13.79 | 219.0 | +0.9 |
+| B-R50v2+CA@L | 17.57 | [8.72, 23.92] | 42.6% | hayır | 19.22 | 215.4 | -2.1 |
+| P5 | 16.19 | [9.85, 22.50] | 27.5% | hayır | 19.45 | 210.8 | -3.7 |
+| P7 | 18.77 | [16.78, 25.62] | 18.4% | hayır | 18.96 | 198.7 | -0.1 |
+| P6 | 18.43 | [12.96, 25.11] | 24.9% | hayır | 19.29 | 197.2 | -7.9 |
+| B-VGG13 | 9.67 | [9.58, 10.86] | 4.9% | evet | 9.85 | 152.8 | -2.3 |
+| B-VGG13+SE@L | 9.63 | [9.52, 10.38] | 4.3% | evet | 9.65 | 151.5 | -2.4 |
+| B-VGG13+CBAM@L | 9.68 | [9.59, 10.34] | 3.0% | evet | 9.64 | 148.9 | -1.6 |
+| B-VGG13+CA@L | 9.76 | [9.72, 10.26] | 2.0% | evet | 9.95 | 148.8 | +0.0 |
+| B-R101 | 33.34 | [27.45, 40.43] | 14.4% | hayır | 25.86 | 130.7 | -2.9 |
+| B-R101+SE@L | 36.27 | [36.05, 49.22] | 13.8% | hayır | 31.88 | 127.3 | -0.5 |
+| B-R101+CBAM@L | 36.21 | [34.45, 46.53] | 11.3% | hayır | 32.71 | 126.9 | -0.5 |
+| B-R101+CA@L | 36.91 | [32.19, 44.80] | 11.5% | hayır | 34.26 | 124.5 | -5.0 |
+| B-VGG16G+CA@L | 12.53 | [12.37, 12.93] | 1.9% | evet | 12.76 | 120.3 | -1.4 |
+| B-VGG16G | 12.60 | [12.39, 13.43] | 3.3% | evet | 13.09 | 120.0 | -1.7 |
+| B-VGG16G+SE@L | 12.82 | [12.46, 13.29] | 2.6% | evet | 12.57 | 119.8 | -0.1 |
+| B-VGG16+CA@L | 12.71 | [12.76, 13.82] | 3.5% | evet | 13.01 | 119.8 | -1.5 |
+| B-VGG16 | 12.55 | [12.47, 13.96] | 4.8% | evet | 12.80 | 119.6 | -0.9 |
+| B-VGG16+SE@L | 12.74 | [12.58, 12.88] | 1.0% | evet | 12.84 | 119.4 | -0.4 |
+| B-VGG16G+CBAM@L | 12.84 | [12.35, 13.71] | 4.2% | evet | 12.75 | 119.4 | -1.2 |
+| B-VGG16+CBAM@L | 13.04 | [12.64, 13.87] | 3.5% | evet | 13.02 | 118.9 | +0.5 |
+| P1 | 12.92 | [12.55, 13.51] | 3.5% | evet | 12.97 | 114.6 | -3.8 |
+| P3 | 12.92 | [12.81, 13.48] | 2.1% | evet | 13.14 | 112.7 | -2.9 |
+| P2 | 13.16 | [12.99, 13.75] | 2.4% | evet | 13.37 | 112.6 | -2.7 |
+| P4 | 13.06 | [13.08, 13.94] | 2.7% | evet | 13.34 | 111.9 | -4.2 |
+| B-VGG19+SE@L | 15.94 | [15.78, 17.01] | 3.2% | evet | 16.16 | 99.5 | -1.7 |
+| B-VGG19+CA@L | 16.21 | [16.07, 16.74] | 1.6% | evet | 16.32 | 99.3 | -1.7 |
+| B-VGG19+CBAM@L | 15.70 | [15.60, 16.22] | 1.5% | evet | 16.16 | 98.9 | -2.2 |
+| B-VGG19 | 15.72 | [15.57, 17.11] | 4.0% | evet | 16.55 | 98.7 | -0.2 |
+
+**Bulgular:**
+
+1. **ResNet kararsızlığı sıradan kaynaklanmıyor.**
+   - Rastgele sırayla da VGG adaylarının 24'ünden 23'ü kararlı, ResNet tabanlı 23 adaydan yalnızca 3'ü kararlı.
+   - ResNet tur ortalamaları turdan tura düzensiz değişiyor. Örneğin B-R18: 4.6, 6.8, 8.8, 8.8, 4.2 ms.
+   - Yani birincil ölçümdeki "2. tur daha hızlı" örüntüsü, sabit bir sıra etkisi değil. Batch 1'de ResNet süreleri bu sistemde doğası gereği oynak.
+   - İşlemci tarafındaki çekirdek başlatma yükü olası bir açıklama, ama doğrulanmadı.
+2. **Batch 32 verimi kararlı.** İki tur arasındaki fark medyan %1.7, en fazla %7.9. Bu ölçüm, mimarilerin GPU'daki gerçek hesaplama maliyetini daha güvenilir biçimde karşılaştırıyor.
+3. **Hız sıralaması kullanım biçimine bağlı.**
+   - Batch 32'de ResNet'ler çok daha verimli: B-R18 716, B-R34 ~393, ResNet-50 tabanlılar 199–223 görüntü/s.
+   - VGG16 tabanlılar ise ~112–120 görüntü/s.
+   - P5 (211 görüntü/s), batch 32'de B-VGG16'dan (120) yaklaşık 1.8 kat hızlı. Batch 1'de ise ondan yavaş.
+   - B-VGG11 ile P5 arasındaki fark batch 1'de ~2.7 kat iken, batch 32'de yalnızca ~1.13 kat (239'a karşı 211 görüntü/s).
+4. **Pratik öneri iki kullanım biçiminde de tutarlı.**
+   - En iyiler kümesinde batch 32'de de en verimli dört aday B-VGG11 ailesi (233–239 görüntü/s).
+   - Ancak sonraki adaylara fark küçük: B-R50v1+SE@L 223, P5 211 görüntü/s.
+   - Toplu işlemede (ör. arşiv görüntülerinin işlenmesi) B-VGG11'in hız avantajı küçüktür. Bu durumda P5'in daha düşük MAE'si, hız farkına göre daha ağır basabilir.
+   - Bu not betimleyicidir; öneri kuralı birincil ölçümle uygulandı.
+5. **Makalede raporlama:**
+   - VGG süreleri iki ölçümde de tutarlı. Ek ölçümün batch 1 medyanı, birincil ortalamadan en fazla %5 farklı.
+   - ResNet'ler için batch 1 süreleri bir aralık olarak verilmeli (tur ortalamalarının en küçüğü–en büyüğü).
+   - Mimariler arası hız karşılaştırması için batch 32 verimi kullanılmalı.
+
+Tekrar üretim:
+
+```powershell
+python -m src.evaluation.cv_complexity supp-time
+```
+```powershell
+python -m src.evaluation.cv_complexity supp-analyze
+```
+
+Çıktılar `results/cv/complexity/supplementary/` altında: `interleaved.csv`, `throughput.csv`, `round_orders.json`, `meta.json`, `stability.csv`, `analysis.json`.
+
 ## Yorum
 
 1. **Doğruluk ile maliyet arasında belirgin bir denge var.** En doğru iki aday (P5, P7) hem süre hem parametre cephesinde. Ancak bu adaylar, en hızlı VGG'lerden yaklaşık 2.7 kat yavaş.
@@ -108,7 +212,7 @@ Kalın yazılanlar, en iyiler kümesindeki 14 adaydır. Pareto sütununda P, par
 4. **Eğitilebilir parametre sayısı ile CV MAE arasında basit bir ilişki yok.** Örneğin B-VGG16G ailesi yalnızca ~0.35 M eğitilebilir parametreyle ~64 m MAE veriyor, ~12.9 M eğitilebilir parametreli B-VGG16 ise 63.0 m.
 5. **Sınırlılıklar:**
    - Süreler tek bir masaüstü GPU'da ve batch 1'de ölçüldü. Başka donanımda veya büyük batch'te sıralama değişebilir.
-   - Çoğu ResNet adayının süresi belirsiz (yukarıya bakın).
+   - Batch 1'de çoğu ResNet adayının süresi oynak; ek kararlılık ölçümü bunun sıradan kaynaklanmadığını gösterdi. Mimariler arası hız karşılaştırması için batch 32 verimi daha güvenilir.
 
 ## Tekrar üretim
 

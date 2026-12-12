@@ -8,6 +8,8 @@ TÜBİTAK 2209-A kapsamında yürütülen bu araştırma projesi, sisli hava ko�
 
 Nihai model Flask tabanlı web prototipine entegre edilmiştir.
 
+> **Genişletilmiş çalışma (Kasım–Aralık 2026):** 47 aday ve 846 koşuluk ön kayıtlı bir karşılaştırma yapıldı. Özet için [Genişletilmiş Çalışma](#genişletilmiş-çalışma-kasımaralık-2026) bölümüne bakın. TÜBİTAK modeli değişmedi.
+
 ---
 
 # TÜBİTAK 2209-A Araştırma Projesi
@@ -727,6 +729,18 @@ Açık bir checkout'ta sentetik ve çoklu seed istatistikleri `python -m src.eva
 - [`cidet_real_world_evaluation.md`](docs/reports/cidet_real_world_evaluation.md)
 - [`benchmark_visibility_external_evaluation.md`](docs/reports/benchmark_visibility_external_evaluation.md)
 
+## Genişletilmiş Çalışma Raporları
+
+- [`cv_analysis.md`](docs/reports/cv_analysis.md)
+- [`cv_reproducibility.md`](docs/reports/cv_reproducibility.md)
+- [`cv_loeo.md`](docs/reports/cv_loeo.md)
+- [`fvei_locked_test.md`](docs/reports/fvei_locked_test.md)
+- [`fvei_grouped_cv.md`](docs/reports/fvei_grouped_cv.md)
+- [`cv_frida_mor.md`](docs/reports/cv_frida_mor.md)
+- [`cv_cidet.md`](docs/reports/cv_cidet.md)
+- [`cv_attention.md`](docs/reports/cv_attention.md)
+- [`cv_complexity.md`](docs/reports/cv_complexity.md)
+
 ## İstatistik, Veri ve Tekrarlanabilirlik
 
 - [`statistical_analysis.md`](docs/reports/statistical_analysis.md)
@@ -772,6 +786,64 @@ Yukarıdaki tablo orijinal seed 42 deneylerini açıklar. Genişletilmiş deneyl
 Birincil protokol kararının tam ifadesi **“VGG16 anlamlı düzeyde daha iyi (uyarı: tüm seed'ler bütçe içinde yakınsamadı)”** şeklindedir. VGG16 5/5 seed'de (58–96 epoch), ResNet50 ise 3/5 seed'de (132–179 epoch) erken durdu; ResNet50'nin 7 ve 123 seed'leri 200 epoch sınırına ulaştı. Bütçe artırılmadı. İstatistiksel koşullar kayıtlı bütçe içinde VGG16 lehinedir, ancak bu karşılaştırmada her ResNet50 seed'inin yakınsadığı gösterilmiş değildir. ResNet50'nin üstünlüğü hipotezi, bu sınırlamayla birlikte, bu deneyde ters yönde reddedilmiştir.
 
 Sentetik değerler, sabit bir sahne bölmesinde beş eğitim seed'i üzerinden ortalama ± örneklem standart sapmasıdır. Güven aralıkları ve testler, eşleştirilmiş seed'ler üzerinden hatalar ortalandıktan sonra 14 sahneyi kullanır; yeni sahne bölmelerindeki performans hakkında bir sonuç vermez. Önceki sabit bütçeli sonuçlar kayıttan önce biliniyordu; bu nedenle yeni koşular bağımsız bir test kümesi tekrarı değildir. Gereken ResNet50 lehine kesin karar elde edilmediği için CBAM/SE tam eğitimleri atlanmıştır. Birincil karar ne "kısmi kanıt" ne de "anlamlı fark yok" olduğu için ikincil karmaşıklık karşılaştırması tetiklenmemiştir.
+
+---
+
+# Genişletilmiş Çalışma (Kasım–Aralık 2026)
+
+TÜBİTAK projesi tamamlandıktan sonra, danışman geri bildirimleri üzerine ön kayıtlı bir genişletilmiş çalışma yapıldı. Amaç, makale için daha geniş ve daha sağlam bir model karşılaştırmasıdır: farklı derinlikler, attention mekanizmaları, attention yerleşimleri ve sahne gruplu çapraz doğrulama (CV).
+
+- **Ön kayıt:** [`docs/EXTENDED_STUDY_PROTOCOL.md`](docs/EXTENDED_STUDY_PROTOCOL.md) (commit 2689959). Kurallar, eşikler ve aday listesi deneylerden önce commit edildi.
+- **Uygulama ayrıntıları:** Her analizden önce protokolün 13. bölümüne ayrı bir satır olarak yazıldı ve commit edildi.
+- **TÜBİTAK modeli değişmedi.** `vgg16_fvei_block5_best.pth`, TÜBİTAK proje modeli ve Flask prototipinin modeli olarak kalır. Makale için ayrı bir model, yalnızca FVEI doğrulama MAE'siyle seçildi.
+- **Ölçek:** Sentetik metre değerleri, proje ölçeğindedir (%2 kontrast eşiği). MOR karşılığı için 0.7658 ile çarpılır.
+
+## Tasarım
+
+- **47 aday:**
+  - Omurgalar: VGG11/13/16/19, GAP başlıklı VGG16 (B-VGG16G), ResNet-18/34/101 ve iki ImageNet ağırlık sürümüyle ResNet-50 (v1, v2).
+  - Attention: SE, CBAM ve Coordinate Attention (CA). Geç katmanda ve (P1–P7 adaylarında) orta veya erken katmanda.
+  - Omurgalar ImageNet ağırlıklarıyla dondurulur; yalnızca attention ve regresyon başlığı eğitilir.
+- **Sentetik CV:** FRIDA/FRIDA2'nin 84 sahnesi, 70 sahne grubu, 6 dış kat × 3 seed. Toplam 47 × 6 × 3 = **846 koşu**.
+- **Seçim:** Kazanan, iç doğrulama MAE'siyle seçildi. Seçim yönteminin hatası, iç içe CV ile yansız tahmin edildi.
+- **FVEI aşaması:** Finalistler FVEI'de fine-tune edildi. Makale modeli FVEI doğrulama MAE'siyle seçildi ve **kilitli testten önce** commit edildi. Ardından tüm finalistler kilitli testte **bir kez** değerlendirildi.
+
+## Sonuçlar
+
+| Analiz | Ana sonuç | Rapor |
+|---|---|---|
+| Sentetik CV (Bölüm 6) | Sentetik kazanan **P5** (ResNet-50 + SE, orta katman): CV dışı MAE 51.05 m. İç içe seçim hatası **60.47 m** [49.69, 70.76]. En iyiler kümesi 14 aday. P5, B-VGG16'dan (62.99 m) ve B-R50v2'den (67.79 m) anlamlı düzeyde iyi. | [`cv_analysis.md`](docs/reports/cv_analysis.md) |
+| Tekrarlanabilirlik | Birincil CV, checkpoint'ler kaydedilerek tekrarlandı: 846 / 846 koşuda doğrulama MAE'si ve en iyi epoch bire bir aynı. | [`cv_reproducibility.md`](docs/reports/cv_reproducibility.md) |
+| Ortam-dışarıda-bırakma (LOEO) | Görülmemiş ortama genelleme daha zor: LOEO seçim hatası **75.87 m**. En zor ortam FRIDA2 otoyol. Betimleyici. | [`cv_loeo.md`](docs/reports/cv_loeo.md) |
+| FVEI finalistleri ve makale modeli (Bölüm 8) | Finalistler: P5, P7, B-R50v1+CA@L, B-VGG16, B-R50v2. Makale modeli doğrulama MAE'siyle **P7** (ResNet-50 + CA, orta katman), seed 123. | [`fvei_locked_test.md`](docs/reports/fvei_locked_test.md) |
+| FVEI kilitli test (Bölüm 8.4) | P7: 3 seed 24.79 m, seed 123 24.37 m. TÜBİTAK modeli 25.13 m. **Hiçbir finalist TÜBİTAK modelinden Holm sonrası anlamlı farklı değil.** | [`fvei_locked_test.md`](docs/reports/fvei_locked_test.md) |
+| FVEI gün gruplu CV (Bölüm 8.5) | Tüm görüntüler tek sahneden; kamera-dışarıda-bırakma yapılamadı. Kilitli test görüntülerinin %98'i eğitimle aynı günü paylaşıyor (en yakın eğitim karesi medyan 6 dk). Gün gruplu CV, rastgele CV'den yalnızca ~%2 kötü: P7 +0.57 m, B-VGG16 +0.49 m. | [`fvei_grouped_cv.md`](docs/reports/fvei_grouped_cv.md) |
+| FRIDA sabit-MOR (Bölüm 9.1) | Homojen siste MAE yaklaşık 19–32 m. Heterojen sis, 22 yapılandırmanın hepsinde tahmini yükseltiyor (+21 ile +102 m). En dayanıklı B-VGG16G ailesi, en duyarlı B-R18/R34. | [`cv_frida_mor.md`](docs/reports/cv_frida_mor.md) |
+| CIDET sıralama (Bölüm 9.2) | Spearman ρ −0.02 ile 0.58 arasında. En iyiler VGG16 tabanlı (~0.57); P5 0.24, P7 0.30. Tahmin ölçeği sıkışık (medyan tahmin 264–974 m, gerçek medyan 3 146 m). | [`cv_cidet.md`](docs/reports/cv_cidet.md) |
+| Attention ve Grad-CAM (Bölüm 9.3) | Grad-CAM, fiziksel duyarlılık haritasıyla orta düzeyde örtüşüyor (P5 ρ 0.58, VGG16 CA modelleri 0.33) ve model rastgeleleştirme testini geçiyor. CA satır ağırlıklarının fiziksel haritayla uyumu ise rastgele modelde de görülüyor; fiziksel öğrenmenin kanıtı değil. | [`cv_attention.md`](docs/reports/cv_attention.md) |
+| Karmaşıklık (Bölüm 9.4) | P5 ve P7, MAE–parametre ve MAE–süre Pareto cephelerinde. Pratik öneri **B-VGG11** (58.80 m, batch 1'de 7.0 ms; P5 19.5 ms). Attention'ın maliyeti çok küçük. Toplu işlemede (batch 32) hız farkı küçülüyor: B-VGG11 239, P5 211 görüntü/s. | [`cv_complexity.md`](docs/reports/cv_complexity.md) |
+
+![MAE–karmaşıklık Pareto cepheleri](figures/cv_complexity_pareto.png)
+
+## Ne öğrendik?
+
+1. **Önceki "VGG16 daha iyi" sonucu, geniş karşılaştırmada geçerli değil.** Aynı dondurulmuş omurga protokolüyle en iyi sentetik sonuçları, orta katmana attention eklenmiş ResNet-50 modelleri verdi. Önceki sonuç ([`MODEL_SELECTION_PROTOCOL.md`](docs/MODEL_SELECTION_PROTOCOL.md)) tek bir bölme ve iki modelle elde edilmişti ve tarihsel sonuç olarak olduğu gibi raporlanır.
+2. **Sentetik üstünlük gerçek veriye taşınmadı.** FVEI kilitli testinde finalistler arasında anlamlı fark yok. CIDET'te sentetik kazananlar VGG16 tabanlı modellerin gerisinde.
+3. **FVEI kilitli testi iyimser olabilir.** Test görüntüleri, eğitimle aynı günlerden ve dakikalar içinden geliyor. Ancak gün gruplu CV'de etki küçük (~%2).
+4. **Heterojen sis ortak bir zayıflık.** Modeller yalnızca homojen sisle eğitildi ve heterojen siste görüşü sistematik olarak yüksek tahmin ediyor.
+5. **Attention haritaları dikkatle yorumlanmalı.** CA ağırlıkları görüntünün yapısını yansıtıyor; öğrenilmiş fiziksel bir ilişkinin kanıtı değil.
+
+## Sınırlılıklar
+
+- Sentetik veri yalnızca homojen sis ve beyaz atmosferik ışık içerir.
+- FVEI tek bir sahneden gelir. Kamera indeksi yoktur; görülmemiş kamera testi yapılamaz.
+- FVEI veri sahibinin isteğiyle görüntü bazlı FVEI dosyaları (dosya adları, etiketler, bölme atamaları, tahminler) depoda yayınlanmaz. Toplu sonuçlar raporlardadır.
+- Süre ölçümleri tek bir GPU'da (GTX 1650) yapıldı. Batch 1'de ResNet süreleri oynaktır.
+
+## Bekleyen
+
+- **FROSI dış testi (Bölüm 9.2):** Veri sahibinden etiket ölçeği hakkında yanıt bekleniyor. Yanıt gelmezse, iki olası ölçeği de raporlayan bir yedek kural uygulanacak.
+- Makale (gönderim hedefi 31.12.2026).
 
 ---
 

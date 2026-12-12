@@ -93,8 +93,7 @@ Temel ayarlar:
 
 Strict cross-split benzerlik kontrolünde validation tarafında bulunan iki örnek potansiyel near-duplicate riski nedeniyle çıkarılmıştır:
 
-- `fog open data/0/0-381-47.jpg`
-- `fog open data/1/1-00073-62.jpg`
+Dosya adları, FVEI veri sahibinin isteği üzerine (07.12.2026) yayınlanmaz; `src/data/split_fvei.py` bu iki dosyayı yol adlarının SHA-256 özetiyle tanır.
 
 Test kümesi değiştirilmemiştir.
 

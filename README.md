@@ -336,12 +336,7 @@ Rastgele seed:
 
 Eğitim öncesi yapılan sıkı bölmeler arası benzerlik taraması, doğrulama tarafında iki şüpheli örnek belirlemiştir:
 
-```text
-fog open data/0/0-381-47.jpg
-fog open data/1/1-00073-62.jpg
-```
-
-Bu iki doğrulama örneği çıkarılmıştır.
+Bu iki doğrulama örneği çıkarılmıştır. Dosya adları, FVEI veri sahibinin isteği üzerine (07.12.2026) yayınlanmaz; `src/data/split_fvei.py` bu iki dosyayı yol adlarının SHA-256 özetiyle tanır.
 
 Test bölmesi değiştirilmemiştir.
 

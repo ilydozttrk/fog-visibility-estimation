@@ -18,6 +18,7 @@ Project: TUBITAK 2209-A
 
 import argparse
 import csv
+import hashlib
 import json
 import random
 from collections import Counter, defaultdict
@@ -42,10 +43,19 @@ RANDOM_SEED = 42
 VAL_RATIO = 0.15
 TEST_RATIO = 0.15
 
+# SHA-256 digests of the zip_member paths of the two excluded validation
+# samples. File names are not published (data owner's request, 07.12.2026);
+# the digests identify the same two files, so the split is unchanged.
 SIMILARITY_EXCLUSIONS = {
-    "fog open data/0/0-381-47.jpg",
-    "fog open data/1/1-00073-62.jpg",
+    "b637406622dca999586c59cb1b57b74fa87e99975f54b8f2cb88ab37e0bdf07f",
+    "aeee2a26fbbc227606d47b43110a6c8f0a288190c102203a541e11374e3c6ae7",
 }
+
+
+def member_digest(name: str) -> str:
+    """SHA-256 of a zip_member path (UTF-8)."""
+
+    return hashlib.sha256(name.encode("utf-8")).hexdigest()
 
 
 def create_split(
@@ -134,15 +144,16 @@ def create_split(
 
     for row in output_rows:
         name = row["zip_member"]
+        digest = member_digest(name)
 
-        if name in SIMILARITY_EXCLUSIONS:
-            found_exclusions.add(name)
+        if digest in SIMILARITY_EXCLUSIONS:
+            found_exclusions.add(digest)
 
             if row["split"] != "val":
                 raise RuntimeError(
                     "Similarity exclusion was expected in "
                     f"validation but found in {row['split']}: "
-                    f"{name}"
+                    f"{digest}"
                 )
 
             row["split"] = "excluded_similarity"
@@ -216,7 +227,7 @@ def create_split(
         "test_ratio_target": 0.15,
         "split_counts": dict(split_counts),
         "level_distribution": level_distribution,
-        "similarity_exclusions": sorted(
+        "similarity_exclusions_sha256": sorted(
             SIMILARITY_EXCLUSIONS
         ),
         "test_used_for_model_selection": False,

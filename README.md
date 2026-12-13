@@ -733,6 +733,7 @@ Açık bir checkout'ta sentetik ve çoklu seed istatistikleri `python -m src.eva
 - [`fvei_grouped_cv.md`](docs/reports/fvei_grouped_cv.md)
 - [`cv_frida_mor.md`](docs/reports/cv_frida_mor.md)
 - [`cv_cidet.md`](docs/reports/cv_cidet.md)
+- [`cv_frosi.md`](docs/reports/cv_frosi.md)
 - [`cv_attention.md`](docs/reports/cv_attention.md)
 - [`cv_complexity.md`](docs/reports/cv_complexity.md)
 
@@ -815,6 +816,7 @@ TÜBİTAK projesi tamamlandıktan sonra, danışman geri bildirimleri üzerine �
 | FVEI gün gruplu CV (Bölüm 8.5) | Tüm görüntüler tek sahneden; kamera-dışarıda-bırakma yapılamadı. Kilitli test görüntülerinin %98'i eğitimle aynı günü paylaşıyor (en yakın eğitim karesi medyan 6 dk). Gün gruplu CV, rastgele CV'den yalnızca ~%2 kötü: P7 +0.57 m, B-VGG16 +0.49 m. | [`fvei_grouped_cv.md`](docs/reports/fvei_grouped_cv.md) |
 | FRIDA sabit-MOR (Bölüm 9.1) | Homojen siste MAE yaklaşık 19–32 m. Heterojen sis, 22 yapılandırmanın hepsinde tahmini yükseltiyor (+21 ile +102 m). En dayanıklı B-VGG16G ailesi, en duyarlı B-R18/R34. | [`cv_frida_mor.md`](docs/reports/cv_frida_mor.md) |
 | CIDET sıralama (Bölüm 9.2) | Spearman ρ −0.02 ile 0.58 arasında. En iyiler VGG16 tabanlı (~0.57); P5 0.24, P7 0.30. Tahmin ölçeği sıkışık (medyan tahmin 264–974 m, gerçek medyan 3 146 m). | [`cv_cidet.md`](docs/reports/cv_cidet.md) |
+| FROSI dış testi (Bölüm 9.2) | Sis düzeyleri iyi sıralanıyor (ρ 0.44–0.86; TÜBİTAK 0.86, B-VGG16 FVEI 0.80, P7 FVEI 0.71). Tüm modeller görüşü düşük tahmin ediyor ve yüksek düzeylerde doyuyor (400 m'de medyan tahmin 108–221 m). FROSI düzeylerinin kontrast eşiği doğrulanmadığı için MAE iki ölçekte verilir: %2 ölçeğinde 71–140 m, %5 ölçeğinde 130–203 m. | [`cv_frosi.md`](docs/reports/cv_frosi.md) |
 | Attention ve Grad-CAM (Bölüm 9.3) | Grad-CAM, fiziksel duyarlılık haritasıyla orta düzeyde örtüşüyor (P5 ρ 0.58, VGG16 CA modelleri 0.33) ve model rastgeleleştirme testini geçiyor. CA satır ağırlıklarının fiziksel haritayla uyumu ise rastgele modelde de görülüyor; fiziksel öğrenmenin kanıtı değil. | [`cv_attention.md`](docs/reports/cv_attention.md) |
 | Karmaşıklık (Bölüm 9.4) | P5 ve P7, MAE–parametre ve MAE–süre Pareto cephelerinde. Pratik öneri **B-VGG11** (58.80 m, batch 1'de 7.0 ms; P5 19.5 ms). Attention'ın maliyeti çok küçük. Toplu işlemede (batch 32) hız farkı küçülüyor: B-VGG11 239, P5 211 görüntü/s. | [`cv_complexity.md`](docs/reports/cv_complexity.md) |
 
@@ -823,7 +825,7 @@ TÜBİTAK projesi tamamlandıktan sonra, danışman geri bildirimleri üzerine �
 ## Ne öğrendik?
 
 1. **Önceki "VGG16 daha iyi" sonucu, geniş karşılaştırmada geçerli değil.** Aynı dondurulmuş omurga protokolüyle en iyi sentetik sonuçları, orta katmana attention eklenmiş ResNet-50 modelleri verdi. Önceki sonuç ([`MODEL_SELECTION_PROTOCOL.md`](docs/MODEL_SELECTION_PROTOCOL.md)) tek bir bölme ve iki modelle elde edilmişti ve tarihsel sonuç olarak olduğu gibi raporlanır.
-2. **Sentetik üstünlük gerçek veriye taşınmadı.** FVEI kilitli testinde finalistler arasında anlamlı fark yok. CIDET'te sentetik kazananlar VGG16 tabanlı modellerin gerisinde.
+2. **Sentetik üstünlük gerçek veriye taşınmadı.** FVEI kilitli testinde finalistler arasında anlamlı fark yok. CIDET'te ve FROSI'de sentetik kazananlar VGG16 tabanlı modellerin gerisinde (FROSI ρ: P7 sentetik CV 0.44, B-VGG16 sentetik CV 0.83).
 3. **FVEI kilitli testi iyimser olabilir.** Test görüntüleri, eğitimle aynı günlerden ve dakikalar içinden geliyor. Ancak gün gruplu CV'de etki küçük (~%2).
 4. **Heterojen sis ortak bir zayıflık.** Modeller yalnızca homojen sisle eğitildi ve heterojen siste görüşü sistematik olarak yüksek tahmin ediyor.
 5. **Attention haritaları dikkatle yorumlanmalı.** CA ağırlıkları görüntünün yapısını yansıtıyor; öğrenilmiş fiziksel bir ilişkinin kanıtı değil.
@@ -833,11 +835,12 @@ TÜBİTAK projesi tamamlandıktan sonra, danışman geri bildirimleri üzerine �
 - Sentetik veri yalnızca homojen sis ve beyaz atmosferik ışık içerir.
 - FVEI tek bir sahneden gelir. Kamera indeksi yoktur; görülmemiş kamera testi yapılamaz.
 - FVEI veri sahibinin isteğiyle görüntü bazlı FVEI dosyaları (dosya adları, etiketler, bölme atamaları, tahminler) depoda yayınlanmaz. Toplu sonuçlar raporlardadır.
+- FROSI düzeylerinin kontrast eşiği (%2 mi %5 mi) doğrulanmadı; FROSI görüntüleri eğitim verisinden daha geniş olduğu için 224 × 224'e daha güçlü sıkıştırılıyor.
 - Süre ölçümleri tek bir GPU'da (GTX 1650) yapıldı. Batch 1'de ResNet süreleri oynaktır.
 
 ## Bekleyen
 
-- **FROSI dış testi (Bölüm 9.2):** Veri sahibinden etiket ölçeği hakkında yanıt bekleniyor. Yanıt gelmezse, iki olası ölçeği de raporlayan bir yedek kural uygulanacak.
+- **FROSI ölçek etiketi:** Veri sahibi 18.12.2026'ya kadar kontrast eşiğini bildirirse yalnızca hangi ölçeğin birincil olduğu etiketlenir; sayılar değişmez.
 - Makale (gönderim hedefi 31.12.2026).
 
 ---

@@ -1,0 +1,14 @@
+{
+  "runs_checked": 36,
+  "max_abs_diff_m": 1.1368683772161603e-13,
+  "worst_run": {
+    "candidate": "P7",
+    "fold": 0,
+    "seed": 7,
+    "max_abs_diff_m": 1.1368683772161603e-13
+  },
+  "tolerance_m": 0.01,
+  "passed": true,
+  "seconds": 316.3522014000009,
+  "created": "2026-12-13"
+}

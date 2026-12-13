@@ -92,6 +92,10 @@ MODELS = (
     ("TÜBİTAK VGG16", "reference", None),
 )
 BATCH = 32
+SCALE_LABEL_TR = {
+    "none: no written answer from the data owners at analysis time; both scales equal":
+        "yok. Analiz anında veri sahiplerinden yazılı yanıt yoktu; iki ölçek eşit ağırlıkta raporlanır.",
+}
 NAME_RE = re.compile(r"^Fog/(\d+)/([a-z]+)_(\d{4})_fog_(\d+)\.png$")
 
 
@@ -388,14 +392,14 @@ def write_report(result: dict, verification: dict, path: Path = REPORT_PATH) -> 
         "- Ön işleme eğitimdekiyle aynı (224 × 224'e yeniden boyutlandırma). FROSI'nin en-boy oranı 2.33, "
         "FRIDA'nınki 1.33; görüntüler daha güçlü yatay sıkıştırılır. Bu bir alan farkıdır.",
         f"- Sentetik CV checkpoint doğrulaması: {verification['runs_checked']} koşu, en büyük fark "
-        f"{verification['max_abs_diff_m']:.4f} m (tolerans {verification['tolerance_m']} m).",
+        f"{verification['max_abs_diff_m']:.1e} m (tolerans {verification['tolerance_m']} m).",
         "",
         "## Ölçek",
         "",
         "FROSI düzeylerinin kontrast eşiği veri sahiplerince doğrulanmadı. Ölçek A: düzey projenin %2 ölçeğinde "
         f"(hedef = düzey). Ölçek B: düzey MOR'dur, %5 eşiği (hedef = düzey × {MOR_TO_PROJECT:.4f}). "
         "FVEI'de eğitilmiş modellerin çıktısı FVEI etiket ölçeğindedir; onun eşiği de bilinmiyor. "
-        f"Ölçek etiketi: {result['scale_label']}.",
+        f"Ölçek etiketi: {SCALE_LABEL_TR.get(result['scale_label'], result['scale_label'])}",
         "",
         "## Birincil ölçü: Spearman ρ ve sıralama",
         "",

@@ -2,7 +2,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 plt.rcParams["font.family"] = "Times New Roman"
-fig, ax = plt.subplots(figsize=(8.2, 9.6), dpi=200); ax.set_xlim(0, 100); ax.set_ylim(0, 120); ax.axis("off")
+fig, ax = plt.subplots(figsize=(10.4, 9.6), dpi=200); ax.set_xlim(0, 132); ax.set_ylim(0, 120); ax.axis("off")
 def box(x, y, w, h, txt, fs=8.6, fc="#ffffff"):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2", ec="#333333", fc=fc, lw=0.9))
     ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=fs, wrap=True)
@@ -16,7 +16,9 @@ box(6, 68, 52, 9, "Otomatik anahtar sözcük ön elemesi (n = 1 045)\nÇıkarıl
 box(6, 52, 52, 9, "Başlık taraması (n = 221)\nÇıkarılan (n = 97)")
 box(6, 30, 52, 15, "Özet/uygunluk değerlendirmesi (n = 124)\nÇıkarılan (n = 79): klasik yöntem 31, görüntü dışı 11,\nözet yok 7, farklı görev 9, dil 2, düşük kanıt/ön baskı 19")
 box(66, 30, 32, 15, "Kartopundan değerlendirilen (n = 11)\nÇıkarılan: özet yok (n = 1)\nDahil: 10 (biri başlık taramasında\nelenip geri alınan FROSI kaynağı)", fc="#f4f4f4")
-box(20, 6, 62, 14, "Dahil edilen çalışmalar (n = 55)\nVeri tabanı 45 + kartopu 10\nTam/kısmi metin okunan 19; yalnız özet 32; yalnız ikincil özet 4\n(+16 yöntem/arka plan kaynağı sentez dışında)", fc="#eef3fb")
+box(100, 100, 30, 15, "Çapraz kontrol (13.12.2026)\nİki yapay zeka destekli\nweb taramasının raporları\n(öneri kaynağı olarak)", fc="#f4f4f4")
+box(100, 30, 30, 15, "Değerlendirilen aday (n = 10)\nÇıkarılan: özet yok 2,\nhakemsiz ön baskı 1\nDahil: 7 (4'ü veri tabanı\nkayıtlarında vardı, elenmişti)", fs=8.2, fc="#f4f4f4")
+box(28, 6, 76, 14, "Dahil edilen çalışmalar (n = 62)\nVeri tabanı 45 + kartopu 10 + çapraz kontrol 7\nTam/kısmi metin okunan 19; yalnız özet 37; yalnız ikincil özet 6\n(+16 yöntem/arka plan kaynağı sentez dışında)", fc="#eef3fb")
 for y1, y2 in [(100, 93), (84, 77), (68, 61), (52, 45)]: arrow(32, y1, 32, y2)
-arrow(32, 30, 45, 20); arrow(82, 100, 82, 45); arrow(82, 30, 62, 20)
+arrow(32, 30, 50, 20); arrow(82, 100, 82, 45); arrow(82, 30, 72, 20); arrow(115, 100, 115, 45); arrow(115, 30, 95, 20)
 plt.savefig("prisma_flow.png", bbox_inches="tight", facecolor="white"); print("ok")

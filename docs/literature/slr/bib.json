@@ -12,7 +12,7 @@
   "arxiv": null
  },
  "rev_mtap2023": {
-  "ref": "K. A. Ouadil, S. Idbraim, T. Bouhsine, N. C. Bouaynaya, H. Alfergani, and C. C. Johnson, “Atmospheric visibility estimation: a review of deep learning approach,” Multimedia Tools and Applications, vol. 83, no. 12, pp. 36261–36286, 2023, doi: 10.1007/s11042-023-16855-z.",
+  "ref": "K. Ait Ouadil, S. Idbraim, T. Bouhsine, N. C. Bouaynaya, H. Alfergani, and C. C. Johnson, “Atmospheric visibility estimation: a review of deep learning approach,” Multimedia Tools and Applications, vol. 83, no. 12, pp. 36261–36286, 2023, doi: 10.1007/s11042-023-16855-z.",
   "role": "S",
   "theme": "review",
   "year": 2023,
@@ -24,7 +24,7 @@
   "arxiv": null
  },
  "rev_crc2025": {
-  "ref": "K. A. Ouadil, S. Idbraim, T. Bouhsine, N. C. Bouaynaya, H. Alfergani, and C. C. Johnson, “A review of image-based deep learning approaches for atmospheric visibility estimation,” in Smart Applications of Artificial Intelligence and Big Data, CRC Press, pp. 81–89, 2025, doi: 10.1201/9781032664293-6.",
+  "ref": "K. Ait Ouadil, S. Idbraim, T. Bouhsine, N. C. Bouaynaya, H. Alfergani, and C. C. Johnson, “A review of image-based deep learning approaches for atmospheric visibility estimation,” in Smart Applications of Artificial Intelligence and Big Data, CRC Press, pp. 81–89, 2025, doi: 10.1201/9781032664293-6.",
   "role": "S",
   "theme": "review",
   "year": 2025,
@@ -420,16 +420,16 @@
   "arxiv": null
  },
  "dmrvisnet": {
-  "ref": "J. You, S. Jia, X. Pei, and D. Yao, “DMRVisNet: Deep Multi-head Regression Network for Pixel-wise Visibility Estimation Under Foggy Weather,” arXiv preprint arXiv:2112.04278, 2021.",
+  "ref": "J. You, S. Jia, X. Pei, and D. Yao, “DMRVisNet: Deep Multihead Regression Network for Pixel-Wise Visibility Estimation Under Foggy Weather,” IEEE Transactions on Intelligent Transportation Systems, vol. 23, no. 11, pp. 22354–22366, 2022, doi: 10.1109/tits.2022.3180229.",
   "role": "S",
   "theme": "fusion",
-  "year": 2021,
-  "title": "DMRVisNet: Deep Multi-head Regression Network for Pixel-wise Visibility Estimation Under Foggy Weather",
-  "container": "arXiv preprint 2112.04278",
+  "year": 2022,
+  "title": "DMRVisNet: Deep Multihead Regression Network for Pixel-Wise Visibility Estimation Under Foggy Weather",
+  "container": "IEEE Transactions on Intelligent Transportation Systems",
   "first_author": "You",
-  "type": "preprint",
-  "doi": null,
-  "arxiv": "2112.04278"
+  "type": "journal-article",
+  "doi": "10.1109/tits.2022.3180229",
+  "arxiv": null
  },
  "pixelwise2025": {
   "ref": "J. Wu, J. Li, J. Wang, X. Xu, S. Du, and Y. Li, “Joint Modeling of Pixel-Wise Visibility and Fog Structure for Real-World Scene Understanding,” Atmosphere, vol. 16, no. 10, Art. no. 1161, 2025, doi: 10.3390/atmos16101161.",
@@ -837,6 +837,90 @@
   "first_author": "Vaibhav",
   "type": "proceedings-article",
   "doi": "10.1109/itsc45102.2020.9294740",
+  "arxiv": null
+ },
+ "iparraguirre2026": {
+  "ref": "O. Iparraguirre, F. A. Ricardo, A. Brazalez, and D. Borro, “Deep Learning Approaches for Effective Fog Detection,” IET Intelligent Transport Systems, vol. 20, no. 1, Art. no. e70160, 2026, doi: 10.1049/itr2.70160.",
+  "role": "S",
+  "theme": "synthetic",
+  "year": 2026,
+  "title": "Deep Learning Approaches for Effective Fog Detection",
+  "container": "IET Intelligent Transport Systems",
+  "first_author": "Iparraguirre",
+  "type": "journal-article",
+  "doi": "10.1049/itr2.70160",
+  "arxiv": null
+ },
+ "liang2024night": {
+  "ref": "Z. Liang, Y. Cao, Z. Wang, Y. Li, Z. Chen, and T. Sun, “Nighttime Visibility Classification Based on Stable Light Sources,” IEEE Access, vol. 12, pp. 129870–129879, 2024, doi: 10.1109/access.2024.3432974.",
+  "role": "S",
+  "theme": "night",
+  "year": 2024,
+  "title": "Nighttime Visibility Classification Based on Stable Light Sources",
+  "container": "IEEE Access",
+  "first_author": "Liang",
+  "type": "journal-article",
+  "doi": "10.1109/access.2024.3432974",
+  "arxiv": null
+ },
+ "vishko2026": {
+  "ref": "K. Ait Ouadil, S. Idbraim, N. C. Bouaynaya, and G. Carannante, “VisHKO: A new weather image dataset for deep learning-based atmospheric visibility estimation,” Signal, Image and Video Processing, vol. 20, no. 2, Art. no. 88, 2026, doi: 10.1007/s11760-026-05113-y.",
+  "role": "S",
+  "theme": "dataset-real",
+  "year": 2026,
+  "title": "VisHKO: A new weather image dataset for deep learning-based atmospheric visibility estimation",
+  "container": "Signal, Image and Video Processing",
+  "first_author": "Ouadil",
+  "type": "journal-article",
+  "doi": "10.1007/s11760-026-05113-y",
+  "arxiv": null
+ },
+ "outay2019": {
+  "ref": "F. Outay, B. Taha, H. Chaabani, F. Kamoun, N. Werghi, and A. U.-H. Yasar, “Estimating ambient visibility in the presence of fog: a deep convolutional neural network approach,” Personal and Ubiquitous Computing, vol. 25, no. 1, pp. 51–62, 2019, doi: 10.1007/s00779-019-01334-w.",
+  "role": "S",
+  "theme": "early-dl",
+  "year": 2019,
+  "title": "Estimating ambient visibility in the presence of fog: a deep convolutional neural network approach",
+  "container": "Personal and Ubiquitous Computing",
+  "first_author": "Outay",
+  "type": "journal-article",
+  "doi": "10.1007/s00779-019-01334-w",
+  "arxiv": null
+ },
+ "wang2023jmse": {
+  "ref": "C. Wang et al., “Study on the Classification Perception and Visibility Enhancement of Ship Navigation Environments in Foggy Conditions,” Journal of Marine Science and Engineering, vol. 11, no. 7, Art. no. 1298, 2023, doi: 10.3390/jmse11071298.",
+  "role": "S",
+  "theme": "attention",
+  "year": 2023,
+  "title": "Study on the Classification Perception and Visibility Enhancement of Ship Navigation Environments in Foggy Conditions",
+  "container": "Journal of Marine Science and Engineering",
+  "first_author": "Wang",
+  "type": "journal-article",
+  "doi": "10.3390/jmse11071298",
+  "arxiv": null
+ },
+ "murray2026": {
+  "ref": "J. Murray, Z. Wang, and C. Mourning, “Nonreferenced Approach for Atmospheric Visibility Estimation Using Public Data and Machine Learning,” Journal of Air Transportation, vol. 34, no. 4, pp. 337–348, 2026, doi: 10.2514/1.d0516.",
+  "role": "S",
+  "theme": "dataset-real",
+  "year": 2026,
+  "title": "Nonreferenced Approach for Atmospheric Visibility Estimation Using Public Data and Machine Learning",
+  "container": "Journal of Air Transportation",
+  "first_author": "Murray",
+  "type": "journal-article",
+  "doi": "10.2514/1.d0516",
+  "arxiv": null
+ },
+ "chen2022rnn": {
+  "ref": "J. Chen, M. Yan, M. R. H. Qureshi, and K. Geng, “Estimating the visibility in foggy weather based on meteorological and video data: A Recurrent Neural Network approach,” IET Signal Processing, vol. 17, no. 1, Art. no. e12164, 2022, doi: 10.1049/sil2.12164.",
+  "role": "S",
+  "theme": "multimodal",
+  "year": 2022,
+  "title": "Estimating the visibility in foggy weather based on meteorological and video data: A Recurrent Neural Network approach",
+  "container": "IET Signal Processing",
+  "first_author": "Chen",
+  "type": "journal-article",
+  "doi": "10.1049/sil2.12164",
   "arxiv": null
  },
  "kitchenham2007": {

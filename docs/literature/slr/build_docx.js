@@ -111,14 +111,14 @@ const TABLES = {
   themes: () => {
     const groups = {}; for (const k of S) { const t = bib[k].theme; (groups[t] = groups[t] || []).push(k); }
     const ordr = ["review", "physics", "dataset-synthetic", "early-dl", "transfer", "regression", "fusion", "attention", "multimodal", "synthetic", "dataset-real", "night"];
-    return [caption("Tablo", "Dahil edilen çalışmaların birincil temalara göre dağılımı (n = 55)"),
+    return [caption("Tablo", "Dahil edilen çalışmaların birincil temalara göre dağılımı (n = 62)"),
       table(["Tema", "n", "Çalışmalar"], ordr.filter(t => groups[t]).map(t => [themeName[t], String(groups[t].length), "[@" + groups[t].sort((a, b) => bib[a].year - bib[b].year).join("; @") + "]"]), [3400, 600, 4788])];
   },
   datasets: () => [caption("Tablo", "Korpusta kullanılan başlıca veri setleri (bilgiler ilgili çalışmalardan; boyutlar yazarların bildirdiği gibidir)"),
     table(["Veri seti", "Tür", "Boyut / kapsam", "Görüş aralığı / etiket", "Erişim", "Kaynak"], [
       ["FRIDA / FRIDA2", "Sentetik (yol)", "18 / 66 sahne, derinlik haritalı", "Homojen ve heterojen sis; görüş etiketi derinlikten türetilir", "Kayıtla, araştırma amaçlı", "[@tarel2010; @tarel2012]"],
       ["FROSI", "Sentetik (trafik işareti)", "3528 görüntü, 7 sis seviyesi", "Kaynaklarda 50 m–250 m üstü; seviyelerin eşik tanımı belirsiz", "Açık", "[@belaroussi2014; @palvanov2019]"],
-      ["Foggy Cityscapes", "Sentetik (kent)", "Cityscapes görüntülerinden türetilmiş", "Ayrık sis yoğunlukları (bu taramada ayrıntılı incelenmedi)", "Açık", "[@sakaridis2018; @airview2025]"],
+      ["Foggy Cityscapes", "Sentetik (kent)", "Yaklaşık 25 000 görüntü (AIR-VIEW aktarımı)", "600 m'ye kadar görüş etiketi", "Açık", "[@sakaridis2018; @airview2025]"],
       ["FACI", "Sentetik (AirSim)", "3000 görüntü", "Piksel düzeyi görüş", "Belirtilmemiş", "[@dmrvisnet]"],
       ["kitti-foggy", "Sentetik (nokta bulutu)", "10 034 görüntü", "Görüş seviyeleri", "Belirtilmemiş", "[@pointcloud2025]"],
       ["FVEI", "Gerçek (otoyol, tek sahne)", "15 000 görüntü; projede 4500'lük kısmi paylaşım", "≤500 m; 500 m = 'veya üstü'", "Veri sahibinden talep", "[@yang2023fvei]"],
@@ -129,6 +129,8 @@ const TABLES = {
       ["HKCHC-VD", "Gerçek (tek sabit kamera)", "11 148 görüntü, Biral SWS-100", "0–50 km", "Belirtilmemiş", "[@ratattn2026; @visrcnn2026; @lo2025lmo]"],
       ["CIDET", "Gerçek + meteoroloji", "1000 görüntü", "Elle, referans noktalarıyla", "Açık (Zenodo, CC BY 4.0)", "[@kopecka2025; @cidet_data]"],
       ["AIR-VIEW", "Gerçek (444 FAA sitesi)", "147 182 görüntü", "Sertifikalı görüş ölçer; mil cinsinden", "Açık", "[@airview2025]"],
+      ["VisHKO", "Gerçek (Hong Kong Gözlemevi)", "Belirtilmemiş (özet yok)", "Belirtilmemiş", "Belirtilmemiş", "[@vishko2026]"],
+      ["Foggy-Ceit 2023 / Foggy CityScapes-DBF", "Gerçek / sentetik (yol)", "Belirtilmemiş (özet düzeyi)", "Görüş seviyeleri", "Belirtilmemiş", "[@iparraguirre2026]"],
       ["Chengdu verisi", "Gerçek + meteoroloji", "27 542 örnek, 288 gün", "Sıralı seviyeler", "Belirtilmemiş", "[@ordinal2026]"],
       ["Deniz sisi verisi", "Gerçek + meteoroloji", "26 788 örnek", "0–20 km", "Belirtilmemiş", "[@seafog2026]"],
     ], [1350, 1450, 1700, 1800, 1250, 1238], { size: 18 })],
@@ -158,7 +160,7 @@ function appendixA() {
   });
   return [H("Ek A. Veri Çıkarım Tablosu", HeadingLevel.HEADING_1),
     P("Erişim: TM = tam metin, KTM = kısmi tam metin, Ö = yalnızca özet, İ = yalnızca ikincil özet. İlgi: Y = yüksek, O = orta, D = düşük proje ilgisi. Yalnızca özete erişilen çalışmalarda özette bulunmayan alanlar '-' ya da 'belirtilmemiş' olarak bırakılmıştır. Tablo ayrıca makine tarafından okunabilir biçimde docs/literature/slr/extraction.json dosyasındadır.", { noIndent: true }),
-    caption("Tablo", "Dahil edilen 55 çalışmanın veri çıkarım tablosu"),
+    caption("Tablo", "Dahil edilen 62 çalışmanın veri çıkarım tablosu"),
     table(["Ref.", "Yıl", "Tür / erişim", "Görev", "Veri", "Yöntem", "Bölme", "Sonuç / bulgu", "Sınırlılık", "İlgi"], rows, [650, 520, 1100, 750, 2000, 2300, 1350, 2400, 2200, 451], { size: 16, cantSplit: false })];
 }
 function appendixB() {
@@ -200,6 +202,7 @@ function appendixE() {
   const rows = Object.entries(sel.excluded).map(([c, v]) => [c, String(v.length), v.map(x => `${x.rid} (${x.year}) ${x.title.length > 70 ? x.title.slice(0, 70) + "…" : x.title}`).join("\n")]);
   out.push(table(["Ölçüt", "n", "Kayıtlar"], rows, [2200, 500, 6088], { size: 16, cantSplit: false }));
   out.push(P("Veri tabanı aramasından dahil edilen 45 kaydın numaraları: " + sel.included_db.map(x => x.rid).join(", ") + ". Kartopu ile eklenen 10 çalışma: " + citeText(["hautiere2006", "tarel2010", "tarel2012", "babari2011", "belaroussi2014", "chaabani2018", "you2018", "diffreg2024", "visrcnn2026", "wang2020mm"]) + ". Kartopunda değerlendirilip özeti bulunamadığı için dışlanan çalışma: R. Babari ve diğ., Transportation Research Part C: Emerging Technologies, 2012, doi: 10.1016/j.trc.2011.11.012.", { noIndent: true, before: 120 }));
+  out.push(P("Çapraz kontrolde (13.12.2026) değerlendirilen 10 aday: dahil edilen 7 çalışma " + citeText(["iparraguirre2026", "liang2024night", "vishko2026", "outay2019", "wang2023jmse", "murray2026", "chen2022rnn"]) + ". Bunlardan R0491 ve R0767 otomatik ön eleme ya da başlık taramasında, R0059 (özet yok, ikincil özet sonradan bulundu) ve R0098 (görüntü özniteliği içerdiği hâlde 'görüntü dışı' olarak sınıflandırılmıştı) özet aşamasında elenmişti; yukarıdaki dışlama listesi ilk eleme kaydını gösterdiği için değiştirilmemiştir. Dışlanan 3 aday: Chen ve diğ., Journal of Visual Communication and Image Representation, 2026, doi: 10.1016/j.jvcir.2026.104770 (özet yok, EC3); Shankar ve Sahana, Journal of Atmospheric and Solar-Terrestrial Physics, 2026, doi: 10.1016/j.jastp.2026.106762 (özet yok, EC3); Shankar ve Sahana, Research Square ön baskısı, 2026, doi: 10.21203/rs.3.rs-8678337/v1 (hakemsiz ön baskı, EC6; R0535).", { noIndent: true, before: 120 }));
   return out;
 }
 function appendixF() {
@@ -211,10 +214,10 @@ function appendixF() {
       ["Gerekçe ve amaçlar", "Uygulandı", "Bölüm 1.2–1.4"],
       ["Uygunluk ölçütleri", "Uygulandı", "Tablo 3"],
       ["Bilgi kaynakları ve arama", "Uygulandı", "Bölüm 3.3–3.4, Tablo 2, Ek B"],
-      ["Seçim süreci", "Kısmen", "Tek gözden geçirici; otomatik ön eleme (Bölüm 3.2, 3.6)"],
-      ["Veri toplama ve veri öğeleri", "Uygulandı", "Bölüm 3.8, Ek A"],
-      ["Yanlılık riski / kalite", "Kısmen", "Alan-özgü ölçek (Bölüm 3.9, Ek C); klinik araçlar uygun değil"],
-      ["Etki ölçüleri ve sentez", "Uyarlandı", "Meta-analiz geçersiz; tematik sentez (Bölüm 3.10, 5)"],
+      ["Seçim süreci", "Kısmen", "Tek gözden geçirici; otomatik ön eleme; yapay zeka raporlarıyla çapraz kontrol (Bölüm 3.2, 3.6, 3.8)"],
+      ["Veri toplama ve veri öğeleri", "Uygulandı", "Bölüm 3.9, Ek A"],
+      ["Yanlılık riski / kalite", "Kısmen", "Alan-özgü ölçek (Bölüm 3.10, Ek C); klinik araçlar uygun değil"],
+      ["Etki ölçüleri ve sentez", "Uyarlandı", "Meta-analiz geçersiz; tematik sentez (Bölüm 3.11, 5)"],
       ["Raporlama yanlılığı", "Kısmen", "Olumsuz sonuç raporlama eksikliği Bölüm 5.8'de tartışıldı"],
       ["Kanıtın kesinliği", "Kısmen", "Tablo 7'de kanıt gücü nitel olarak"],
       ["Akış şeması", "Uygulandı", "Şekil 1"],
@@ -252,8 +255,8 @@ function render(blocks) {
     else if (b.table) { out.push(...TABLES[b.table]()); out.push(spacer()); }
     else if (b.figure === "prisma") {
       const img = fs.readFileSync(path.join(HERE, "prisma_flow.png"));
-      out.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 60 }, children: [new ImageRun({ type: "png", data: img, transformation: { width: 500, height: Math.round(500 * 1518 / 1310) }, altText: { title: "PRISMA akış şeması", description: "PRISMA 2020 akış şeması", name: "prisma" } })] }));
-      out.push(caption("Şekil", "PRISMA 2020 akış şeması (veri tabanları, kartopu ve seçim aşamaları)"));
+      out.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 60 }, children: [new ImageRun({ type: "png", data: img, transformation: { width: 560, height: Math.round(560 * 1518 / 1652) }, altText: { title: "PRISMA akış şeması", description: "PRISMA 2020 akış şeması", name: "prisma" } })] }));
+      out.push(caption("Şekil", "PRISMA 2020 akış şeması (veri tabanları, kartopu, çapraz kontrol ve seçim aşamaları)"));
     }
   }
   return out;

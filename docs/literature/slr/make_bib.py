@@ -52,3 +52,7 @@ for k, m in meta.items():
               "first_author": (m.get("authors") or ["?"])[0].split()[-1] if m.get("authors") else "?", "type": m.get("type") or m.get("kind"), "doi": m.get("doi"), "arxiv": m.get("arxiv")}
 json.dump(bib, open(HERE / "bib.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for k, v in bib.items(): print(k, "|", v["ref"])
+# Compound family name not split correctly by initials(): fix after formatting
+for k, v in bib.items():
+    v["ref"] = v["ref"].replace("K. A. Ouadil", "K. Ait Ouadil")
+json.dump(bib, open(HERE / "bib.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

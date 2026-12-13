@@ -589,5 +589,31 @@
     "title": "Where can distinguishing features be extracted in an image for visibility estimate?"
    }
   ]
+ },
+ "cross_check": {
+  "date": "2026-12-13",
+  "source": "Üç yapay zeka destekli web taraması raporu (iki araç); yalnızca öneri kaynağı",
+  "dois_checked": 33,
+  "dois_resolved": 32,
+  "candidates": 10,
+  "included": {
+   "iparraguirre2026": "R0491",
+   "liang2024night": null,
+   "vishko2026": "R0059",
+   "outay2019": null,
+   "wang2023jmse": "R0767",
+   "murray2026": null,
+   "chen2022rnn": "R0098"
+  },
+  "excluded": {
+   "10.1016/j.jvcir.2026.104770": "EC3 özet yok",
+   "10.1016/j.jastp.2026.106762": "EC3 özet yok",
+   "10.21203/rs.3.rs-8678337/v1": "EC6 hakemsiz ön baskı (R0535)"
+  },
+  "corrections": [
+   "lo2021app: 4841 görüntü, rastgele 3630/1211 bölme",
+   "dmrvisnet: IEEE T-ITS 2022 dergi sürümü",
+   "stcn2022: füzyonda Coordinate Attention"
+  ]
  }
 }

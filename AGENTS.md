@@ -41,7 +41,7 @@ TÜBİTAK 2209-A projesi: VGG16 / ResNet50 transfer öğrenme ile sisli görünt
 ## Bekleyen işler (sırayla)
 
 1. FROSI ölçek etiketi: Gruyer/Tarel 18.12.2026'ya kadar kontrast eşiğini yazılı bildirirse `docs/reports/cv_frosi.md` ve `analysis.json`'da yalnızca etiket güncellenir (yeniden hesaplama yok).
-2. Makale (gönderim 31.12.2026).
+2. Makale (gönderim 31.12.2026): Türkçe dergi (kullanıcı kararı 13.12.2026; dergi henüz seçilmedi). Kaynak `docs/paper/makale_kaynak.md` ([@anahtar] atıfları), `python docs/paper/build_paper.py` ile `makale_taslagi.md` üretilir. Dergi seçilince kalıba aktarılacak.
 3. Her commit öncesi `python scripts/sanitize_result_paths.py`. Commit ve push'u kullanıcı kendisi yapar; komutları ver.
 
 ## Bekleyen e-posta yanıtları (hatırlatmalar 02.12.2026'da gönderildi)

@@ -1,0 +1,13 @@
+{
+ "cawley2010": "G. C. Cawley and N. L. C. Talbot, “On over-fitting in model selection and subsequent selection bias in performance evaluation,” Journal of Machine Learning Research, vol. 11, pp. 2079–2107, 2010.",
+ "hansen2011": "P. R. Hansen, A. Lunde, and J. M. Nason, “The model confidence set,” Econometrica, vol. 79, no. 2, pp. 453–497, 2011, doi: 10.3982/ECTA5771.",
+ "nadeau2003": "C. Nadeau and Y. Bengio, “Inference for the generalization error,” Machine Learning, vol. 52, no. 3, pp. 239–281, 2003, doi: 10.1023/A:1024068626366.",
+ "holm1979": "S. Holm, “A simple sequentially rejective multiple test procedure,” Scandinavian Journal of Statistics, vol. 6, no. 2, pp. 65–70, 1979.",
+ "page1963": "E. B. Page, “Ordered hypotheses for multiple treatments: A significance test for linear ranks,” Journal of the American Statistical Association, vol. 58, no. 301, pp. 216–230, 1963, doi: 10.1080/01621459.1963.10500843.",
+ "narasimhan2002": "S. G. Narasimhan and S. K. Nayar, “Vision and the atmosphere,” International Journal of Computer Vision, vol. 48, no. 3, pp. 233–254, 2002, doi: 10.1023/A:1016328200723.",
+ "koschmieder1924": "H. Koschmieder, “Theorie der horizontalen Sichtweite,” Beiträge zur Physik der freien Atmosphäre, vol. 12, pp. 33–53, 171–181, 1924.",
+ "wmo8": "World Meteorological Organization, Guide to Instruments and Methods of Observation (WMO-No. 8), Volume I: Measurement of Meteorological Variables. Geneva: WMO, 2023.",
+ "adebayo2018": "J. Adebayo, J. Gilmer, M. Muelly, I. Goodfellow, M. Hardt, and B. Kim, “Sanity checks for saliency maps,” in Proc. Advances in Neural Information Processing Systems 31 (NeurIPS), pp. 9505–9515, 2018.",
+ "gradcam": "R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, “Grad-CAM: Visual explanations from deep networks via gradient-based localization,” in Proc. 2017 IEEE International Conference on Computer Vision (ICCV), pp. 618–626, 2017, doi: 10.1109/ICCV.2017.74.",
+ "repo": "İ. Öztürk, “fog-visibility-estimation: Kaynak kod, ön kayıt protokolü ve toplu sonuçlar,” GitHub deposu, 2026. [Çevrimiçi]. Erişim: https://github.com/ilydozttrk/fog-visibility-estimation"
+}

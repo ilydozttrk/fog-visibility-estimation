@@ -10,7 +10,9 @@ Kaynak: `src/evaluation/cv_frosi.py`; kural: `docs/EXTENDED_STUDY_PROTOCOL.md` �
 
 ## Ölçek
 
-FROSI düzeylerinin kontrast eşiği veri sahiplerince doğrulanmadı. Ölçek A: düzey projenin %2 ölçeğinde (hedef = düzey). Ölçek B: düzey MOR'dur, %5 eşiği (hedef = düzey × 1.3059). FVEI'de eğitilmiş modellerin çıktısı FVEI etiket ölçeğindedir; onun eşiği de bilinmiyor. Ölçek etiketi: yok. Analiz anında veri sahiplerinden yazılı yanıt yoktu; iki ölçek eşit ağırlıkta raporlanır.
+Ölçek A: düzey projenin %2 ölçeğinde (hedef = düzey). Ölçek B: düzey MOR'dur, %5 eşiği (hedef = düzey × 1.3059). FVEI'de eğitilmiş modellerin çıktısı FVEI etiket ölçeğindedir; onun eşiği bilinmiyor. Ölçek etiketi: ölçek B birincil, ölçek A duyarlılık analizi.
+
+D. Gruyer 14.12.2026'da (18.12.2026 sınırından önce) e-postayla yanıt verdi ve eşik sorusu için FROSI'nin tanımlandığı MVA 2015 makalesine yönlendirdi (Belaroussi ve Gruyer, "Road sign-aided estimation of visibility conditions"). Makalenin 2. bölümü görüş mesafesini %5 kontrastla, d_vis = ln(20)/β olarak tanımlar; bu ölçek B'dir. Yanıt doğrudan bir sayı vermez, makaleye yönlendirir. Makale 100–400 m arası 6 yoğunluk anlatır; arşivdeki 50 m düzeyi makalede yoktur ve aynı tanımın bu düzeye de uygulandığı varsayılmıştır. Etiket analizden sonra, §13 kuralına göre değişti; sayılar yeniden hesaplanmadı.
 
 ## Birincil ölçü: Spearman ρ ve sıralama
 

@@ -92,9 +92,24 @@ MODELS = (
     ("TÜBİTAK VGG16", "reference", None),
 )
 BATCH = 32
+SCALE_LABEL_NONE = "none: no written answer from the data owners at analysis time; both scales equal"
+SCALE_LABEL_B = "B primary, A sensitivity: written answer from D. Gruyer on 14.12.2026 (5 % contrast)"
 SCALE_LABEL_TR = {
-    "none: no written answer from the data owners at analysis time; both scales equal":
+    SCALE_LABEL_NONE:
         "yok. Analiz anında veri sahiplerinden yazılı yanıt yoktu; iki ölçek eşit ağırlıkta raporlanır.",
+    SCALE_LABEL_B:
+        "ölçek B birincil, ölçek A duyarlılık analizi.",
+}
+SCALE_LABEL_NOTE_TR = {
+    SCALE_LABEL_B: (
+        "D. Gruyer 14.12.2026'da (18.12.2026 sınırından önce) e-postayla yanıt verdi ve eşik sorusu için "
+        "FROSI'nin tanımlandığı MVA 2015 makalesine yönlendirdi (Belaroussi ve Gruyer, \"Road sign-aided "
+        "estimation of visibility conditions\"). Makalenin 2. bölümü görüş mesafesini %5 kontrastla, "
+        "d_vis = ln(20)/β olarak tanımlar; bu ölçek B'dir. Yanıt doğrudan bir sayı vermez, makaleye "
+        "yönlendirir. Makale 100–400 m arası 6 yoğunluk anlatır; arşivdeki 50 m düzeyi makalede yoktur ve "
+        "aynı tanımın bu düzeye de uygulandığı varsayılmıştır. Etiket analizden sonra, §13 kuralına göre "
+        "değişti; sayılar yeniden hesaplanmadı."
+    ),
 }
 NAME_RE = re.compile(r"^Fog/(\d+)/([a-z]+)_(\d{4})_fog_(\d+)\.png$")
 
@@ -350,7 +365,7 @@ def analyze(pred: pd.DataFrame) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
         "primary": "Spearman rho (prediction vs fog level) on all images; 95% CI by location-cluster bootstrap",
         "scales": SCALE_NAMES,
         "mor_to_project": MOR_TO_PROJECT,
-        "scale_label": "none: no written answer from the data owners at analysis time; both scales equal",
+        "scale_label": SCALE_LABEL_NONE,
         "bootstrap": {"unit": "location (168)", "reps": BOOTSTRAP_REPS, "seed": BOOTSTRAP_SEED},
         "models": {},
         "created": date.today().isoformat(),
@@ -396,11 +411,14 @@ def write_report(result: dict, verification: dict, path: Path = REPORT_PATH) -> 
         "",
         "## Ölçek",
         "",
-        "FROSI düzeylerinin kontrast eşiği veri sahiplerince doğrulanmadı. Ölçek A: düzey projenin %2 ölçeğinde "
+        ("FROSI düzeylerinin kontrast eşiği analiz anında veri sahiplerince doğrulanmamıştı. "
+         if result["scale_label"] == SCALE_LABEL_NONE else "")
+        + "Ölçek A: düzey projenin %2 ölçeğinde "
         f"(hedef = düzey). Ölçek B: düzey MOR'dur, %5 eşiği (hedef = düzey × {MOR_TO_PROJECT:.4f}). "
-        "FVEI'de eğitilmiş modellerin çıktısı FVEI etiket ölçeğindedir; onun eşiği de bilinmiyor. "
+        "FVEI'de eğitilmiş modellerin çıktısı FVEI etiket ölçeğindedir; onun eşiği bilinmiyor. "
         f"Ölçek etiketi: {SCALE_LABEL_TR.get(result['scale_label'], result['scale_label'])}",
         "",
+        *([SCALE_LABEL_NOTE_TR[result["scale_label"]], ""] if result["scale_label"] in SCALE_LABEL_NOTE_TR else []),
         "## Birincil ölçü: Spearman ρ ve sıralama",
         "",
         "| Model | ρ [%95 GA] | Dizi içi ρ ortalaması [%95 GA] | Kesin artan dizi oranı | Medyan tahmin (m) |",
@@ -439,11 +457,24 @@ def run_analyze() -> None:
     print(f"Written: {ANALYSIS_PATH.name}, {SUMMARY_PATH.name}, {LEVELS_PATH.name}, {REPORT_PATH.name}.")
 
 
+def run_relabel() -> None:
+    """Section 13 scale-label rule: change only the label in analysis.json and the report; no recomputation."""
+    result = json.loads(ANALYSIS_PATH.read_text(encoding="utf-8"))
+    if result["scale_label"] != SCALE_LABEL_NONE:
+        raise ValueError(f"Scale label already set: {result['scale_label']}")
+    result["scale_label"] = SCALE_LABEL_B
+    result["scale_label_changed"] = date.today().isoformat()
+    verification = json.loads(VERIFICATION_PATH.read_text(encoding="utf-8"))
+    ANALYSIS_PATH.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_report(result, verification)
+    print(f"Relabelled: {ANALYSIS_PATH.name}, {REPORT_PATH.name}.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Section 9.2 FROSI external test.")
-    parser.add_argument("command", choices=["infer", "analyze"])
+    parser.add_argument("command", choices=["infer", "analyze", "relabel"])
     args = parser.parse_args()
-    run_infer() if args.command == "infer" else run_analyze()
+    {"infer": run_infer, "analyze": run_analyze, "relabel": run_relabel}[args.command]()
 
 
 if __name__ == "__main__":

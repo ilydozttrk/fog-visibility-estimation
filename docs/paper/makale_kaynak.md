@@ -119,7 +119,7 @@ Bu analizlerin tümü betimleyicidir ve hiçbir seçimi değiştirmez. Her biri 
 
 - **FRIDA sabit-MOR testi:** FRIDA ve FRIDA2'nin MOR = 80 m (%2 ölçeğinde 104,4 m) olan homojen, heterojen, bulutlu homojen ve bulutlu heterojen görüntüleri (84 sahne × 4) kullanılmıştır. Her sahne, o sahneyi eğitimde görmemiş dış katın modelleriyle tahmin edilmiştir.
 - **CIDET:** Tek bir sabit kameradan alınmış ve 84–3 915 m (medyan 3 146 m) etiketli 977 gerçek görüntü [@kopecka2025; @cidet_data]. Etiketler eğitim aralığının çok dışında kaldığından yalnızca Spearman ρ raporlanmıştır (gün düzeyinde küme bootstrap GA).
-- **FROSI:** 168 konum × 3 işaret türü × 7 sis düzeyi (50–400 m) = 3 528 sentetik görüntü [@belaroussi2014]. Makale modeli, B-VGG16 (FVEI'de ince ayarlı), aynı iki mimarinin sentetik CV modelleri (18 modelin ortalaması) ve proje modeli değerlendirilmiştir. FROSI düzeylerinin hangi kontrast eşiğine dayandığı veri sahiplerince doğrulanamadığından birincil ölçü Spearman ρ'dur. MAE iki ölçekte raporlanmıştır: düzey %2 ölçeğinde (A) ve düzey MOR'dur (B; hedef = düzey × 1,3059).
+- **FROSI:** 168 konum × 3 işaret türü × 7 sis düzeyi (50–400 m) = 3 528 sentetik, homojen sisli görüntü [@belaroussi2014; @belaroussi2015]. Makale modeli, B-VGG16 (FVEI'de ince ayarlı), aynı iki mimarinin sentetik CV modelleri (18 modelin ortalaması) ve proje modeli değerlendirilmiştir. Ön kayda göre birincil ölçü Spearman ρ'dur. MAE iki ölçekte hesaplanmıştır: düzey MOR'dur (B; hedef = düzey × 1,3059) ve düzey %2 ölçeğindedir (A). Ön kayıt, veri sahiplerinin 18.12.2026'ya kadar eşiği yazılı bildirmesi hâlinde o ölçeğin birincil sayılmasını öngörmüştür. Veri sahibi analizden sonra bu sınırdan önce yanıt vermiş ve FROSI'nin tanımlandığı çalışmaya yönlendirmiştir; o çalışma görüş mesafesini %5 kontrastla ($d_{\text{vis}} = \ln 20/\beta$) tanımlar [@belaroussi2015]. Bu nedenle ölçek B birincil, ölçek A duyarlılık analizi olarak raporlanmıştır; sayılar etiket değişikliğinden etkilenmemiştir. Söz konusu çalışma 100–400 m arası düzeyleri anlatır; 50 m düzeyine aynı tanımın uygulandığı varsayılmıştır.
 - **Fiziksel dikkat değerlendirmesi:** $W$ ile geç ve orta katmanda CA içeren iki VGG16 modelinin Grad-CAM [@gradcam] haritaları ve CA satır ağırlıkları, piksel yoğunluğunun sis yoğunluğuna duyarlılığı olan $S = |\partial I/\partial\beta| = d\,t\,|J-A|$ haritasıyla görüntü başına Spearman ρ ile karşılaştırılmıştır. Model rastgeleleştirme sağlamlık testi [@adebayo2018], satır silme ve ekleme ve gökyüzü maskeleme uygulanmıştır.
 - **Karmaşıklık:** 47 adayın parametre sayısı ve aynı GPU'da çıkarım süresi (batch 1, 20 ısınma + 200 ölçüm, iki tur) ölçülmüş; ResNet sürelerinin batch 1'de oynak çıkması üzerine batch 32 verimi ek olarak ölçülmüştür.
 
@@ -188,17 +188,17 @@ Tüm modellerde hata görüş düzeyiyle artmıştır (düzey 0'da yaklaşık 9�
 
 **CIDET.** 47 yapılandırmanın Spearman ρ değerleri −0,02 ile 0,58 arasındadır. En iyiler VGG16 tabanlı modellerdir (ρ ≈ 0,57); sentetik kazanan P5 0,24, P7 0,30 ve ResNet-50 V2 ailesi yaklaşık 0 vermiştir. Medyan tahminler 264–974 m arasında sıkışmış, gerçek medyan ise 3 146 m'dir; modeller eğitimde 800 m'nin üzerini görmediği için bu beklenen bir sonuçtur. Etiketi ≤ 1 000 m olan 205 görüntüde ρ 0,73'e kadar çıkmıştır.
 
-**FROSI.** Tablo 5, sis düzeylerinin sıralanmasını ve iki ölçekteki hatayı göstermektedir. Sıralama genel olarak iyidir: proje modeli ve FVEI'de ince ayarlanmış B-VGG16 her konumdaki 7 düzeyi neredeyse her zaman doğru sıralamıştır. Sentetik CV'deki P7 ise en zayıf sıralamayı vermiştir (ρ 0,44). Tüm modeller görüşü olduğundan kısa tahmin etmiş ve yüksek düzeylerde doyuma ulaşmıştır: 400 m düzeyinde medyan tahminler 108–221 m'dir. Bu nedenle MAE, ölçek A'da 71–140 m, ölçek B'de 130–203 m'dir.
+**FROSI.** Tablo 5, sis düzeylerinin sıralanmasını ve hatayı göstermektedir. Sıralama genel olarak iyidir: proje modeli ve FVEI'de ince ayarlanmış B-VGG16 her konumdaki 7 düzeyi neredeyse her zaman doğru sıralamıştır. Sentetik CV'deki P7 ise en zayıf sıralamayı vermiştir (ρ 0,44). Tüm modeller görüşü olduğundan kısa tahmin etmiş ve yüksek düzeylerde doyuma ulaşmıştır: 400 m düzeyinde medyan tahminler 108–221 m'dir. Bu nedenle MAE, birincil ölçek B'de (düzey MOR) 130–203 m'dir; düzeyler %2 ölçeğinde sayılırsa (ölçek A) 71–140 m'ye iner. İki ölçekte de modellerin sırası aynıdır: en düşük hatayı proje modeli, en yüksek hatayı sentetik CV'deki B-VGG16 vermiştir.
 
 **Tablo 5.** FROSI sonuçları (3 528 görüntü; GA'lar 168 konum üzerinden küme bootstrap).
 
-| Model | ρ [%95 GA] | Dizi içi ρ | MAE, ölçek A (m) | MAE, ölçek B (m) |
+| Model | ρ [%95 GA] | Dizi içi ρ | MAE, ölçek B (m; birincil) | MAE, ölçek A (m; duyarlılık) |
 |---|---|---:|---:|---:|
-| Proje modeli (VGG16) | 0,856 [0,843, 0,870] | 0,999 | 70,9 | 130,2 |
-| B-VGG16, sentetik CV | 0,830 [0,813, 0,849] | 0,980 | 139,7 | 203,1 |
-| B-VGG16, FVEI (tohum 123) | 0,800 [0,781, 0,822] | 0,994 | 85,1 | 144,4 |
-| P7, FVEI (makale modeli) | 0,705 [0,679, 0,733] | 0,955 | 93,0 | 150,8 |
-| P7, sentetik CV | 0,440 [0,396, 0,486] | 0,685 | 117,2 | 176,2 |
+| Proje modeli (VGG16) | 0,856 [0,843, 0,870] | 0,999 | 130,2 | 70,9 |
+| B-VGG16, sentetik CV | 0,830 [0,813, 0,849] | 0,980 | 203,1 | 139,7 |
+| B-VGG16, FVEI (tohum 123) | 0,800 [0,781, 0,822] | 0,994 | 144,4 | 85,1 |
+| P7, FVEI (makale modeli) | 0,705 [0,679, 0,733] | 0,955 | 150,8 | 93,0 |
+| P7, sentetik CV | 0,440 [0,396, 0,486] | 0,685 | 176,2 | 117,2 |
 
 ### 4.7. Dikkat haritalarının fiziksel anlamı
 
@@ -220,7 +220,7 @@ Dikkat modüllerinin maliyeti küçüktür: parametre artışı VGG'lerde en faz
 
 **Ölçek ve sis türü.** Modeller sıralamayı ölçeğe göre daha iyi öğrenmiştir. FROSI'de ve CIDET'te tahmin ölçeği sıkışmış, heterojen siste görüş olduğundan uzun tahmin edilmiştir. Heterojen siste görüşün aşırı tahmini, güvenlik açısından en riskli hata türüdür: sürücüye ya da sisteme yolun olduğundan açık olduğu bildirilir. Sentetik eğitim verisine heterojen sis ve renkli atmosferik ışık eklemek, bu hatayı azaltmak için doğal bir sonraki adımdır.
 
-**Sınırlılıklar.** (i) Omurgalar sentetik aşamada dondurulmuştur; tam ince ayarda sıralama farklı olabilir. (ii) Sentetik veri yalnızca 84 sahne ve homojen sis içerir; bazı ResNet adayları 200 dönemlik bütçede yakınsamamıştır. (iii) FVEI paylaşımı tek bir sahneden gelir ve kamera bilgisi içermez. (iv) FROSI düzeylerinin kontrast eşiği ve FVEI etiket ölçeğinin eşiği doğrulanamamıştır. FROSI görüntüleri FRIDA'ya göre çok daha geniş olduğundan 224 × 224'e daha güçlü sıkıştırılmıştır. (v) Çalışma tek görüntü kullanmaktadır; meteorolojik ve zamansal bilgi kullanan yaklaşımlar [@kopecka2025; @ordinal2026] kapsam dışıdır. (vi) Bazı ek incelemeler (500 m grubundaki başlangıç noktası karşılaştırması gibi) sonuçlar görüldükten sonra yapılmış ve betimleyici olarak etiketlenmiştir.
+**Sınırlılıklar.** (i) Omurgalar sentetik aşamada dondurulmuştur; tam ince ayarda sıralama farklı olabilir. (ii) Sentetik veri yalnızca 84 sahne ve homojen sis içerir; bazı ResNet adayları 200 dönemlik bütçede yakınsamamıştır. (iii) FVEI paylaşımı tek bir sahneden gelir ve kamera bilgisi içermez. (iv) FVEI etiket ölçeğinin kontrast eşiği doğrulanamamıştır; FROSI eşiği veri sahibinin yönlendirdiği yayından alınmıştır ve 50 m düzeyi için varsayımdır. FROSI görüntüleri FRIDA'ya göre çok daha geniş olduğundan 224 × 224'e daha güçlü sıkıştırılmıştır. (v) Çalışma tek görüntü kullanmaktadır; meteorolojik ve zamansal bilgi kullanan yaklaşımlar [@kopecka2025; @ordinal2026] kapsam dışıdır. (vi) Bazı ek incelemeler (500 m grubundaki başlangıç noktası karşılaştırması gibi) sonuçlar görüldükten sonra yapılmış ve betimleyici olarak etiketlenmiştir.
 
 ## 6. Sonuç
 

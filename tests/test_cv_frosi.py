@@ -102,3 +102,22 @@ def test_real_archive_design():
     with zipfile.ZipFile(f.FROSI_ZIP) as archive:
         frame = f.frosi_frame(archive.namelist())
     assert len(frame) == 3528
+
+
+def test_relabel_changes_only_label(tmp_path, monkeypatch):
+    result, _, _ = f.analyze(_pred("m", lambda lv, loc: float(lv)))
+    analysis, report, verification = tmp_path / "a.json", tmp_path / "r.md", tmp_path / "v.json"
+    analysis.write_text(f.json.dumps(result), encoding="utf-8")
+    verification.write_text(f.json.dumps({"runs_checked": 0, "max_abs_diff_m": 0.0, "tolerance_m": 0.01}),
+                            encoding="utf-8")
+    monkeypatch.setattr(f, "ANALYSIS_PATH", analysis)
+    monkeypatch.setattr(f, "VERIFICATION_PATH", verification)
+    monkeypatch.setattr(f, "REPORT_PATH", report)
+    monkeypatch.setattr(f.write_report, "__defaults__", (report,))
+    f.run_relabel()
+    after = f.json.loads(analysis.read_text(encoding="utf-8"))
+    assert after["scale_label"] == f.SCALE_LABEL_B
+    assert after["models"] == f.json.loads(f.json.dumps(result))["models"]
+    assert "ölçek B birincil" in report.read_text(encoding="utf-8")
+    with pytest.raises(ValueError):
+        f.run_relabel()

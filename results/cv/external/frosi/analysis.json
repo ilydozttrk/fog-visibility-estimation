@@ -6,7 +6,7 @@
     "B": "level is MOR, 5 % contrast (target = level x 1.3058)"
   },
   "mor_to_project": 1.3058653605207224,
-  "scale_label": "none: no written answer from the data owners at analysis time; both scales equal",
+  "scale_label": "B primary, A sensitivity: written answer from D. Gruyer on 14.12.2026 (5 % contrast)",
   "bootstrap": {
     "unit": "location (168)",
     "reps": 10000,
@@ -694,5 +694,6 @@
       "kind": "reference"
     }
   },
-  "created": "2026-12-13"
+  "created": "2026-12-13",
+  "scale_label_changed": "2026-12-14"
 }

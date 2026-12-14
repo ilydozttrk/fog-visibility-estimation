@@ -9,5 +9,6 @@
  "wmo8": "World Meteorological Organization, Guide to Instruments and Methods of Observation (WMO-No. 8), Volume I: Measurement of Meteorological Variables. Geneva: WMO, 2023.",
  "adebayo2018": "J. Adebayo, J. Gilmer, M. Muelly, I. Goodfellow, M. Hardt, and B. Kim, “Sanity checks for saliency maps,” in Proc. Advances in Neural Information Processing Systems 31 (NeurIPS), pp. 9505–9515, 2018.",
  "gradcam": "R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, “Grad-CAM: Visual explanations from deep networks via gradient-based localization,” in Proc. 2017 IEEE International Conference on Computer Vision (ICCV), pp. 618–626, 2017, doi: 10.1109/ICCV.2017.74.",
- "repo": "İ. Öztürk, “fog-visibility-estimation: Kaynak kod, ön kayıt protokolü ve toplu sonuçlar,” GitHub deposu, 2026. [Çevrimiçi]. Erişim: https://github.com/ilydozttrk/fog-visibility-estimation"
+ "repo": "İ. Öztürk, “fog-visibility-estimation: Kaynak kod, ön kayıt protokolü ve toplu sonuçlar,” GitHub deposu, 2026. [Çevrimiçi]. Erişim: https://github.com/ilydozttrk/fog-visibility-estimation",
+ "belaroussi2015": "R. Belaroussi and D. Gruyer, “Road sign-aided estimation of visibility conditions,” in Proc. 14th IAPR International Conference on Machine Vision Applications (MVA), Tokyo, Japan, 2015, pp. 202–205, doi: 10.1109/MVA.2015.7153167."
 }
